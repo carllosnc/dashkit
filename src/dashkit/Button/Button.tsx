@@ -13,7 +13,7 @@ import type { StrictVariantProps } from '../utils/types';
 import { Spinner } from '../Spinner/Spinner';
 
 const buttonVariants = cva(
-  'inline-flex font-medium items-center justify-center cursor-pointer whitespace-nowrap transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none',
+  'inline-flex font-medium items-center justify-center cursor-pointer whitespace-nowrap transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent active:scale-[0.97] motion-reduce:active:scale-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none',
   {
     variants: {
       variant: {
@@ -32,7 +32,7 @@ const buttonVariants = cva(
         lg: 'h-11 text-base',
       },
       rounded: {
-        true: 'rounded-full ds-pill',
+        true: 'ds-button-radius',
         false: 'rounded-md',
       },
     },
@@ -68,7 +68,7 @@ const buttonVariants = cva(
       {
         variant: 'soft',
         color: 'danger',
-        className: 'bg-ds-danger-600/10 text-ds-danger-600 hover:bg-ds-danger-600/20 dark:bg-ds-danger-500/20 dark:hover:brightness-125',
+        className: 'bg-ds-danger-600/10 text-ds-danger-600 hover:bg-ds-danger-600/20 dark:bg-ds-danger-500/20 dark:text-ds-danger-400 dark:hover:brightness-125',
       },
       // ghost
       {
@@ -162,32 +162,64 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         throw new Error('Button with asChild must have a single React element as its child.');
       }
 
-      const childProps = child.props as { className?: string; children?: ReactNode };
+      const isDisabled = Boolean(disabled || loading);
+      const childProps = child.props as {
+        className?: string;
+        children?: ReactNode;
+        href?: string;
+        onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+        tabIndex?: number;
+      };
+      const { onClick: buttonOnClick, ...restProps } = props;
 
-      return cloneElement(child as ReactElement<Record<string, unknown>>, {
+      const handleAsChildClick = (e: React.MouseEvent<HTMLElement>) => {
+        if (isDisabled) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        (buttonOnClick as ((e: React.MouseEvent<HTMLElement>) => void) | undefined)?.(e);
+        childProps.onClick?.(e);
+      };
+
+      const mergedProps: Record<string, unknown> = {
+        ...restProps,
         ref,
-        'aria-disabled': disabled || loading || undefined,
+        'aria-disabled': isDisabled || undefined,
         'aria-busy': loading || undefined,
-        className: cn(classes, childProps.className),
+        tabIndex: isDisabled ? -1 : (props.tabIndex ?? childProps.tabIndex),
+        onClick: isDisabled || buttonOnClick || childProps.onClick ? handleAsChildClick : undefined,
+        className: cn(
+          classes,
+          isDisabled && 'opacity-50 cursor-not-allowed pointer-events-none',
+          childProps.className
+        ),
         children: (
           <>
-            {loading && <Spinner size={spinnerSize} color="currentColor" thickness={3} />}
+            {loading && <Spinner size={spinnerSize} color="currentColor" thickness={3} aria-hidden="true" />}
             {!loading && leftIcon && <span className="inline-flex shrink-0">{leftIcon}</span>}
             {childProps.children}
             {!loading && rightIcon && <span className="inline-flex shrink-0">{rightIcon}</span>}
           </>
         ),
-      });
+      };
+
+      if (isDisabled && 'href' in childProps) {
+        mergedProps.href = undefined;
+      }
+
+      return cloneElement(child as ReactElement<Record<string, unknown>>, mergedProps);
     }
 
     return (
       <button
         ref={ref}
         disabled={disabled || loading}
+        aria-busy={loading || undefined}
         className={classes}
         {...props}
       >
-        {loading && <Spinner size={spinnerSize} color="currentColor" thickness={3} />}
+        {loading && <Spinner size={spinnerSize} color="currentColor" thickness={3} aria-hidden="true" />}
         {!loading && leftIcon && <span className="inline-flex shrink-0">{leftIcon}</span>}
         {children}
         {!loading && rightIcon && <span className="inline-flex shrink-0">{rightIcon}</span>}

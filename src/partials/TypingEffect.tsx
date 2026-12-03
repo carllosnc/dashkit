@@ -22,8 +22,11 @@ export function TypingEffect({
   const [subIndex, setSubIndex] = useState(0);
   const [reverse, setReverse] = useState(false);
 
+  const currentWord = words[index] ?? '';
+
   useEffect(() => {
-    if (subIndex === words[index].length + 1 && !reverse) {
+    if (!currentWord) return;
+    if (subIndex === currentWord.length + 1 && !reverse) {
       const timeout = setTimeout(() => setReverse(true), pauseDuration);
       return () => clearTimeout(timeout);
     }
@@ -41,11 +44,11 @@ export function TypingEffect({
     }, reverse ? erasingSpeed : typingSpeed);
 
     return () => clearTimeout(timeout);
-  }, [subIndex, index, reverse, words, typingSpeed, erasingSpeed, pauseDuration]);
+  }, [subIndex, index, reverse, words, currentWord, typingSpeed, erasingSpeed, pauseDuration]);
 
   return (
     <span className={cn("inline-flex items-center", className)}>
-      {words[index].substring(0, subIndex)}
+      {currentWord.substring(0, subIndex)}
       <span 
         className={cn(
           "inline-block w-[3px] h-[1.1em] bg-current opacity-60 ml-1.5 animate-pulse align-middle mb-0.5", 

@@ -1,7 +1,23 @@
 import * as React from 'react';
 import { cva } from 'class-variance-authority';
-import { FiX, FiCheck } from 'react-icons/fi';
 import { cn } from '../utils/cn';
+
+function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
+function CloseIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  );
+}
 
 export type ChipVariant = 'filled' | 'outlined' | 'tonal' | 'soft';
 export type ChipColor = 'base' | 'primary' | 'success' | 'warning' | 'danger' | 'error' | 'info';
@@ -24,7 +40,7 @@ const chipVariants = cva(
         info: '',
       },
       interactive: {
-        true: 'cursor-pointer active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
+        true: 'cursor-pointer active:scale-[0.97] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent',
         false: 'cursor-default',
       },
       disabled: {
@@ -78,6 +94,11 @@ export interface ChipProps
   disabled?: boolean;
   onClick?: (event: React.MouseEvent<HTMLButtonElement | HTMLDivElement>) => void;
   onDelete?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  /**
+   * Accessible label for the remove button when `onDelete` is provided.
+   * @default 'Remove'
+   */
+  deleteLabel?: string;
 }
 
 /**
@@ -94,16 +115,18 @@ export const Chip = React.forwardRef<HTMLButtonElement | HTMLDivElement, ChipPro
     icon,
     variant = 'tonal',
     color = 'base',
-    selected = false,
+    selected,
     disabled = false,
     className,
     onClick,
     onDelete,
+    deleteLabel = 'Remove',
     onKeyDown,
     ...props
   },
   ref
 ) {
+  const isSelected = Boolean(selected);
   const isInteractive = (!!onClick || !!onDelete) && !disabled;
   // A real <button> can't contain the delete <button>, so only use it when
   // there is no delete action; otherwise the root gets button semantics
@@ -121,11 +144,12 @@ export const Chip = React.forwardRef<HTMLButtonElement | HTMLDivElement, ChipPro
       interactive: isInteractive,
       disabled,
     }),
-    selected && variant === 'outlined' && 'ring-2 ring-current border-transparent',
+    isSelected && variant === 'outlined' && 'ring-2 ring-current border-transparent',
     className
   );
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       onClick?.(e as unknown as React.MouseEvent<HTMLButtonElement | HTMLDivElement>);
@@ -134,10 +158,10 @@ export const Chip = React.forwardRef<HTMLButtonElement | HTMLDivElement, ChipPro
 
   const content = (
     <>
-      {selected && (
-        <FiCheck className="size-3.5 -ml-0.5 duration-200" />
+      {isSelected && (
+        <CheckIcon className="size-3.5 -ml-0.5 duration-200" />
       )}
-      {icon && !selected && (
+      {icon && !isSelected && (
         <div className="size-4 -ml-0.5 flex items-center justify-center">
           {icon}
         </div>
@@ -154,9 +178,9 @@ export const Chip = React.forwardRef<HTMLButtonElement | HTMLDivElement, ChipPro
           }}
           disabled={disabled}
           className="size-6 -mr-1.5 -my-1 rounded-full flex items-center justify-center transition-colors hover:bg-black/10 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed"
-          aria-label="Remove"
+          aria-label={deleteLabel}
         >
-          <FiX className="size-3" />
+          <CloseIcon className="size-3" />
         </button>
       )}
     </>
@@ -168,7 +192,7 @@ export const Chip = React.forwardRef<HTMLButtonElement | HTMLDivElement, ChipPro
         ref={ref as React.Ref<HTMLButtonElement>}
         data-slot="chip"
         type="button"
-        aria-pressed={selected}
+        aria-pressed={selected !== undefined ? selected : undefined}
         onClick={onClick}
         className={classes}
         {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
@@ -184,7 +208,7 @@ export const Chip = React.forwardRef<HTMLButtonElement | HTMLDivElement, ChipPro
       data-slot="chip"
       role={isKeyboardActivatable ? 'button' : undefined}
       tabIndex={isKeyboardActivatable ? 0 : undefined}
-      aria-pressed={isKeyboardActivatable ? selected : undefined}
+      aria-pressed={isKeyboardActivatable && selected !== undefined ? selected : undefined}
       aria-disabled={disabled || undefined}
       onClick={isInteractive ? onClick : undefined}
       onKeyDown={(e) => {

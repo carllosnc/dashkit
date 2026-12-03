@@ -9,7 +9,7 @@ export const ModalContent = forwardRef<HTMLDivElement, ModalContentProps>(
       <div
         ref={ref}
         data-slot="modal-content"
-        className={cn('flex-1 overflow-y-auto p-6 no-scrollbar', className)}
+        className={cn('flex-1 overflow-y-auto p-6 custom-scrollbar', className)}
         {...props}
       >
         {children}

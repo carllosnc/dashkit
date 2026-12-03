@@ -34,7 +34,7 @@ describe('ImageExpander', () => {
     
     const closeButtons = screen.getAllByRole('button');
     // The second button is usually our close button in this simple setup
-    fireEvent.click(closeButtons[0]); 
+    fireEvent.click(closeButtons[0]!); 
     // Wait for animations or just check if it triggered state
   });
 

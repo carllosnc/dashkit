@@ -12,7 +12,7 @@ import { ColumnFour } from './home-examples/ColumnFour';
 export function HomeExamples() {
   const { preset, setPreset } = useTheme();
   const activePreset =
-    THEME_PRESETS.find(p => p.id === preset) ?? THEME_PRESETS[0];
+    THEME_PRESETS.find(p => p.id === preset) ?? THEME_PRESETS[0]!;
 
   return (
     <>

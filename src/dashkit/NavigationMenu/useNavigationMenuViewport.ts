@@ -10,8 +10,10 @@ export function useNavigationMenuViewport() {
     if (contentRef) {
       const resizeObserver = new ResizeObserver((entries) => {
         for (const entry of entries) {
-          const { inlineSize: width, blockSize: height } = entry.borderBoxSize[0];
-          setDimensions({ width, height });
+          const boxSize = entry.borderBoxSize[0];
+          if (boxSize) {
+            setDimensions({ width: boxSize.inlineSize, height: boxSize.blockSize });
+          }
         }
       });
       resizeObserver.observe(contentRef);

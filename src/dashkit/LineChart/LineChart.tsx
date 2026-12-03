@@ -289,18 +289,35 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
       </div>
 
       {showLabels && (
-        <div className={cn("flex justify-between mt-4 shrink-0", showYAxis && "pl-10")}>
-          {data.map((d, i) => (
-            <span
-              key={i}
-              className={cn(
-                'text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors',
-                hoveredIndex === i && 'text-foreground'
-              )}
-            >
-              {d[labelKey] ?? d.label}
-            </span>
-          ))}
+        <div className={cn('flex justify-between gap-2 mt-4 shrink-0 overflow-hidden', showYAxis && 'pl-10')}>
+          {(() => {
+            const maxVisible = 8;
+            const indices =
+              data.length <= maxVisible
+                ? data.map((_, i) => i)
+                : Array.from(
+                    new Set(
+                      Array.from({ length: maxVisible }, (_, i) =>
+                        Math.round((i * (data.length - 1)) / (maxVisible - 1))
+                      )
+                    )
+                  );
+            return indices.map((idx) => {
+              const d = data[idx];
+              if (!d) return null;
+              return (
+                <span
+                  key={idx}
+                  className={cn(
+                    'text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors whitespace-nowrap',
+                    hoveredIndex === idx && 'text-foreground'
+                  )}
+                >
+                  {d[labelKey] ?? d.label}
+                </span>
+              );
+            });
+          })()}
         </div>
       )}
 

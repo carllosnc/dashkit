@@ -61,7 +61,7 @@ describe('FloatActionMenu', () => {
     expect(screen.getByText('Menu Content')).toBeInTheDocument();
 
     // Close menu using the close button (IconButton)
-    const closeButton = screen.getAllByRole('button')[1]; // The first is the FAB, second is the close button
+    const closeButton = screen.getAllByRole('button')[1]!; // The first is the FAB, second is the close button
     await user.click(closeButton);
 
     // Menu content should no longer be visible (AnimatePresence might keep it for a bit, but JSDOM is instant)

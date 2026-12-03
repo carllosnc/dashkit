@@ -20,7 +20,7 @@ describe('DatePicker', () => {
     
     // Check if calendar header appeared
     const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const currentMonth = months[new Date().getMonth()];
+    const currentMonth = months[new Date().getMonth()] ?? 'January';
     expect(await screen.findByText(new RegExp(currentMonth, 'i'))).toBeInTheDocument();
   });
 
@@ -36,8 +36,8 @@ describe('DatePicker', () => {
     fireEvent.click(day15);
     
     expect(onChange).toHaveBeenCalled();
-    expect(onChange.mock.calls[0][0]).toBeInstanceOf(Date);
-    expect(onChange.mock.calls[0][0].getDate()).toBe(15);
+    expect(onChange.mock.calls[0]?.[0]).toBeInstanceOf(Date);
+    expect(onChange.mock.calls[0]?.[0].getDate()).toBe(15);
     
     // Calendar should be closed
     await waitFor(() => {

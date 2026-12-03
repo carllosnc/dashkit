@@ -37,7 +37,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/Badge/Badge.test.tsx',
       'src/dashkit/Badge/index.ts'
     ],
-    dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'class-variance-authority'],
+    dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority'],
   },
   floatbadge: {
     name: 'FloatBadge',
@@ -84,7 +84,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/Chip/Chip.test.tsx',
       'src/dashkit/Chip/index.ts'
     ],
-    dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority', 'react-icons'],
+    dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority'],
   },
   checkbox: {
     name: 'Checkbox',
@@ -152,7 +152,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/Modal/index.ts'
     ],
     registryDependencies: ['backdrop', 'iconbutton'],
-    dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'class-variance-authority', 'react-icons'],
+    dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'class-variance-authority'],
   },
   otpinput: {
     name: 'OtpInput',
@@ -239,7 +239,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/Toast/Toast.test.tsx',
       'src/dashkit/Toast/index.ts'
     ],
-    dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'react-icons'],
+    dependencies: ['framer-motion', 'clsx', 'tailwind-merge'],
   },
   stepper: {
     name: 'Stepper',
@@ -266,7 +266,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/Spinner/Spinner.test.tsx',
       'src/dashkit/Spinner/index.ts'
     ],
-    dependencies: ['framer-motion', 'clsx', 'tailwind-merge'],
+    dependencies: ['clsx', 'tailwind-merge'],
   },
   navbar: {
     name: 'Navbar',
@@ -359,7 +359,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/ProgressBar/ProgressBar.test.tsx',
       'src/dashkit/ProgressBar/index.ts'
     ],
-    dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'class-variance-authority'],
+    dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority'],
   },
   buttongroup: {
     name: 'ButtonGroup',
@@ -582,7 +582,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/StatsCard/StatsCard.test.tsx',
       'src/dashkit/StatsCard/index.ts'
     ],
-    dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'react-icons'],
+    dependencies: ['framer-motion', 'clsx', 'tailwind-merge'],
     registryDependencies: ['card', 'animatenumber', 'divider'],
   },
   colorpicker: {
@@ -602,7 +602,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/CopyField/CopyField.test.tsx',
       'src/dashkit/CopyField/index.ts'
     ],
-    dependencies: ['clsx', 'tailwind-merge', 'react-icons'],
+    dependencies: ['clsx', 'tailwind-merge'],
     registryDependencies: ['input', 'iconbutton', 'toast'],
   },
   listtile: {

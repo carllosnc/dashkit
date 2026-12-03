@@ -14,6 +14,29 @@ const DEFAULT_COLORS = [
 
 const defaultFormatter = (value: number) => value.toLocaleString();
 
+function formatTickValue(val: number, range: number): number {
+  if (val === 0) return 0;
+  if (range >= 10) return Math.round(val);
+  if (range >= 1) return Number(val.toFixed(1));
+  return Number(val.toFixed(2));
+}
+
+function getVisibleLabelIndices(total: number, maxLabels: number): number[] {
+  if (total <= 0) return [];
+  if (maxLabels <= 0 || total <= maxLabels) {
+    return Array.from({ length: total }, (_, i) => i);
+  }
+  if (maxLabels === 1) return [0];
+  const indices: number[] = [];
+  for (let i = 0; i < maxLabels; i++) {
+    const idx = Math.round((i * (total - 1)) / (maxLabels - 1));
+    if (indices[indices.length - 1] !== idx) {
+      indices.push(idx);
+    }
+  }
+  return indices;
+}
+
 export interface AreaChartProps extends React.ComponentPropsWithoutRef<'div'> {
   data: Record<string, string | number>[];
   series: AreaChartSeries[];
@@ -23,6 +46,8 @@ export interface AreaChartProps extends React.ComponentPropsWithoutRef<'div'> {
   showGrid?: boolean;
   /** @default true */
   showLabels?: boolean;
+  /** Maximum number of X-axis labels displayed before evenly thinning ticks. @default 8 */
+  maxLabels?: number;
   /** @default true */
   showTooltip?: boolean;
   /** @default true */
@@ -63,6 +88,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(functi
     style,
     showGrid = true,
     showLabels = true,
+    maxLabels = 8,
     showTooltip = true,
     animate = true,
     curve = 'linear',
@@ -79,6 +105,7 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(functi
   const chartId = React.useId().replace(/[^a-zA-Z0-9-_]/g, '');
   const {
     chartRef,
+    tooltipRef,
     hoveredIndex,
     tooltipPos,
     allSeriesPoints,
@@ -86,7 +113,9 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(functi
     handleTouchMove,
     setHoveredIndex,
     isNearTop,
+    minVal,
     maxVal,
+    baselineY,
     width,
     svgHeight
   } = useAreaChart({
@@ -107,6 +136,8 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(functi
         : (hoveredIndex / (data.length - 1)) * width
       : 0;
   const yTicks = [1, 0.75, 0.5, 0.25, 0];
+  const valueRange = maxVal - minVal || 1;
+  const visibleLabelIndices = getVisibleLabelIndices(data.length, maxLabels);
 
   return (
     <div
@@ -118,192 +149,205 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(functi
     >
       <div className="relative flex-1 flex min-h-0 w-full overflow-visible">
         {showYAxis && (
-          <div className="flex flex-col justify-between pr-3 py-0.5 shrink-0 select-none text-right">
-            {yTicks.map((ratio) => (
-              <span
-                key={ratio}
-                className="text-[10px] font-medium tabular-nums text-muted-foreground leading-none"
-              >
-                {valueFormatter(Math.round(maxVal * ratio))}
-              </span>
-            ))}
+          <div className="flex flex-col shrink-0">
+            <div className="flex-1 flex flex-col justify-between pr-3 py-0.5 select-none text-right">
+              {yTicks.map((ratio) => {
+                const tickVal = formatTickValue(minVal + valueRange * ratio, valueRange);
+                return (
+                  <span
+                    key={ratio}
+                    className="text-[10px] font-medium tabular-nums text-muted-foreground leading-none whitespace-nowrap"
+                  >
+                    {valueFormatter(tickVal)}
+                  </span>
+                );
+              })}
+            </div>
+            {showLabels && <div className="mt-3 h-4 shrink-0" aria-hidden="true" />}
           </div>
         )}
 
-        <div className="relative flex-1 w-full min-h-0 overflow-visible">
-          <svg
-            ref={chartRef}
-            role="img"
-            aria-label={ariaLabel}
-            viewBox={`0 0 ${width} ${svgHeight}`}
-            preserveAspectRatio="none"
-            className="w-full h-full block overflow-visible"
-            onMouseMove={handleMouseMove}
-            onMouseLeave={() => setHoveredIndex(null)}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={() => setHoveredIndex(null)}
-          >
-            <defs>
-              {allSeriesPoints.map(s => (
-                <linearGradient key={`grad-${s.key}-${chartId}`} id={`grad-${s.key}-${chartId}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={s.color} stopOpacity={s.fillOpacity} style={{ stopColor: s.color }} />
-                  <stop offset="100%" stopColor={s.color} stopOpacity={0} style={{ stopColor: s.color }} />
-                </linearGradient>
+        <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-visible">
+          <div className="relative flex-1 w-full min-h-0 overflow-visible">
+            <svg
+              ref={chartRef}
+              role="img"
+              aria-label={ariaLabel}
+              viewBox={`0 0 ${width} ${svgHeight}`}
+              preserveAspectRatio="none"
+              className="w-full h-full block overflow-visible"
+              onMouseMove={handleMouseMove}
+              onMouseLeave={() => setHoveredIndex(null)}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={() => setHoveredIndex(null)}
+            >
+              <defs>
+                {allSeriesPoints.map(s => (
+                  <linearGradient key={`grad-${s.key}-${chartId}`} id={`grad-${s.key}-${chartId}`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={s.color} stopOpacity={s.fillOpacity} style={{ stopColor: s.color }} />
+                    <stop offset="100%" stopColor={s.color} stopOpacity={0} style={{ stopColor: s.color }} />
+                  </linearGradient>
+                ))}
+              </defs>
+
+              {showGrid && [0.25, 0.5, 0.75, 1].map((line, i) => (
+                <line
+                  key={i}
+                  x1="0"
+                  y1={svgHeight * (1 - line)}
+                  x2={width}
+                  y2={svgHeight * (1 - line)}
+                  className="stroke-border"
+                  strokeWidth="1"
+                  strokeDasharray="4 4"
+                  vectorEffect="non-scaling-stroke"
+                />
               ))}
-            </defs>
 
-            {showGrid && [0.25, 0.5, 0.75, 1].map((line, i) => (
-              <line
-                key={i}
-                x1="0"
-                y1={svgHeight * (1 - line)}
-                x2={width}
-                y2={svgHeight * (1 - line)}
-                className="stroke-border"
-                strokeWidth="1"
-                strokeDasharray="4 4"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
+              {showTooltip && hoveredItem && (
+                <line
+                  x1={hoverLineX}
+                  y1="0"
+                  x2={hoverLineX}
+                  y2={svgHeight}
+                  className="stroke-border"
+                  strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
 
-            {showTooltip && hoveredItem && (
-              <line
-                x1={hoverLineX}
-                y1="0"
-                x2={hoverLineX}
-                y2={svgHeight}
-                className="stroke-border"
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
+              {allSeriesPoints.map((s) => {
+                const linePath = buildAreaLinePath(s.points, curve, svgHeight);
+                const firstX = s.points[0]?.x ?? 0;
+                const lastX = s.points[s.points.length - 1]?.x ?? width;
+                const areaPath = `${linePath} L ${lastX} ${baselineY} L ${firstX} ${baselineY} Z`;
+
+                return (
+                  <React.Fragment key={s.key}>
+                    <motion.path
+                      d={areaPath}
+                      fill={`url(#grad-${s.key}-${chartId})`}
+                      initial={animate ? { opacity: 0 } : false}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 1 }}
+                    />
+                    <motion.path
+                      d={linePath}
+                      fill="none"
+                      stroke={s.color}
+                      strokeWidth={s.strokeWidth}
+                      strokeDasharray={s.strokeDasharray}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      initial={
+                        animate
+                          ? s.strokeDasharray
+                            ? { opacity: 0 }
+                            : { pathLength: 0, opacity: 0 }
+                          : false
+                      }
+                      animate={
+                        animate
+                          ? s.strokeDasharray
+                            ? { opacity: 1 }
+                            : { pathLength: 1, opacity: 1 }
+                          : undefined
+                      }
+                      transition={{ duration: 1.5, ease: "easeInOut" }}
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </React.Fragment>
+                );
+              })}
+            </svg>
+
+            {showDots !== false && (
+              <div className="absolute inset-0 pointer-events-none touch-none">
+                {allSeriesPoints.map((s) => (
+                  s.points.map((p, i) => {
+                    const isActive = hoveredIndex === i;
+                    if (showDots === 'hover' && !isActive) return null;
+
+                    return (
+                      <motion.div
+                        key={`${s.key}-${i}`}
+                        className="absolute rounded-full border-2 transition-[width,height,background-color] duration-200"
+                        style={{
+                          left: `${(p.x / width) * 100}%`,
+                          top: `${(p.y / svgHeight) * 100}%`,
+                          width: isActive ? 12 : 8,
+                          height: isActive ? 12 : 8,
+                          x: "-50%",
+                          y: "-50%",
+                          backgroundColor: isActive ? s.color : 'var(--color-card, #fff)',
+                          borderColor: s.color,
+                        }}
+                        initial={animate && showDots === true ? { scale: 0, opacity: 0 } : false}
+                        animate={{
+                          scale: 1,
+                          opacity: 1,
+                        }}
+                        transition={showDots === 'hover' ? { duration: 0.12 } : { delay: (i / data.length) * 0.5 + 1 }}
+                      />
+                    );
+                  })
+                ))}
+              </div>
             )}
 
-            {allSeriesPoints.map((s) => {
-              const linePath = buildAreaLinePath(s.points, curve, svgHeight);
-              const firstX = s.points[0]?.x ?? 0;
-              const lastX = s.points[s.points.length - 1]?.x ?? width;
-              const areaPath = `${linePath} L ${lastX} ${svgHeight} L ${firstX} ${svgHeight} Z`;
-
-              return (
-                <React.Fragment key={s.key}>
-                  <motion.path
-                    d={areaPath}
-                    fill={`url(#grad-${s.key}-${chartId})`}
-                    initial={animate ? { opacity: 0 } : false}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1 }}
-                  />
-                  <motion.path
-                    d={linePath}
-                    fill="none"
-                    stroke={s.color}
-                    strokeWidth={s.strokeWidth}
-                    strokeDasharray={s.strokeDasharray}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    initial={
-                      animate
-                        ? s.strokeDasharray
-                          ? { opacity: 0 }
-                          : { pathLength: 0, opacity: 0 }
-                        : false
-                    }
-                    animate={
-                      animate
-                        ? s.strokeDasharray
-                          ? { opacity: 1 }
-                          : { pathLength: 1, opacity: 1 }
-                        : undefined
-                    }
-                    transition={{ duration: 1.5, ease: "easeInOut" }}
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </React.Fragment>
-              );
-            })}
-          </svg>
-
-          {showDots !== false && (
-            <div className="absolute inset-0 pointer-events-none touch-none">
-              {allSeriesPoints.map((s) => (
-                s.points.map((p, i) => {
-                  const isActive = hoveredIndex === i;
-                  if (showDots === 'hover' && !isActive) return null;
-
-                  return (
-                    <motion.div
-                      key={`${s.key}-${i}`}
-                      className="absolute rounded-full border-2 transition-all duration-200"
-                      style={{
-                        left: `${(p.x / width) * 100}%`,
-                        top: `${(p.y / svgHeight) * 100}%`,
-                        width: isActive ? 12 : 8,
-                        height: isActive ? 12 : 8,
-                        x: "-50%",
-                        y: "-50%",
-                        backgroundColor: isActive ? s.color : 'var(--color-card, #fff)',
-                        borderColor: s.color,
-                      }}
-                      initial={animate && showDots === true ? { scale: 0, opacity: 0 } : false}
-                      animate={{
-                        scale: 1,
-                        opacity: 1,
-                      }}
-                      transition={showDots === 'hover' ? { duration: 0.12 } : { delay: (i / data.length) * 0.5 + 1 }}
-                    />
-                  );
-                })
-              ))}
-            </div>
-          )}
-
-          {showTooltip && hoveredItem && (
-            <div
-              className={cn(
-                "absolute z-50 pointer-events-none transform -translate-x-1/2 bg-popover text-popover-fg ds-rounded border border-border p-3 shadow-xl backdrop-blur-sm flex flex-col gap-2 min-w-[140px] transition-transform duration-200",
-                isNearTop ? "translate-y-4" : "-translate-y-full -mt-12"
-              )}
-              style={{
-                left: tooltipPos.x,
-                top: tooltipPos.y
-              }}
-            >
-              <div className="flex border-b border-border pb-1 mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                  {hoveredItem[labelKey] ?? hoveredItem.label}
-                </span>
-              </div>
-              {allSeriesPoints.map(s => (
-                <div key={s.key} className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <div className="size-2 rounded-full" style={{ backgroundColor: s.color }} />
-                    <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{s.label}</span>
-                  </div>
-                  <span className="text-xs font-bold tabular-nums text-foreground">
-                    {valueFormatter(Number(hoveredItem[s.key]) || 0)}
+            {showTooltip && hoveredItem && (
+              <div
+                ref={tooltipRef}
+                className={cn(
+                  "absolute z-50 pointer-events-none transform -translate-x-1/2 bg-popover text-popover-fg ds-rounded border border-border p-3 shadow-xl backdrop-blur-sm flex flex-col gap-2 min-w-[140px] transition-transform duration-200",
+                  isNearTop ? "translate-y-4" : "-translate-y-full -mt-12"
+                )}
+                style={{
+                  left: tooltipPos.x,
+                  top: tooltipPos.y
+                }}
+              >
+                <div className="flex border-b border-border pb-1 mb-1">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    {hoveredItem[labelKey] ?? hoveredItem.label}
                   </span>
                 </div>
-              ))}
+                {allSeriesPoints.map(s => (
+                  <div key={s.key} className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2">
+                      <div className="size-2 rounded-full" style={{ backgroundColor: s.color }} />
+                      <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{s.label}</span>
+                    </div>
+                    <span className="text-xs font-bold tabular-nums text-foreground">
+                      {valueFormatter(Number(hoveredItem[s.key]) || 0)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {showLabels && (
+            <div className="flex justify-between gap-2 mt-3 shrink-0 overflow-hidden">
+              {visibleLabelIndices.map((idx) => {
+                const d = data[idx];
+                if (!d) return null;
+                return (
+                  <span
+                    key={idx}
+                    className={cn(
+                      "text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors whitespace-nowrap",
+                      hoveredIndex === idx && "text-foreground"
+                    )}
+                  >
+                    {d[labelKey] ?? d.label}
+                  </span>
+                );
+              })}
             </div>
           )}
         </div>
       </div>
-
-      {showLabels && (
-        <div className={cn("flex justify-between mt-3 shrink-0", showYAxis && "pl-10")}>
-          {data.map((d, i) => (
-            <span
-              key={i}
-              className={cn(
-                "text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors",
-                hoveredIndex === i && "text-foreground"
-              )}
-            >
-              {d[labelKey] ?? d.label}
-            </span>
-          ))}
-        </div>
-      )}
 
       {showLegend && (
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-3 shrink-0">

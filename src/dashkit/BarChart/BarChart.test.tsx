@@ -47,9 +47,9 @@ describe('BarChart', () => {
     );
     const rects = container.querySelectorAll('rect');
     expect(rects).toHaveLength(2);
-    expect(rects[0].getAttribute('width')).toBe('48');
+    expect(rects[0]?.getAttribute('width')).toBe('48');
     // groupWidth is 1000 / 2 = 500; groupPadding is (500 - 48) / 2 = 226
-    expect(rects[0].getAttribute('x')).toBe('226');
+    expect(rects[0]?.getAttribute('x')).toBe('226');
   });
 
   it('handles all-zero values without NaN attributes', () => {
@@ -82,7 +82,7 @@ describe('BarChart', () => {
     );
     const rects = container.querySelectorAll('rect');
     expect(rects).toHaveLength(4);
-    expect(rects[0].getAttribute('x')).toBe(rects[1].getAttribute('x'));
+    expect(rects[0]?.getAttribute('x')).toBe(rects[1]?.getAttribute('x'));
     expect(screen.getByText('Series 1')).toBeInTheDocument();
     expect(screen.getByText('$0')).toBeInTheDocument();
   });

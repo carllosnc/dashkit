@@ -13,19 +13,21 @@ export function buildLineChartPath(
   curve: 'linear' | 'smooth' = 'linear',
   svgHeight = 400
 ): string {
-  if (points.length === 0) return '';
-  if (points.length === 1) return `M ${points[0].x} ${points[0].y}`;
+  const first = points[0];
+  if (!first) return '';
+  if (points.length === 1) return `M ${first.x} ${first.y}`;
   if (curve === 'linear' || points.length === 2) {
     return points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
   }
 
   const clampY = (y: number) => Math.max(0, Math.min(svgHeight, y));
-  let path = `M ${points[0].x} ${points[0].y}`;
+  let path = `M ${first.x} ${first.y}`;
   for (let i = 0; i < points.length - 1; i++) {
     const p0 = points[Math.max(0, i - 1)];
     const p1 = points[i];
     const p2 = points[i + 1];
     const p3 = points[Math.min(points.length - 1, i + 2)];
+    if (!p0 || !p1 || !p2 || !p3) continue;
 
     const cp1x = p1.x + (p2.x - p0.x) / 6;
     const cp1y = clampY(p1.y + (p2.y - p0.y) / 6);
@@ -118,8 +120,9 @@ export function useLineChart({
   };
 
   const handleTouchMove = (e: React.TouchEvent<SVGSVGElement>) => {
-    if (e.touches.length > 0) {
-      updateHoverFromClientX(e.touches[0].clientX);
+    const touch = e.touches[0];
+    if (touch) {
+      updateHoverFromClientX(touch.clientX);
     }
   };
 

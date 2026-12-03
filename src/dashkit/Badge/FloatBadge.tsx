@@ -52,7 +52,8 @@ export const FloatBadge = React.forwardRef<HTMLDivElement, FloatBadgeProps>(func
           className
         )}
         style={{
-          marginTop: offset ? offset[1] : undefined,
+          marginTop: offset && (position === 'top-left' || position === 'top-right') ? offset[1] : undefined,
+          marginBottom: offset && (position === 'bottom-left' || position === 'bottom-right') ? -offset[1] : undefined,
           marginRight: offset && (position === 'top-right' || position === 'bottom-right') ? -offset[0] : undefined,
           marginLeft: offset && (position === 'top-left' || position === 'bottom-left') ? offset[0] : undefined,
         }}

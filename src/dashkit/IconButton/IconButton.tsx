@@ -5,7 +5,7 @@ import { cn } from '../utils/cn';
 import type { StrictVariantProps } from '../utils/types';
 
 const iconButtonVariants = cva(
-  'inline-flex items-center justify-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent cursor-pointer whitespace-nowrap select-none shrink-0 font-medium active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none',
+  'inline-flex items-center justify-center transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent cursor-pointer whitespace-nowrap select-none shrink-0 font-medium active:scale-[0.97] motion-reduce:active:scale-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none',
   {
     variants: {
       variant: {
@@ -91,7 +91,7 @@ type IconButtonBaseProps = Omit<StrictVariantProps<typeof iconButtonVariants>, '
 export type IconButtonProps = IconButtonBaseProps &
   (
     | (Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'> & { href?: never })
-    | (Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'color'> & { href: string })
+    | (Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'color'> & { href: string; disabled?: boolean })
   );
 
 /**
@@ -116,8 +116,10 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(function Icon
   const content = <span className="flex items-center justify-center">{icon}</span>;
 
   if (isLink) {
-    const { href, target, rel, ...rest } = props as React.AnchorHTMLAttributes<HTMLAnchorElement>;
-    const isDisabled = 'disabled' in props && Boolean(props.disabled);
+    const { href, target, rel, disabled, onClick, ...rest } = props as React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+      disabled?: boolean;
+    };
+    const isDisabled = Boolean(disabled);
     return (
       <a
         ref={ref as React.Ref<HTMLAnchorElement>}
@@ -126,6 +128,7 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(function Icon
         rel={rel}
         aria-disabled={isDisabled || undefined}
         tabIndex={isDisabled ? -1 : undefined}
+        onClick={isDisabled ? (e) => e.preventDefault() : onClick}
         className={classes}
         {...rest}
       >

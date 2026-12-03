@@ -13,7 +13,7 @@ describe('OtpInput', () => {
     render(<OtpInput length={4} />);
     const inputs = screen.getAllByRole('textbox');
     
-    fireEvent.change(inputs[0], { target: { value: '1' } });
+    fireEvent.change(inputs[0]!, { target: { value: '1' } });
     expect(document.activeElement).toBe(inputs[1]);
   });
 
@@ -25,9 +25,9 @@ describe('OtpInput', () => {
     render(<TestWrapper />);
     const inputs = screen.getAllByRole('textbox');
     
-    inputs[1].focus();
-    fireEvent.change(inputs[1], { target: { value: '' } });
-    fireEvent.keyDown(inputs[1], { key: 'Backspace' });
+    inputs[1]!.focus();
+    fireEvent.change(inputs[1]!, { target: { value: '' } });
+    fireEvent.keyDown(inputs[1]!, { key: 'Backspace' });
     expect(document.activeElement).toBe(inputs[0]);
   });
 
@@ -41,7 +41,7 @@ describe('OtpInput', () => {
       value: { getData: () => '1234' }
     });
     
-    fireEvent(inputs[0], pasteEvent);
+    fireEvent(inputs[0]!, pasteEvent);
     expect(handleChange).toHaveBeenCalledWith('1234');
   });
 });

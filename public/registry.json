@@ -86,7 +86,7 @@
         "useAreaChart"
       ],
       "propsDefinitions": [
-        "export interface AreaChartProps extends React.ComponentPropsWithoutRef<'div'> {\r\n  data: Record<string, string | number>[];\r\n  series: AreaChartSeries[];\r\n  /** @default '100%' */\r\n  height?: number | string;\r\n  /** @default true */\r\n  showGrid?: boolean;\r\n  /** @default true */\r\n  showLabels?: boolean;\r\n  /** @default true */\r\n  showTooltip?: boolean;\r\n  /** @default true */\r\n  animate?: boolean;\r\n  /** @default 'linear' */\r\n  curve?: 'linear' | 'smooth';\r\n  /** @default true */\r\n  showDots?: boolean | 'hover';\r\n  /** @default false */\r\n  showYAxis?: boolean;\r\n  /** @default false */\r\n  showLegend?: boolean;\r\n  /** Key in `data` items used for x-axis and tooltip labels. @default 'label' */\r\n  labelKey?: string;\r\n  /** Custom formatter for Y-axis ticks and tooltip values. */\r\n  valueFormatter?: (value: number) => string;\r\n  /** Accessible label for the chart SVG. @default 'Area chart' */\r\n  ariaLabel?: string;\r\n}\r\n\r\n/**\r\n * Prop-driven (`data`, `series`) responsive SVG area chart with grid, labels, and interactive tooltips.\r\n *\r\n * @example\r\n * ```tsx\r\n * <AreaChart\r\n *   data={[{ label: 'Jan', revenue: 4200 }, { label: 'Feb', revenue: 5100 }]}\r\n *   series={[{ key: 'revenue', label: 'Revenue' }]}\r\n * />\r\n * ```\r\n */",
+        "export interface AreaChartProps extends React.ComponentPropsWithoutRef<'div'> {\r\n  data: Record<string, string | number>[];\r\n  series: AreaChartSeries[];\r\n  /** @default '100%' */\r\n  height?: number | string;\r\n  /** @default true */\r\n  showGrid?: boolean;\r\n  /** @default true */\r\n  showLabels?: boolean;\r\n  /** Maximum number of X-axis labels displayed before evenly thinning ticks. @default 8 */\r\n  maxLabels?: number;\r\n  /** @default true */\r\n  showTooltip?: boolean;\r\n  /** @default true */\r\n  animate?: boolean;\r\n  /** @default 'linear' */\r\n  curve?: 'linear' | 'smooth';\r\n  /** @default true */\r\n  showDots?: boolean | 'hover';\r\n  /** @default false */\r\n  showYAxis?: boolean;\r\n  /** @default false */\r\n  showLegend?: boolean;\r\n  /** Key in `data` items used for x-axis and tooltip labels. @default 'label' */\r\n  labelKey?: string;\r\n  /** Custom formatter for Y-axis ticks and tooltip values. */\r\n  valueFormatter?: (value: number) => string;\r\n  /** Accessible label for the chart SVG. @default 'Area chart' */\r\n  ariaLabel?: string;\r\n}\r\n\r\n/**\r\n * Prop-driven (`data`, `series`) responsive SVG area chart with grid, labels, and interactive tooltips.\r\n *\r\n * @example\r\n * ```tsx\r\n * <AreaChart\r\n *   data={[{ label: 'Jan', revenue: 4200 }, { label: 'Feb', revenue: 5100 }]}\r\n *   series={[{ key: 'revenue', label: 'Revenue' }]}\r\n * />\r\n * ```\r\n */",
         "export interface UseAreaChartProps {\r\n  data: Record<string, string | number>[];\r\n  series: AreaChartSeries[];\r\n  width?: number;\r\n  svgHeight?: number;\r\n  defaultColors?: string[];\r\n}"
       ]
     },
@@ -137,7 +137,7 @@
         "Backdrop"
       ],
       "propsDefinitions": [
-        "export interface BackdropProps extends HTMLMotionProps<'div'> {\r\n  /** @default true */\r\n  show?: boolean;\r\n  /** @default true */\r\n  blur?: boolean;\r\n  /** @default false */\r\n  transparent?: boolean;\r\n  /** @default true */\r\n  fixed?: boolean;\r\n  children?: React.ReactNode;\r\n}\r\n\r\n/**\r\n * Animated modal/drawer overlay backdrop (`children` optional).\r\n *\r\n * @example\r\n * ```tsx\r\n * <Backdrop isOpen={open} onClick={() => setOpen(false)} />\r\n * ```\r\n */"
+        "export interface BackdropProps extends HTMLMotionProps<'div'> {\r\n  /** @default true */\r\n  show?: boolean;\r\n  /** @default true */\r\n  blur?: boolean;\r\n  /** @default false */\r\n  transparent?: boolean;\r\n  /** @default true */\r\n  fixed?: boolean;\r\n  children?: React.ReactNode;\r\n}\r\n\r\n/**\r\n * Animated modal/drawer overlay backdrop (`children` optional).\r\n *\r\n * @example\r\n * ```tsx\r\n * <Backdrop show={open} onClick={() => setOpen(false)} />\r\n * ```\r\n */"
       ]
     },
     "badge": {
@@ -152,7 +152,6 @@
         "src/dashkit/Badge/index.ts"
       ],
       "dependencies": [
-        "framer-motion",
         "clsx",
         "tailwind-merge",
         "class-variance-authority"
@@ -163,7 +162,7 @@
         "FloatBadge"
       ],
       "propsDefinitions": [
-        "export interface BadgeProps extends Omit<HTMLMotionProps<'span'>, 'content'> {\r\n  content?: React.ReactNode;\r\n  /** @default 'success' */\r\n  color?: BadgeColor;\r\n  /** @default 'solid' */\r\n  variant?: BadgeVariant;\r\n  /** @default false */\r\n  pulse?: boolean;\r\n  /** @default false */\r\n  dot?: boolean;\r\n  /** @default true */\r\n  show?: boolean;\r\n  /** @default 99 */\r\n  max?: number;\r\n}\r\n\r\n/**\r\n * Prop-driven status or count indicator (`content`, `variant`, `color`, `dot`, `pulse`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <Badge variant=\"soft\" color=\"success\" content=\"Active\" />\r\n * ```\r\n */",
+        "export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'content'> {\r\n  content?: React.ReactNode;\r\n  /** @default 'success' */\r\n  color?: BadgeColor;\r\n  /** @default 'solid' */\r\n  variant?: BadgeVariant;\r\n  /** @default false */\r\n  pulse?: boolean;\r\n  /** @default false */\r\n  dot?: boolean;\r\n  /** @default true */\r\n  show?: boolean;\r\n  /** @default 99 */\r\n  max?: number;\r\n}\r\n\r\n/**\r\n * Prop-driven status or count indicator (`content`, `variant`, `color`, `dot`, `pulse`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <Badge variant=\"soft\" color=\"success\" content=\"Active\" />\r\n * ```\r\n */",
         "export interface FloatBadgeProps extends BadgeProps {\r\n  children: React.ReactNode;\r\n  /** @default 'top-right' */\r\n  position?: BadgePosition;\r\n  offset?: [number, number];\r\n}"
       ]
     },
@@ -295,7 +294,7 @@
         "ButtonGroupItem"
       ],
       "propsDefinitions": [
-        "export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {\r\n  children: ReactNode;\r\n  className?: string;\r\n  /** @default false */\r\n  vertical?: boolean;\r\n}\r\n\r\n/**\r\n * Compound segmented button container (`children` with `ButtonGroupItem`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <ButtonGroup>\r\n *   <ButtonGroupItem selected>Day</ButtonGroupItem>\r\n *   <ButtonGroupItem>Week</ButtonGroupItem>\r\n * </ButtonGroup>\r\n * ```\r\n */",
+        "export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {\r\n  children: ReactNode;\r\n  className?: string;\r\n  /** @default 'segmented' */\r\n  variant?: ButtonGroupVariant;\r\n  /** @default false */\r\n  vertical?: boolean;\r\n}\r\n\r\n/**\r\n * Compound segmented button container (`children` with `ButtonGroupItem`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <ButtonGroup>\r\n *   <ButtonGroupItem selected>Day</ButtonGroupItem>\r\n *   <ButtonGroupItem>Week</ButtonGroupItem>\r\n * </ButtonGroup>\r\n * ```\r\n */",
         "export interface ButtonGroupItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {\r\n  /** @default false */\r\n  selected?: boolean;\r\n}"
       ]
     },
@@ -331,7 +330,7 @@
         "CardFooter"
       ],
       "propsDefinitions": [
-        "export type CardProps = Omit<HTMLMotionProps<'div'>, 'title'> &\r\n  StrictVariantProps<typeof cardVariants> & {\r\n    /** @default false */\r\n    animate?: boolean;\r\n    ref?: React.Ref<HTMLDivElement>;\r\n  };\r\n\r\n/**\r\n * Compound surface container (`children` with `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <Card>\r\n *   <CardHeader>\r\n *     <CardTitle>Summary</CardTitle>\r\n *   </CardHeader>\r\n *   <CardContent>Body</CardContent>\r\n * </Card>\r\n * ```\r\n */",
+        "export type CardProps = Omit<HTMLMotionProps<'div'>, 'title'> &\r\n  StrictVariantProps<typeof cardVariants> & {\r\n    /** @default false */\r\n    animate?: boolean;\r\n  };\r\n\r\n/**\r\n * Compound surface container (`children` with `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <Card>\r\n *   <CardHeader>\r\n *     <CardTitle>Summary</CardTitle>\r\n *   </CardHeader>\r\n *   <CardContent>Body</CardContent>\r\n * </Card>\r\n * ```\r\n */",
         "export interface CardHeaderProps extends React.HTMLAttributes<HTMLDivElement> {\r\n  leftIcon?: React.ReactNode;\r\n  action?: React.ReactNode;\r\n  ref?: React.Ref<HTMLDivElement>;\r\n}",
         "export type CardTitleProps = React.HTMLAttributes<HTMLHeadingElement> & {\r\n  /** @default 'h3' */\r\n  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';\r\n  ref?: React.Ref<HTMLHeadingElement>;\r\n};",
         "export type CardDescriptionProps = React.ComponentPropsWithRef<'p'>;",
@@ -374,15 +373,14 @@
       "dependencies": [
         "clsx",
         "tailwind-merge",
-        "class-variance-authority",
-        "react-icons"
+        "class-variance-authority"
       ],
       "registryDependencies": [],
       "exports": [
         "Chip"
       ],
       "propsDefinitions": [
-        "export interface ChipProps\r\n  extends Omit<React.HTMLAttributes<HTMLButtonElement | HTMLDivElement>, 'onClick' | 'color'> {\r\n  label: React.ReactNode;\r\n  icon?: React.ReactNode;\r\n  /** @default 'tonal' */\r\n  variant?: ChipVariant;\r\n  /** @default 'base' */\r\n  color?: ChipColor;\r\n  /** @default false */\r\n  selected?: boolean;\r\n  /** @default false */\r\n  disabled?: boolean;\r\n  onClick?: (event: React.MouseEvent<HTMLButtonElement | HTMLDivElement>) => void;\r\n  onDelete?: (event: React.MouseEvent<HTMLButtonElement>) => void;\r\n}\r\n\r\n/**\r\n * Prop-driven (`label`, `variant`, `color`) compact tag or filter pill with optional delete/click actions.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Chip label=\"TypeScript\" variant=\"tonal\" color=\"primary\" onDelete={handleRemove} />\r\n * ```\r\n */"
+        "export interface ChipProps\r\n  extends Omit<React.HTMLAttributes<HTMLButtonElement | HTMLDivElement>, 'onClick' | 'color'> {\r\n  label: React.ReactNode;\r\n  icon?: React.ReactNode;\r\n  /** @default 'tonal' */\r\n  variant?: ChipVariant;\r\n  /** @default 'base' */\r\n  color?: ChipColor;\r\n  /** @default false */\r\n  selected?: boolean;\r\n  /** @default false */\r\n  disabled?: boolean;\r\n  onClick?: (event: React.MouseEvent<HTMLButtonElement | HTMLDivElement>) => void;\r\n  onDelete?: (event: React.MouseEvent<HTMLButtonElement>) => void;\r\n  /**\r\n   * Accessible label for the remove button when `onDelete` is provided.\r\n   * @default 'Remove'\r\n   */\r\n  deleteLabel?: string;\r\n}\r\n\r\n/**\r\n * Prop-driven (`label`, `variant`, `color`) compact tag or filter pill with optional delete/click actions.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Chip label=\"TypeScript\" variant=\"tonal\" color=\"primary\" onDelete={handleRemove} />\r\n * ```\r\n */"
       ]
     },
     "circularprogress": {
@@ -499,8 +497,7 @@
       ],
       "dependencies": [
         "clsx",
-        "tailwind-merge",
-        "react-icons"
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "input",
@@ -511,7 +508,7 @@
         "CopyField"
       ],
       "propsDefinitions": [
-        "export interface CopyFieldProps {\r\n  label?: string;\r\n  description?: string;\r\n  value: string;\r\n  className?: string;\r\n  /** @default true */\r\n  showToast?: boolean;\r\n}\r\n\r\n/**\r\n * Prop-driven (`value`) read-only input with one-click clipboard copy feedback.\r\n *\r\n * @example\r\n * ```tsx\r\n * <CopyField label=\"API Key\" value=\"dk_live_123456\" />\r\n * ```\r\n */"
+        "export interface CopyFieldProps {\r\n  label?: string;\r\n  description?: string;\r\n  value: string;\r\n  className?: string;\r\n  /** @default true */\r\n  showToast?: boolean;\r\n  onCopy?: (value: string) => void;\r\n}\r\n\r\n/**\r\n * Prop-driven (`value`) read-only input with one-click clipboard copy feedback.\r\n *\r\n * @example\r\n * ```tsx\r\n * <CopyField label=\"API Key\" value=\"dk_live_123456\" />\r\n * ```\r\n */"
       ]
     },
     "datefield": {
@@ -790,7 +787,7 @@
         "IconButton"
       ],
       "propsDefinitions": [
-        "export type IconButtonProps = IconButtonBaseProps &\r\n  (\r\n    | (Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'> & { href?: never })\r\n    | (Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'color'> & { href: string })\r\n  );\r\n\r\n/**\r\n * Prop-driven (`icon`) square or pill action button; renders `<a>` automatically when `href` is passed.\r\n *\r\n * @example\r\n * ```tsx\r\n * <IconButton icon={<PlusIcon />} aria-label=\"Add item\" variant=\"soft\" />\r\n * ```\r\n */"
+        "export type IconButtonProps = IconButtonBaseProps &\r\n  (\r\n    | (Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'> & { href?: never })\r\n    | (Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'color'> & { href: string; disabled?: boolean })\r\n  );\r\n\r\n/**\r\n * Prop-driven (`icon`) square or pill action button; renders `<a>` automatically when `href` is passed.\r\n *\r\n * @example\r\n * ```tsx\r\n * <IconButton icon={<PlusIcon />} aria-label=\"Add item\" variant=\"soft\" />\r\n * ```\r\n */"
       ]
     },
     "imageexpander": {
@@ -839,7 +836,7 @@
         "Input"
       ],
       "propsDefinitions": [
-        "export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'prefix' | 'size'> {\r\n  label?: string;\r\n  leftIcon?: ReactNode;\r\n  rightIcon?: ReactNode;\r\n  prefix?: ReactNode;\r\n  suffix?: ReactNode;\r\n  error?: string;\r\n  helperText?: string;\r\n  mask?: RegExp;\r\n  formatter?: (value: string) => string;\r\n  /** @default 'md' */\r\n  size?: 'sm' | 'md' | 'lg';\r\n  wrapperClassName?: string;\r\n}\r\n\r\n/**\r\n * Text input with optional `label`, `description`, `error`, and `leftIcon`/`rightIcon` slots.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Input label=\"Email\" type=\"email\" placeholder=\"you@acme.dev\" />\r\n * ```\r\n */"
+        "export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'prefix' | 'size'> {\r\n  label?: string;\r\n  leftIcon?: ReactNode;\r\n  rightIcon?: ReactNode;\r\n  prefix?: ReactNode;\r\n  suffix?: ReactNode;\r\n  error?: string;\r\n  helperText?: string;\r\n  mask?: RegExp;\r\n  formatter?: (value: string) => string;\r\n  /** @default 'md' */\r\n  size?: 'sm' | 'md' | 'lg';\r\n  wrapperClassName?: string;\r\n  inputClassName?: string;\r\n}\r\n\r\n/**\r\n * Text input with optional `label`, `helperText`, `error`, and `leftIcon`/`rightIcon` slots.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Input label=\"Email\" type=\"email\" placeholder=\"you@acme.dev\" />\r\n * ```\r\n */"
       ]
     },
     "linechart": {
@@ -910,8 +907,7 @@
         "framer-motion",
         "clsx",
         "tailwind-merge",
-        "class-variance-authority",
-        "react-icons"
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "backdrop",
@@ -922,6 +918,8 @@
         "ModalContent",
         "ModalFooter",
         "ModalHeader",
+        "ModalContext",
+        "useModalContext",
         "useModal"
       ],
       "propsDefinitions": [
@@ -1129,7 +1127,6 @@
         "src/dashkit/ProgressBar/index.ts"
       ],
       "dependencies": [
-        "framer-motion",
         "clsx",
         "tailwind-merge",
         "class-variance-authority"
@@ -1140,8 +1137,8 @@
         "useProgressBar"
       ],
       "propsDefinitions": [
-        "export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {\r\n  value: number;\r\n  /** @default 100 */\r\n  max?: number;\r\n  /** @default false */\r\n  showLabel?: boolean;\r\n  /** @default 'top' */\r\n  labelPosition?: 'top' | 'side';\r\n  /** @default 'primary' */\r\n  color?: ProgressBarColor;\r\n  /** @default 'sm' */\r\n  size?: ProgressBarSize;\r\n  /** @default true */\r\n  animate?: boolean;\r\n  label?: React.ReactNode;\r\n}\r\n\r\n/**\r\n * Prop-driven (`value`) linear progress bar with semantic color variants.\r\n *\r\n * @example\r\n * ```tsx\r\n * <ProgressBar value={68} color=\"primary\" showValue />\r\n * ```\r\n */",
-        "export interface UseProgressBarProps {\n  value: number;\n  max: number;\n}"
+        "export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {\r\n  value: number;\r\n  /** @default 100 */\r\n  max?: number;\r\n  /** @default false */\r\n  showLabel?: boolean;\r\n  /** @default 'top' */\r\n  labelPosition?: 'top' | 'side';\r\n  /** @default 'primary' */\r\n  color?: ProgressBarColor;\r\n  /** @default 'sm' */\r\n  size?: ProgressBarSize;\r\n  /** @default true */\r\n  animate?: boolean;\r\n  label?: React.ReactNode;\r\n}\r\n\r\n/**\r\n * Prop-driven (`value`) linear progress bar with semantic color variants.\r\n *\r\n * @example\r\n * ```tsx\r\n * <ProgressBar value={68} color=\"primary\" showLabel />\r\n * ```\r\n */",
+        "export interface UseProgressBarProps {\r\n  value: number;\r\n  max: number;\r\n}"
       ]
     },
     "radio": {
@@ -1166,7 +1163,7 @@
       ],
       "propsDefinitions": [
         "export interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {\r\n  label?: string;\r\n  description?: string;\r\n}\r\n\r\n/**\r\n * Accessible radio input with optional `label` and `description` props.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Radio name=\"plan\" label=\"Pro Plan\" value=\"pro\" checked={plan === 'pro'} onChange={() => setPlan('pro')} />\r\n * ```\r\n */",
-        "export interface UseRadioProps {\n  id?: string;\n}"
+        "export interface UseRadioProps {\r\n  id?: string;\r\n}"
       ]
     },
     "radio-card": {
@@ -1344,7 +1341,7 @@
       ],
       "propsDefinitions": [
         "export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'value' | 'defaultValue'> {\r\n  label?: string;\r\n  description?: string;\r\n  value?: number;\r\n  defaultValue?: number;\r\n  onChange?: (value: number) => void;\r\n  /** @default false */\r\n  showValue?: boolean;\r\n}\r\n\r\n/**\r\n * Prop-driven (`value`, `onChange`, `min`, `max`) range slider input.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Slider label=\"Volume\" min={0} max={100} value={volume} onChange={setVolume} />\r\n * ```\r\n */",
-        "export interface UseSliderProps {\n  id?: string;\n  min?: string | number;\n  max?: string | number;\n  value?: string | number;\n  defaultValue?: string | number;\n  onChange?: (value: number) => void;\n}"
+        "export interface UseSliderProps {\r\n  id?: string;\r\n  min?: string | number;\r\n  max?: string | number;\r\n  value?: string | number;\r\n  defaultValue?: string | number;\r\n  onChange?: (value: number) => void;\r\n}"
       ]
     },
     "spinner": {
@@ -1358,7 +1355,6 @@
         "src/dashkit/Spinner/index.ts"
       ],
       "dependencies": [
-        "framer-motion",
         "clsx",
         "tailwind-merge"
       ],
@@ -1383,8 +1379,7 @@
       "dependencies": [
         "framer-motion",
         "clsx",
-        "tailwind-merge",
-        "react-icons"
+        "tailwind-merge"
       ],
       "registryDependencies": [
         "card",
@@ -1395,7 +1390,7 @@
         "StatsCard"
       ],
       "propsDefinitions": [
-        "export interface StatsCardProps extends Omit<React.ComponentPropsWithoutRef<typeof Card>, 'title' | 'children'> {\r\n  title: string;\r\n  value: number;\r\n  /** @default \"\" */\r\n  prefix?: string;\r\n  /** @default \"\" */\r\n  suffix?: string;\r\n  /** @default 0 */\r\n  precision?: number;\r\n  trend?: number;\r\n  trendLabel?: string;\r\n  icon?: React.ReactNode;\r\n  description?: string;\r\n  /** @default 'neutral' */\r\n  status?: 'success' | 'danger' | 'warning' | 'info' | 'neutral';\r\n  /** @default false */\r\n  animate?: boolean;\r\n  chart?: {\r\n    data: number[];\r\n    color?: string;\r\n  };\r\n}"
+        "export interface StatsCardProps extends Omit<React.ComponentPropsWithoutRef<typeof Card>, 'title' | 'children'> {\r\n  title: string;\r\n  value?: number;\r\n  /** @default \"\" */\r\n  prefix?: string;\r\n  /** @default \"\" */\r\n  suffix?: string;\r\n  /** @default 0 */\r\n  precision?: number;\r\n  trend?: number;\r\n  trendLabel?: string;\r\n  icon?: React.ReactNode;\r\n  description?: string;\r\n  /** @default 'neutral' */\r\n  status?: 'success' | 'danger' | 'warning' | 'info' | 'neutral';\r\n  /** @default false */\r\n  animate?: boolean;\r\n  /**\r\n   * Renders a skeleton placeholder while preserving card title and dimensions.\r\n   * @default false\r\n   */\r\n  loading?: boolean;\r\n  chart?: {\r\n    data: number[];\r\n    color?: string;\r\n  };\r\n}"
       ]
     },
     "stepper": {
@@ -1469,7 +1464,7 @@
       ],
       "propsDefinitions": [
         "export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {\r\n  label?: string;\r\n  description?: string;\r\n}\r\n\r\n/**\r\n * Accessible toggle switch with optional `label` and `description` props.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Switch label=\"Email alerts\" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />\r\n * ```\r\n */",
-        "export interface UseSwitchProps {\n  id?: string;\n}"
+        "export interface UseSwitchProps {\r\n  id?: string;\r\n}"
       ]
     },
     "systemlogs": {
@@ -1607,8 +1602,8 @@
         "useTextarea"
       ],
       "propsDefinitions": [
-        "export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {\r\n  label?: string;\r\n  error?: string;\r\n  helperText?: string;\r\n  /** @default false */\r\n  autoGrow?: boolean;\r\n}\r\n\r\n/**\r\n * Multi-line text input with optional `label`, `description`, and `error` props.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Textarea label=\"Notes\" rows={4} placeholder=\"Write a summary...\" />\r\n * ```\r\n */",
-        "export interface UseTextareaProps {\n  id?: string;\n  autoGrow?: boolean;\n  value?: string | number | readonly string[];\n  onChange?: (e: ChangeEvent<HTMLTextAreaElement>) => void;\n}"
+        "export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {\r\n  label?: string;\r\n  error?: string;\r\n  helperText?: string;\r\n  /** @default false */\r\n  autoGrow?: boolean;\r\n  wrapperClassName?: string;\r\n}\r\n\r\n/**\r\n * Multi-line text input with optional `label`, `helperText`, and `error` props.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Textarea label=\"Notes\" rows={4} placeholder=\"Write a summary...\" />\r\n * ```\r\n */",
+        "export interface UseTextareaProps {\r\n  id?: string;\r\n  autoGrow?: boolean;\r\n  value?: string | number | readonly string[];\r\n  onChange?: (e: ChangeEvent<HTMLTextAreaElement>) => void;\r\n}"
       ]
     },
     "toast": {
@@ -1625,8 +1620,7 @@
       "dependencies": [
         "framer-motion",
         "clsx",
-        "tailwind-merge",
-        "react-icons"
+        "tailwind-merge"
       ],
       "registryDependencies": [],
       "exports": [

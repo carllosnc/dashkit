@@ -181,6 +181,41 @@ describe('Modal', () => {
     rerender(<Harness isOpen={false} />);
     expect(document.activeElement).toBe(outside);
   });
+
+  it('auto-wires aria-labelledby from ModalHeader when labelledBy and label are omitted', () => {
+    render(
+      <Modal isOpen={true} onClose={onClose}>
+        <ModalHeader>
+          <h3>Auto Title</h3>
+        </ModalHeader>
+        <ModalContent>Body</ModalContent>
+      </Modal>
+    );
+
+    const dialog = screen.getByRole('dialog');
+    const labelledBy = dialog.getAttribute('aria-labelledby');
+    expect(labelledBy).toBeTruthy();
+    expect(document.getElementById(labelledBy!)).toHaveTextContent('Auto Title');
+  });
+
+  it('closes only the topmost modal on Escape when stacked', () => {
+    const onCloseFirst = vi.fn();
+    const onCloseSecond = vi.fn();
+    render(
+      <>
+        <Modal isOpen={true} onClose={onCloseFirst}>
+          <ModalContent>First</ModalContent>
+        </Modal>
+        <Modal isOpen={true} onClose={onCloseSecond}>
+          <ModalContent>Second</ModalContent>
+        </Modal>
+      </>
+    );
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onCloseSecond).toHaveBeenCalledTimes(1);
+    expect(onCloseFirst).not.toHaveBeenCalled();
+  });
 });
 
 

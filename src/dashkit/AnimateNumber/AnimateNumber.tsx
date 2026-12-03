@@ -48,9 +48,9 @@ export const AnimateNumber = forwardRef<HTMLSpanElement, AnimateNumberProps>(fun
     <span ref={ref} data-slot="animate-number" aria-label={fullString} className={className} {...props}>
       <span aria-hidden="true">
         {chars.map((char, index) => (
-          <Digit 
-            key={index} 
-            char={char} 
+          <Digit
+            key={chars.length - 1 - index}
+            char={char}
             duration={duration}
           />
         ))}

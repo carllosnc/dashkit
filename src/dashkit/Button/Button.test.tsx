@@ -62,6 +62,18 @@ describe('Button', () => {
 
     rerender(<Button>Click Me</Button>);
     button = screen.getByRole('button');
-    expect(button).toHaveClass('rounded-full');
+    expect(button).toHaveClass('ds-button-radius');
+  });
+
+  it('forwards props and disables links when asChild and disabled are set', () => {
+    render(
+      <Button asChild disabled data-testid="disabled-link">
+        <a href="/delete">Delete</a>
+      </Button>
+    );
+    const link = screen.getByTestId('disabled-link');
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).not.toHaveAttribute('href');
+    expect(link).toHaveAttribute('tabindex', '-1');
   });
 });

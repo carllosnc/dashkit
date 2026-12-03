@@ -3647,7 +3647,7 @@ function App() {
 - Category: Forms & Inputs
 - Slug: `copyfield`
 - Installation: `bunx carllosnc/dashkit add copyfield`
-- NPM Dependencies: `clsx`, `tailwind-merge`, `react-icons`
+- NPM Dependencies: `clsx`, `tailwind-merge`
 - Dashkit Dependencies: `input`, `iconbutton`, `toast`
 
 A specialized input component designed for displaying read-only text that needs to be copied to the clipboard, such as invite links, API keys, or referral codes.
@@ -3795,7 +3795,7 @@ export function Example() {
 - Category: Feedback & Overlays
 - Slug: `modal`
 - Installation: `bunx carllosnc/dashkit add modal`
-- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`, `class-variance-authority`, `react-icons`
+- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`, `class-variance-authority`
 - Dashkit Dependencies: `backdrop`, `iconbutton`
 
 => {
@@ -4765,7 +4765,7 @@ Tooltips can be positioned on the `top`, `bottom`, `left`, or `right` of the tri
 - Category: Feedback & Overlays
 - Slug: `toast`
 - Installation: `bunx carllosnc/dashkit add toast`
-- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`, `react-icons`
+- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`
 
 => {
   const showStacked = () => {
@@ -5025,7 +5025,7 @@ You can pass children to the backdrop, which will be centered on top of the over
 - Category: Feedback & Overlays
 - Slug: `spinner`
 - Installation: `bunx carllosnc/dashkit add spinner`
-- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`
+- NPM Dependencies: `clsx`, `tailwind-merge`
 
 A sleek, high-performance loading indicator built with SVG and CSS animations.
 
@@ -5121,7 +5121,7 @@ Spinners are commonly used alongside text labels to indicate specific processing
 - Category: Feedback & Overlays
 - Slug: `progressbar`
 - Installation: `bunx carllosnc/dashkit add progressbar`
-- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`, `class-variance-authority`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `class-variance-authority`
 
 Animated, fluid indicators for tracking task completion, loading states, or data metrics with high precision.
 
@@ -5743,7 +5743,7 @@ Cluster multiple avatars together with automatic truncation using the `max` prop
 - Category: Data Display & Metrics
 - Slug: `badge`
 - Installation: `bunx carllosnc/dashkit add badge`
-- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`, `class-variance-authority`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `class-variance-authority`
 
 Visual indicators used for counts, statuses, or high-priority labels. Dashkit provides two distinct badge components optimized for different use cases.
 
@@ -5994,7 +5994,7 @@ Combine badges with other components to create rich status indicators.
 - Category: Data Display & Metrics
 - Slug: `chip`
 - Installation: `bunx carllosnc/dashkit add chip`
-- NPM Dependencies: `clsx`, `tailwind-merge`, `class-variance-authority`, `react-icons`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `class-variance-authority`
 
 => {
   const [selectedChips, setSelectedChips] = useState(['React', 'Vite']);
@@ -6273,7 +6273,7 @@ You can also use `divider` on all but the last item via array index:
 - Category: Data Display & Metrics
 - Slug: `statscard`
 - Installation: `bunx carllosnc/dashkit add statscard`
-- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`, `react-icons`
+- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`
 - Dashkit Dependencies: `card`, `animatenumber`, `divider`
 
 A high-level component for displaying key performance indicators, metrics, and trends at a glance.
@@ -6433,7 +6433,13 @@ export default () => (
 | `status` | `'success' \| 'danger' \| 'warning' \| 'info' \| 'neutral'` | `'neutral'` | Semantic status that controls trend colors and icons. |
 | `description` | `string` | - | Supporting text displayed at the bottom. |
 | `chart` | `{ data: number[], color?: string }` | - | Data for the sparkline chart. |
-| `animate` | `boolean` | `true` | Enable entry and number animations. |
+| `animate` | `boolean` | `false` | Enable entry and sparkline animations. |
+| `loading` | `boolean` | `false` | Render skeleton placeholders while preserving card title and dimensions. |
+
+
+### Testing Notes
+
+Because `StatsCard` renders its value using `AnimateNumber` (splitting digits into individual `` elements), query formatted numbers with `getByLabelText("$48,250")` rather than `getByText`. If running tests under `happy-dom`, set `MotionGlobalConfig.skipAnimations = true` in your test setup.
 
 
 ## AnimateNumber
@@ -6506,6 +6512,11 @@ You can customize the precision, add prefixes/suffixes, and control the duration
 - **Top-to-Bottom Movement**: New values slide in from above while old ones exit below.
 - **Localization Support**: Automatically handles thousands separators and decimal markers via `Intl.NumberFormat`.
 - **Customizable Duration**: Control the speed of each character's vertical transition.
+
+### Testing Notes
+
+- **Testing Library**: Because each digit renders in its own animated ``, `getByText("1,250")` does not match the formatted number. Use `getByLabelText("1,250")` instead, which matches the built-in `aria-label`.
+- **`happy-dom` + `framer-motion`**: Set `MotionGlobalConfig.skipAnimations = true` in your test setup to prevent `AbortError` rejections from `motion-dom` Web Animations on unmount.
 
 ### API
 

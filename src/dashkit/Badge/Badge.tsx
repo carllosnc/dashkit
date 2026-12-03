@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { motion, AnimatePresence, type HTMLMotionProps } from 'framer-motion';
 import { cva } from 'class-variance-authority';
 import { cn } from '../utils/cn';
 
@@ -68,7 +67,7 @@ const pulseColorClasses: Record<BadgeColor, string> = {
 export type BadgeVariant = 'solid' | 'soft';
 export type BadgeColor = 'primary' | 'success' | 'warning' | 'danger' | 'error' | 'info' | 'base';
 
-export interface BadgeProps extends Omit<HTMLMotionProps<'span'>, 'content'> {
+export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'content'> {
   content?: React.ReactNode;
   /** @default 'success' */
   color?: BadgeColor;
@@ -114,35 +113,33 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badg
 
   const colorKey = color === 'error' ? 'danger' : color;
 
+  if (!show) return null;
+
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.span
-          ref={ref}
-          data-slot="badge"
-          className={cn(
-            badgeVariants({ variant, color: colorKey, dot }),
-            className
-          )}
-          data-testid="badge"
-          {...props}
-        >
-          {pulse && (
-            <span
-              data-testid="badge-pulse"
-              className={cn(
-                'absolute animate-ping opacity-60',
-                dot ? 'inset-0 rounded-full' : 'inset-[2px] rounded-[calc(var(--radius)-2px)]',
-                pulseColorClasses[colorKey]
-              )}
-            />
-          )}
-          <span className="relative z-20 flex items-center justify-center translate-y-[0.5px]">
-            {displayContent}
-          </span>
-        </motion.span>
+    <span
+      ref={ref}
+      data-slot="badge"
+      className={cn(
+        badgeVariants({ variant, color: colorKey, dot }),
+        className
       )}
-    </AnimatePresence>
+      data-testid="badge"
+      {...props}
+    >
+      {pulse && (
+        <span
+          data-testid="badge-pulse"
+          className={cn(
+            'absolute animate-ping opacity-60',
+            dot ? 'inset-0 rounded-full' : 'inset-[2px] rounded-[calc(var(--radius)-2px)]',
+            pulseColorClasses[colorKey]
+          )}
+        />
+      )}
+      <span className="relative z-20 flex items-center justify-center translate-y-[0.5px]">
+        {displayContent}
+      </span>
+    </span>
   );
 });
 

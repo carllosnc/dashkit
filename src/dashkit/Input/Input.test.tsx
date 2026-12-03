@@ -52,11 +52,11 @@ describe('Input', () => {
     );
     const labels = screen.getAllByText(/My Great Label/i);
     const inputs = screen.getAllByRole('textbox');
-    expect(inputs[0].id).toBeTruthy();
-    expect(inputs[1].id).toBeTruthy();
-    expect(inputs[0].id).not.toBe(inputs[1].id);
-    expect(labels[0]).toHaveAttribute('for', inputs[0].id);
-    expect(labels[1]).toHaveAttribute('for', inputs[1].id);
+    expect(inputs[0]?.id).toBeTruthy();
+    expect(inputs[1]?.id).toBeTruthy();
+    expect(inputs[0]?.id).not.toBe(inputs[1]?.id);
+    expect(labels[0]).toHaveAttribute('for', inputs[0]!.id);
+    expect(labels[1]).toHaveAttribute('for', inputs[1]!.id);
   });
 
   it('renders prefix correctly', () => {

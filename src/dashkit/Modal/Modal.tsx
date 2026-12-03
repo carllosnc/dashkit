@@ -1,11 +1,11 @@
-import { forwardRef, useCallback, type ReactNode } from 'react';
+import { forwardRef, useCallback, useId, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, type HTMLMotionProps } from 'framer-motion';
 import { cva } from 'class-variance-authority';
 import { cn } from '../utils/cn';
 import type { StrictVariantProps } from '../utils/types';
 import { getPortalThemeAttrs } from '../utils/portalTheme';
-import { useModal } from './useModal';
+import { ModalContext, useModal } from './useModal';
 import { useFocusTrap } from '../utils/useFocusTrap';
 import { Backdrop } from '../Backdrop/Backdrop';
 
@@ -14,11 +14,11 @@ const modalContentVariants = cva(
   {
     variants: {
       size: {
-        sm: 'max-w-sm',
-        md: 'max-w-md',
-        lg: 'max-w-lg',
-        xl: 'max-w-xl',
-        '2xl': 'max-w-2xl',
+        sm: 'max-w-sm max-h-[calc(100dvh-3rem)]',
+        md: 'max-w-md max-h-[calc(100dvh-3rem)]',
+        lg: 'max-w-lg max-h-[calc(100dvh-3rem)]',
+        xl: 'max-w-xl max-h-[calc(100dvh-3rem)]',
+        '2xl': 'max-w-2xl max-h-[calc(100dvh-3rem)]',
         full: 'w-full h-full',
       },
     },
@@ -67,6 +67,26 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
 ) {
   useModal({ isOpen, onClose });
   const contentRef = useFocusTrap<HTMLDivElement>(isOpen);
+  const generatedTitleId = useId();
+  const [headerTitleId, setHeaderTitleId] = useState<string | undefined>(undefined);
+
+  const isMounted = useSyncExternalStore(
+    useCallback(() => () => {}, []),
+    () => true,
+    () => false
+  );
+
+  const registerTitle = useCallback((id: string) => {
+    setHeaderTitleId(id);
+    return () => {
+      setHeaderTitleId((prev) => (prev === id ? undefined : prev));
+    };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({ titleId: generatedTitleId, registerTitle }),
+    [generatedTitleId, registerTitle]
+  );
 
   const setDialogRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -76,6 +96,12 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     },
     [contentRef, ref]
   );
+
+  if (!isMounted || typeof document === 'undefined') {
+    return null;
+  }
+
+  const resolvedLabelledBy = labelledBy ?? (label ? undefined : headerTitleId);
 
   return createPortal(
     <AnimatePresence>
@@ -87,22 +113,24 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
         >
           <Backdrop show={true} fixed={false} onClick={onClose} />
 
-          <motion.div
-            ref={setDialogRef}
-            data-slot="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={labelledBy}
-            aria-label={label}
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className={cn(modalContentVariants({ size }), className)}
-            {...props}
-          >
-            {children}
-          </motion.div>
+          <ModalContext.Provider value={contextValue}>
+            <motion.div
+              ref={setDialogRef}
+              data-slot="modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={resolvedLabelledBy}
+              aria-label={label}
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className={cn(modalContentVariants({ size }), className)}
+              {...props}
+            >
+              {children}
+            </motion.div>
+          </ModalContext.Provider>
         </div>
       )}
     </AnimatePresence>,
