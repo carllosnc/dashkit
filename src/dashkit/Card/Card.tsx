@@ -28,7 +28,6 @@ export type CardProps = Omit<HTMLMotionProps<'div'>, 'title'> &
   StrictVariantProps<typeof cardVariants> & {
     /** @default false */
     animate?: boolean;
-    ref?: React.Ref<HTMLDivElement>;
   };
 
 /**
@@ -44,20 +43,22 @@ export type CardProps = Omit<HTMLMotionProps<'div'>, 'title'> &
  * </Card>
  * ```
  */
-export function Card({
-  children,
-  animate = false,
-  bordered = true,
-  shadowed = false,
-  className,
-  ref,
-  ...props
-}: CardProps) {
+export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card(
+  {
+    children,
+    animate = false,
+    bordered = true,
+    shadowed = false,
+    className,
+    ...props
+  },
+  ref
+) {
   return (
     <motion.div
+      data-slot="card"
       {...props}
       ref={ref}
-      data-slot="card"
       initial={animate ? { opacity: 0, y: 10 } : undefined}
       animate={animate ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.3, ease: 'easeOut' }}
@@ -66,4 +67,6 @@ export function Card({
       {children as React.ReactNode}
     </motion.div>
   );
-}
+});
+
+Card.displayName = 'Card';

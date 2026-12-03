@@ -104,7 +104,7 @@ export const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
             data-testid="divider-line"
             className={cn(dividerLineVariants({ variant }), contentPosition === 'left' && 'hidden')}
           />
-          <span className="text-[11px] font-bold uppercase tracking-widest text-ds-400 select-none whitespace-nowrap">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground select-none whitespace-nowrap">
             {children}
           </span>
           <div

@@ -19,7 +19,7 @@ export interface BackdropProps extends HTMLMotionProps<'div'> {
  *
  * @example
  * ```tsx
- * <Backdrop isOpen={open} onClick={() => setOpen(false)} />
+ * <Backdrop show={open} onClick={() => setOpen(false)} />
  * ```
  */
 export const Backdrop = React.forwardRef<HTMLDivElement, BackdropProps>(function Backdrop(
@@ -45,7 +45,7 @@ export const Backdrop = React.forwardRef<HTMLDivElement, BackdropProps>(function
       onClick={onClick}
       className={cn(
         'absolute inset-0 -z-10',
-        !transparent && 'bg-ds-950/40 dark:bg-white/15',
+        !transparent && 'bg-ds-950/40 dark:bg-black/60',
         blur && 'backdrop-blur-sm dark:backdrop-blur-md',
         className
       )}

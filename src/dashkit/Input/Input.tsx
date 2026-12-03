@@ -16,7 +16,7 @@ const inputWrapperVariants = cva(
         false: '',
       },
       disabled: {
-        true: 'opacity-50 cursor-not-allowed pointer-events-none',
+        true: 'opacity-50 cursor-not-allowed',
         false: '',
       },
     },
@@ -41,10 +41,11 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   /** @default 'md' */
   size?: 'sm' | 'md' | 'lg';
   wrapperClassName?: string;
+  inputClassName?: string;
 }
 
 /**
- * Text input with optional `label`, `description`, `error`, and `leftIcon`/`rightIcon` slots.
+ * Text input with optional `label`, `helperText`, `error`, and `leftIcon`/`rightIcon` slots.
  *
  * @example
  * ```tsx
@@ -66,6 +67,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       size = 'md',
       className,
       wrapperClassName,
+      inputClassName,
       id,
       onChange,
       ...props
@@ -153,7 +155,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                 'w-full h-full bg-transparent border-none outline-none text-input-fg placeholder:text-muted-foreground disabled:cursor-not-allowed',
                 size === 'sm' ? 'text-xs px-2.5' : size === 'lg' ? 'text-base px-4' : 'text-sm px-4',
                 leftIcon && (size === 'sm' ? 'pl-8' : size === 'lg' ? 'pl-12' : 'pl-11'),
-                rightIcon && (size === 'sm' ? 'pr-8' : size === 'lg' ? 'pr-12' : 'pr-11')
+                rightIcon && (size === 'sm' ? 'pr-8' : size === 'lg' ? 'pr-12' : 'pr-11'),
+                inputClassName
               )}
             />
             {rightIcon && (

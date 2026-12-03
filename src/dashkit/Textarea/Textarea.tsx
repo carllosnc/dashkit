@@ -8,10 +8,11 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   helperText?: string;
   /** @default false */
   autoGrow?: boolean;
+  wrapperClassName?: string;
 }
 
 /**
- * Multi-line text input with optional `label`, `description`, and `error` props.
+ * Multi-line text input with optional `label`, `helperText`, and `error` props.
  *
  * @example
  * ```tsx
@@ -19,7 +20,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
  * ```
  */
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  function Textarea({ label, error, helperText, autoGrow = false, className, id, onChange, ...props }, ref) {
+  function Textarea({ label, error, helperText, autoGrow = false, className, wrapperClassName, id, onChange, ...props }, ref) {
     const { textareaRef, internalId, handleChange } = useTextarea({
       id,
       autoGrow,
@@ -30,7 +31,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const hasMessage = !!(error || helperText);
 
     return (
-      <div data-slot="root" className="flex flex-col gap-1.5 w-full font-sans">
+      <div data-slot="root" className={cn('flex flex-col gap-1.5 w-full font-sans', wrapperClassName)}>
         {label && (
           <label
             data-slot="label"

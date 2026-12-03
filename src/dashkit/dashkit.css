@@ -276,13 +276,6 @@
       scroll-behavior: auto !important;
     }
 
-    .button:active,
-    .icon-button:active,
-    .chip:active,
-    .button-group__item:active {
-      transform: none !important;
-    }
-
     /* The loading spinner is essential feedback, so it keeps animating. */
     .animate-spinner {
       animation-duration: 1.5s !important;
@@ -352,37 +345,42 @@
 @utility ds-rounded-xl { @apply rounded-[var(--radius-xl)]; }
 @utility ds-rounded-2xl { @apply rounded-[var(--radius-2xl)]; }
 @utility ds-surface-glass { @apply bg-popover/95 backdrop-blur-md; }
-@utility ds-active-press { @apply active:scale-[0.97] transition-transform duration-150 ease-out; }
+@utility ds-active-press { @apply active:scale-[0.97] motion-reduce:active:scale-100 transition-transform duration-150 ease-out; }
 
-.ds-pill {
-  border-radius: var(--ds-pill-radius, 9999px);
-}
-.ds-border-width {
-  border-width: var(--ds-border-width, 1px);
-}
-.ds-card-shadow {
-  box-shadow: var(--ds-card-shadow, none);
-}
-.ds-popover-shadow {
-  box-shadow: var(--ds-popover-shadow, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1));
-}
-.ds-input-surface {
-  border-width: var(--ds-border-width, 1px);
-  box-shadow: var(--ds-input-shadow, none);
-}
-.ds-button-surface {
-  border-width: var(--ds-border-width, 1px);
-  border-color: var(--ds-button-border, transparent);
-  box-shadow: var(--ds-button-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05));
-}
-.ds-button-soft-surface {
-  border-width: var(--ds-border-width, 1px);
-  border-color: var(--ds-button-border, transparent);
-  box-shadow: var(--ds-button-soft-shadow, none);
-}
-.ds-button-outlined-surface {
-  border-width: var(--ds-border-width, 1px);
-  box-shadow: var(--ds-button-outlined-shadow, none);
+@layer components {
+  .ds-pill {
+    border-radius: var(--ds-pill-radius, 9999px);
+  }
+  .ds-button-radius {
+    border-radius: var(--ds-button-radius, var(--ds-pill-radius, 9999px));
+  }
+  .ds-border-width {
+    border-width: var(--ds-border-width, 1px);
+  }
+  .ds-card-shadow {
+    box-shadow: var(--ds-card-shadow, none);
+  }
+  .ds-popover-shadow {
+    box-shadow: var(--ds-popover-shadow, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1));
+  }
+  .ds-input-surface {
+    border-width: var(--ds-border-width, 1px);
+    box-shadow: var(--ds-input-shadow, none);
+  }
+  .ds-button-surface {
+    border-width: var(--ds-border-width, 1px);
+    border-color: var(--ds-button-border, transparent);
+    box-shadow: var(--ds-button-shadow, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+  }
+  .ds-button-soft-surface {
+    border-width: var(--ds-border-width, 1px);
+    border-color: var(--ds-button-border, transparent);
+    box-shadow: var(--ds-button-soft-shadow, none);
+  }
+  .ds-button-outlined-surface {
+    border-width: var(--ds-border-width, 1px);
+    box-shadow: var(--ds-button-outlined-shadow, none);
+  }
 }
 
 
@@ -812,7 +810,7 @@
 
 /* OLED Pure Black Mode */
 .dark[data-dark-bg="oled"],
-[data-dark-bg="oled"].dark,
+.dark [data-dark-bg="oled"],
 [data-dark-bg="oled"] .dark {
   --ds-bg: #000000;
   --ds-card: var(--color-ds-950);
@@ -820,7 +818,7 @@
   --ds-popover: var(--color-ds-950);
   --ds-popover-border: var(--color-ds-800);
   --ds-border: var(--color-ds-800);
-  --ds-border-subtle: var(--color-ds-800)/40;
+  --ds-border-subtle: color-mix(in srgb, var(--color-ds-800) 40%, transparent);
   --ds-input-bg: var(--color-ds-900);
   --ds-input-border: var(--color-ds-800);
 }

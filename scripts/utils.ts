@@ -64,8 +64,15 @@ export function getFolderStructure(info: ProjectInfo) {
   };
 }
 
-export async function findMainCssFile(cwd = process.cwd()): Promise<string | null> {
-  const candidates = [
+export async function findMainCssFile(cwd = process.cwd(), cssDir?: string): Promise<string | null> {
+  const normalizedCssDir = cssDir !== undefined ? normalizeDirPath(cssDir) : undefined;
+  const cssDirCandidates = normalizedCssDir !== undefined
+    ? ['index.css', 'main.css', 'app.css', 'globals.css'].map((file) =>
+        normalizedCssDir ? `${normalizedCssDir}/${file}` : file
+      )
+    : [];
+
+  const defaultCandidates = [
     'src/index.css',
     'src/main.css',
     'src/app.css',
@@ -75,6 +82,13 @@ export async function findMainCssFile(cwd = process.cwd()): Promise<string | nul
     'styles/globals.css',
     'index.css',
   ];
+
+  const seen = new Set<string>();
+  const candidates = [...cssDirCandidates, ...defaultCandidates].filter((rel) => {
+    if (seen.has(rel)) return false;
+    seen.add(rel);
+    return true;
+  });
 
   for (const rel of candidates) {
     const full = path.resolve(cwd, rel);

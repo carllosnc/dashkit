@@ -108,6 +108,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const setPreset = (nextPreset: ThemePreset) => {
     const restore = disableTransitions();
     const config = THEME_PRESETS.find(p => p.id === nextPreset) ?? THEME_PRESETS[0];
+    if (!config) return;
     const root = window.document.documentElement;
 
     setPresetState(nextPreset);

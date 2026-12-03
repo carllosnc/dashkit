@@ -6,9 +6,20 @@ interface DigitProps {
 }
 
 const DIGIT_CONTAINER = "relative inline-flex items-center h-[1em] overflow-hidden leading-none align-bottom";
+const STATIC_CHAR_CONTAINER = "inline-block align-bottom";
 const DIGIT_CONTENT = "inline-block";
 
 export function Digit({ char, duration }: DigitProps) {
+  const isDigit = /\d/.test(char);
+
+  if (!isDigit) {
+    return (
+      <span className={STATIC_CHAR_CONTAINER}>
+        {char === " " ? "\u00A0" : char}
+      </span>
+    );
+  }
+
   return (
     <span className={DIGIT_CONTAINER}>
       <AnimatePresence mode="popLayout" initial={false}>
@@ -23,7 +34,7 @@ export function Digit({ char, duration }: DigitProps) {
           }}
           className={DIGIT_CONTENT}
         >
-          {char === " " ? "\u00A0" : char}
+          {char}
         </motion.span>
       </AnimatePresence>
     </span>

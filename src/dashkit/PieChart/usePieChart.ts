@@ -111,8 +111,9 @@ export function usePieChart({ data, innerRadius, showTooltip }: UsePieChartProps
   };
 
   const handleTouchMove = (e: React.TouchEvent, index: number) => {
-    if (e.touches.length > 0) {
-      updateTooltipFromCoords(e.touches[0].clientX, e.touches[0].clientY, index);
+    const touch = e.touches[0];
+    if (touch) {
+      updateTooltipFromCoords(touch.clientX, touch.clientY, index);
     }
   };
 

@@ -47,4 +47,18 @@ describe('StatsCard', () => {
     );
     expect(container.querySelector('svg')).toBeInTheDocument();
   });
+
+  it('does not render invalid SVG path when chart.data is empty', () => {
+    const { container } = render(
+      <StatsCard title="Empty Chart" value={100} chart={{ data: [] }} />
+    );
+    expect(container.querySelector('svg')).not.toBeInTheDocument();
+  });
+
+  it('renders skeleton placeholders and preserves title when loading is true', () => {
+    render(<StatsCard title="Revenue" loading />);
+    expect(screen.getByText('Revenue')).toBeInTheDocument();
+    expect(document.querySelector('[data-slot="stats-card"]')).toHaveAttribute('aria-busy', 'true');
+    expect(document.querySelector('[data-slot="stats-card-skeleton"]')).toBeInTheDocument();
+  });
 });

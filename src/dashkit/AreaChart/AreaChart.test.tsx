@@ -91,4 +91,35 @@ describe('AreaChart', () => {
     expect(screen.getByText('Revenue')).toBeInTheDocument();
     expect(screen.getByText('$0')).toBeInTheDocument();
   });
+
+  it('thins X-axis labels for dense datasets and keeps first and last labels', () => {
+    const denseData = Array.from({ length: 90 }, (_, i) => ({
+      label: `Day ${i + 1}`,
+      value: i * 10,
+    }));
+    render(<AreaChart data={denseData} series={testSeries} maxLabels={8} animate={false} />);
+    expect(screen.getByText('Day 1')).toBeInTheDocument();
+    expect(screen.getByText('Day 90')).toBeInTheDocument();
+    expect(screen.queryByText('Day 2')).not.toBeInTheDocument();
+  });
+
+  it('supports negative values and fractional Y-axis ticks without rounding to 0', () => {
+    const { container } = render(
+      <AreaChart
+        data={[
+          { label: 'A', value: -0.2 },
+          { label: 'B', value: 0.4 },
+          { label: 'C', value: 0.8 },
+        ]}
+        series={testSeries}
+        showYAxis
+        valueFormatter={(v) => `${v}`}
+        animate={false}
+      />
+    );
+    expect(container.querySelector('svg')).toBeInTheDocument();
+    // Fractional Y ticks should include non-zero decimal values and negative minimum
+    expect(screen.getByText('0.9')).toBeInTheDocument();
+    expect(screen.getByText('-0.2')).toBeInTheDocument();
+  });
 });

@@ -3,12 +3,29 @@ import { motion } from 'framer-motion';
 import { cn } from '../utils/cn';
 import { Card } from '../Card/Card';
 import { AnimateNumber } from '../AnimateNumber/AnimateNumber';
-import { HiOutlineArrowTrendingUp, HiOutlineArrowTrendingDown } from 'react-icons/hi2';
 import { Divider } from '../Divider/Divider';
+
+function TrendingUpIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+      <polyline points="16 7 22 7 22 13" />
+    </svg>
+  );
+}
+
+function TrendingDownIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+      <polyline points="16 17 22 17 22 11" />
+    </svg>
+  );
+}
 
 export interface StatsCardProps extends Omit<React.ComponentPropsWithoutRef<typeof Card>, 'title' | 'children'> {
   title: string;
-  value: number;
+  value?: number;
   /** @default "" */
   prefix?: string;
   /** @default "" */
@@ -23,21 +40,18 @@ export interface StatsCardProps extends Omit<React.ComponentPropsWithoutRef<type
   status?: 'success' | 'danger' | 'warning' | 'info' | 'neutral';
   /** @default false */
   animate?: boolean;
+  /**
+   * Renders a skeleton placeholder while preserving card title and dimensions.
+   * @default false
+   */
+  loading?: boolean;
   chart?: {
     data: number[];
     color?: string;
   };
 }
 
-const STATUS_ICONS: Record<string, React.ElementType> = {
-  success: HiOutlineArrowTrendingUp,
-  danger: HiOutlineArrowTrendingDown,
-  warning: HiOutlineArrowTrendingUp,
-  info: HiOutlineArrowTrendingUp,
-  neutral: HiOutlineArrowTrendingUp,
-};
-
-const STATUS_COLORS: Record<string, string> = {
+const STATUS_COLORS: Record<'success' | 'danger' | 'warning' | 'info' | 'neutral', string> = {
   success: 'text-ds-success-600 dark:text-ds-success-400',
   danger: 'text-ds-danger-600 dark:text-ds-danger-400',
   warning: 'text-ds-warning-600 dark:text-ds-warning-400',
@@ -56,7 +70,7 @@ const STATUS_COLORS: Record<string, string> = {
 export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(function StatsCard(
   {
     title,
-    value,
+    value = 0,
     prefix = "",
     suffix = "",
     precision = 0,
@@ -66,6 +80,7 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
     description,
     status = 'neutral',
     animate = false,
+    loading = false,
     className,
     chart,
     ...props
@@ -73,8 +88,11 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
   ref
 ) {
   const sparkGradId = React.useId();
-  const TrendIcon = STATUS_ICONS[status];
-  const statusColor = STATUS_COLORS[status] || STATUS_COLORS.neutral;
+  const TrendIcon = typeof trend === 'number' && trend < 0
+    ? TrendingDownIcon
+    : TrendingUpIcon;
+  const statusColor = STATUS_COLORS[status];
+  const hasChartData = Boolean(chart && chart.data.length > 0);
 
   const sparklinePoints = React.useMemo(() => {
     if (!chart || !chart.data.length) return "";
@@ -95,35 +113,45 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
     <Card
       ref={ref}
       data-slot="stats-card"
-      className={cn('relative overflow-hidden', !chart && 'pb-4', className)}
+      aria-busy={loading || undefined}
+      className={cn('relative overflow-hidden', !hasChartData && !loading && 'pb-4', loading && !chart && 'pb-4', className)}
       animate={animate}
       {...props}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1.5 overflow-hidden flex-1 min-w-0">
           <p className="text-xs font-medium text-muted-foreground tracking-wider uppercase">{title}</p>
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-3xl font-bold text-foreground tabular-nums tracking-tight whitespace-nowrap truncate leading-none">
-              <AnimateNumber
-                value={value}
-                prefix={prefix}
-                suffix={suffix}
-                precision={precision}
-              />
-            </span>
-          </div>
-          {typeof trend === 'number' && (
-            <div className="flex items-center gap-1.5 pt-0.5">
-              <span className={cn('flex items-center gap-1 text-[13px] font-bold', statusColor)}>
-                <TrendIcon className="size-3.5" aria-hidden="true" />
-                {trend > 0 ? '+' : ''}{trend}%
-              </span>
-              {trendLabel && (
-                <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
-                  {trendLabel}
-                </span>
-              )}
+          {loading ? (
+            <div data-slot="stats-card-skeleton" className="space-y-2 pt-0.5">
+              <div className="h-8 w-28 rounded-md bg-muted animate-pulse" />
+              <div className="h-4 w-20 rounded bg-muted animate-pulse" />
             </div>
+          ) : (
+            <>
+              <div className="flex items-center gap-3 flex-wrap">
+                <span className="text-3xl font-bold text-foreground tabular-nums tracking-tight whitespace-nowrap truncate leading-none">
+                  <AnimateNumber
+                    value={value}
+                    prefix={prefix}
+                    suffix={suffix}
+                    precision={precision}
+                  />
+                </span>
+              </div>
+              {typeof trend === 'number' && (
+                <div className="flex items-center gap-1.5 pt-0.5">
+                  <span className={cn('flex items-center gap-1 text-[13px] font-bold', statusColor)}>
+                    <TrendIcon className="size-3.5" aria-hidden="true" />
+                    {trend > 0 ? '+' : ''}{trend}%
+                  </span>
+                  {trendLabel && (
+                    <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
+                      {trendLabel}
+                    </span>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
         {icon && <div className="text-muted-foreground shrink-0">{icon}</div>}
@@ -132,11 +160,17 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
       {description && (
         <div>
           <Divider variant="dashed" className="w-auto mb-[16px]" />
-          <p className="text-xs text-muted-foreground mt-1">{description}</p>
+          {loading ? (
+            <div className="h-3.5 w-3/4 rounded bg-muted animate-pulse mt-1" />
+          ) : (
+            <p className="text-xs text-muted-foreground mt-1">{description}</p>
+          )}
         </div>
       )}
 
-      {chart && (
+      {loading && chart ? (
+        <div className="h-12 -mx-6 mt-auto bg-muted/40 animate-pulse" aria-hidden="true" />
+      ) : hasChartData && chart ? (
         <div className="h-12 -mx-6 mt-auto">
           <svg
             aria-hidden="true"
@@ -154,7 +188,7 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
             <motion.path
               d={`${sparklinePoints} L 100 40 L 0 40 Z`}
               fill={`url(#${sparkGradId})`}
-              initial={{ opacity: 0 }}
+              initial={animate ? { opacity: 0 } : false}
               animate={{ opacity: 1 }}
               transition={{ duration: 1 }}
             />
@@ -165,13 +199,13 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
               strokeWidth="0.8"
               strokeLinecap="round"
               strokeLinejoin="round"
-              initial={{ pathLength: 0 }}
+              initial={animate ? { pathLength: 0 } : false}
               animate={{ pathLength: 1 }}
               transition={{ duration: 1.5, ease: "easeInOut" }}
             />
           </svg>
         </div>
-      )}
+      ) : null}
     </Card>
   );
 });

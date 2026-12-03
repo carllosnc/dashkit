@@ -245,7 +245,8 @@ export function CommandPalette({
     } else if (e.key === 'End') {
       e.preventDefault();
       for (let i = filteredItems.length - 1; i >= 0; i--) {
-        if (!filteredItems[i].disabled) {
+        const candidate = filteredItems[i];
+        if (candidate && !candidate.disabled) {
           setActiveIndex(i);
           break;
         }

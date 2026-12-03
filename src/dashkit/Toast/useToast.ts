@@ -104,11 +104,19 @@ export const toast = (options: ToastOptions) => {
     position: options.position || defaultPosition
   };
   
-  currentToasts = [newToast, ...currentToasts].slice(0, 5); // Max 5 toasts
+  const nextToasts = [newToast, ...currentToasts];
+  if (nextToasts.length > 5) {
+    for (const evicted of nextToasts.slice(5)) {
+      const entry = timers.get(evicted.id);
+      if (entry && entry.handle !== null) window.clearTimeout(entry.handle);
+      timers.delete(evicted.id);
+    }
+  }
+  currentToasts = nextToasts.slice(0, 5); // Max 5 toasts
   notify();
 
-  // Errors stay until dismissed; every other toast auto-dismisses.
-  const duration = type === 'error' ? 0 : options.duration ?? 5000;
+  // Errors stay until dismissed unless an explicit duration is provided.
+  const duration = options.duration ?? (type === 'error' ? 0 : 5000);
   if (duration > 0) {
     timers.set(id, {
       remaining: duration,

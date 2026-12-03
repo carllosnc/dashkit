@@ -56,7 +56,7 @@ export const CliEmulator = () => {
   const [displayedOutput, setDisplayedOutput] = useState<string[]>([]);
   const [phase, setPhase] = useState<'typing' | 'output' | 'idle'>('typing');
 
-  const currentStep = STEPS[stepIndex];
+  const currentStep = STEPS[stepIndex] ?? STEPS[0]!;
   const activeInput = shouldReduceMotion ? currentStep.input : displayedInput;
   const activeOutput = shouldReduceMotion ? currentStep.output : displayedOutput;
 
@@ -78,7 +78,10 @@ export const CliEmulator = () => {
     } else if (phase === 'output') {
       if (displayedOutput.length < currentStep.output.length) {
         timeout = setTimeout(() => {
-          setDisplayedOutput(prev => [...prev, currentStep.output[prev.length]]);
+          setDisplayedOutput(prev => {
+            const nextLine = currentStep.output[prev.length];
+            return nextLine !== undefined ? [...prev, nextLine] : prev;
+          });
         }, 150 + Math.random() * 200);
       } else {
         timeout = setTimeout(() => {

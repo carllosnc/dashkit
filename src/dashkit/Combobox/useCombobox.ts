@@ -203,8 +203,11 @@ export function useCombobox({
     }
 
     if (e.key === 'Enter' && isOpen && activeIndex >= 0 && activeIndex < count) {
-      e.preventDefault();
-      handleSelect(filteredOptions[activeIndex]);
+      const activeOption = filteredOptions[activeIndex];
+      if (activeOption) {
+        e.preventDefault();
+        handleSelect(activeOption);
+      }
     }
   };
 

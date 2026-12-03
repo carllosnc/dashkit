@@ -94,9 +94,12 @@ export function useBarChart({
       Math.min(rect.width - tooltipWidth / 2 - 8, tooltipX)
     );
 
-    const groupMaxVal = stacked
-      ? validSeries.reduce((sum, s) => sum + (Number(data[clampedIndex][s.key]) || 0), 0)
-      : Math.max(...validSeries.map((s) => Number(data[clampedIndex][s.key]) || 0), 0);
+    const point = data[clampedIndex];
+    const groupMaxVal = point
+      ? stacked
+        ? validSeries.reduce((sum, s) => sum + (Number(point[s.key]) || 0), 0)
+        : Math.max(...validSeries.map((s) => Number(point[s.key]) || 0), 0)
+      : 0;
     const highestY = svgHeight - ((groupMaxVal - minVal) / range) * svgHeight;
 
     setTooltipPos({
@@ -110,8 +113,9 @@ export function useBarChart({
   };
 
   const handleTouchMove = (e: React.TouchEvent<SVGSVGElement>) => {
-    if (e.touches.length > 0) {
-      updateHoverFromClientX(e.touches[0].clientX);
+    const touch = e.touches[0];
+    if (touch) {
+      updateHoverFromClientX(touch.clientX);
     }
   };
 

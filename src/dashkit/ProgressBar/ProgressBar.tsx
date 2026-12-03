@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { useId } from 'react';
-import { motion } from 'framer-motion';
 import { cva } from 'class-variance-authority';
 import { cn } from '../utils/cn';
 import { useProgressBar } from './useProgressBar';
@@ -69,7 +68,7 @@ export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * @example
  * ```tsx
- * <ProgressBar value={68} color="primary" showValue />
+ * <ProgressBar value={68} color="primary" showLabel />
  * ```
  */
 export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
@@ -83,6 +82,8 @@ export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
     animate = true,
     label,
     className,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
     ...props
   }, ref) => {
     const { percentage } = useProgressBar({ value, max });
@@ -94,23 +95,18 @@ export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
         aria-valuenow={Math.round(percentage)}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-labelledby={label ? labelId : undefined}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy ?? (label ? labelId : undefined)}
         data-testid="progress-bar-track"
         className={cn(progressTrackVariants({ position: labelPosition, size }))}
       >
-        {animate ? (
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: `${percentage}%` }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.6 }}
-            className={cn(progressFillVariants({ color }))}
-          />
-        ) : (
-          <div
-            className={cn(progressFillVariants({ color }))}
-            style={{ width: `${percentage}%` }}
-          />
-        )}
+        <div
+          className={cn(
+            progressFillVariants({ color }),
+            animate && 'transition-[width] duration-500 ease-out'
+          )}
+          style={{ width: `${percentage}%` }}
+        />
       </div>
     );
 
@@ -127,7 +123,7 @@ export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
             <div className="flex items-center gap-2 shrink-0 min-w-0">
               {label && <span id={labelId} className="text-xs font-medium text-muted-foreground truncate">{label}</span>}
               {showLabel && (
-                <span className="text-xs font-bold text-foreground tracking-tight w-8 text-right">
+                <span className="text-xs font-bold text-foreground tracking-tight tabular-nums min-w-[3.5ch] text-right whitespace-nowrap">
                   {Math.round(percentage)}%
                 </span>
               )}
@@ -148,7 +144,7 @@ export const ProgressBar = React.forwardRef<HTMLDivElement, ProgressBarProps>(
           <div className="flex items-center justify-between gap-4 min-w-0">
             {label && <span id={labelId} className="text-xs font-medium text-muted-foreground truncate">{label}</span>}
             {showLabel && (
-              <span className="text-xs font-bold text-foreground ml-auto tracking-tight">
+              <span className="text-xs font-bold text-foreground ml-auto tracking-tight tabular-nums whitespace-nowrap">
                 {Math.round(percentage)}%
               </span>
             )}

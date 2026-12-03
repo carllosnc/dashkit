@@ -9,9 +9,18 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',');
 
+function isElementVisible(el: HTMLElement): boolean {
+  if (el.closest('[aria-hidden="true"], [hidden], [inert]')) return false;
+  if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+    const style = window.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+  }
+  return true;
+}
+
 function getFocusable(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (el) => !el.hasAttribute('aria-hidden') && el.getAttribute('tabindex') !== '-1'
+    (el) => el.getAttribute('tabindex') !== '-1' && isElementVisible(el)
   );
 }
 
@@ -51,6 +60,7 @@ export function useFocusTrap<T extends HTMLElement = HTMLElement>(active: boolea
       }
       const first = items[0];
       const last = items[items.length - 1];
+      if (!first || !last) return;
       const activeEl = document.activeElement;
       const inside = activeEl instanceof HTMLElement && container.contains(activeEl);
       if (event.shiftKey) {

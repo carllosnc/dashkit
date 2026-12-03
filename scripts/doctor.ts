@@ -64,7 +64,7 @@ export async function runDoctor() {
 
   // 3. Check Design System Tokens & Base CSS
   const tokenSpinner = ora(`Verifying ${chalk.bold('design system context')}...`).start();
-  const mainCss = await findMainCssFile();
+  const mainCss = await findMainCssFile(process.cwd(), css);
   tokenSpinner.stop();
 
   if (mainCss) {
@@ -81,7 +81,7 @@ export async function runDoctor() {
       // Ignore read failure
     }
   } else {
-    const fallbackCss = path.join(info.hasSrc ? 'src' : '', 'index.css');
+    const fallbackCss = path.join(css || (info.hasSrc ? 'src' : ''), 'index.css');
     logger.info(`Design system base (${fallbackCss}) not found.`);
   }
 

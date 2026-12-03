@@ -483,7 +483,7 @@ export async function handleInit(options: InitOptions = {}) {
   const existingConfig = await loadConfig();
   const initialComponentsDir = normalizeDirPath(existingConfig?.componentsDir ?? defaults.components) || defaults.components;
   const initialCssDir = normalizeDirPath(existingConfig?.cssDir ?? defaults.css);
-  const mainCssFile = await findMainCssFile();
+  let mainCssFile: string | null;
   const silent = Boolean(options.json);
   let spinner: ReturnType<typeof ora> | undefined;
 
@@ -525,6 +525,7 @@ export async function handleInit(options: InitOptions = {}) {
       } else {
         cssDirRaw = initialCssDir || '.';
       }
+      mainCssFile = await findMainCssFile(process.cwd(), normalizeDirPath(cssDirRaw));
       shouldSave = true;
       shouldInjectCss = Boolean(mainCssFile);
       shouldGenerateAiRules = options.aiRules !== false;
@@ -547,6 +548,8 @@ export async function handleInit(options: InitOptions = {}) {
         initial: suggestedCssDir
       });
       cssDirRaw = await cssDirPrompt.run();
+
+      mainCssFile = await findMainCssFile(process.cwd(), normalizeDirPath(cssDirRaw));
 
       if (mainCssFile) {
         const relMain = path.relative(process.cwd(), mainCssFile).replace(/\\/g, '/');

@@ -55,7 +55,7 @@ Dashkit provides an interactive CLI to streamline component integration.
 
 - `dashkit init [-y]`: Configures `dashkit.json`, copies `dashkit.css` and `utils/`, and injects the `@import` into your main CSS file.
 - `dashkit add [components...]`: Scaffolds one or more components, resolves dependencies in a single batch, and updates the root `index.ts` barrel.
-  - `-a, --all`: Add all 56 registry components at once.
+  - `-a, --all`: Add all 60 registry components at once.
   - `-o, --output <dir>`: Specify a custom destination path.
   - `--no-install`: Skip automatic installation of third-party package dependencies.
   - `-f, --force`: Overwrite existing files on disk.
@@ -77,7 +77,7 @@ Dashkit provides native context for AI coding assistants (Cursor, Claude Code, W
 
 ## Available Components
 
-Dashkit includes 56 production-ready components:
+Dashkit includes 60 production-ready components:
 
 ### Layout & Containers
 - Accordion
@@ -105,9 +105,12 @@ Dashkit includes 56 production-ready components:
 - Textarea
 - Checkbox
 - Radio
+- RadioCard
 - Switch
 - Select
 - Combobox
+- TagInput
+- FileUpload
 - Slider
 - DateField
 - DatePicker
@@ -118,6 +121,7 @@ Dashkit includes 56 production-ready components:
 ### Feedback & Overlays
 - Modal
 - Drawer
+- CommandPalette
 - Dropdown
 - Popover
 - Tooltip
@@ -175,13 +179,22 @@ bun run dev
 - `bun run check:all`: Execute test, lint, and build sequentially.
 - `bun run build:cli`: Compile the CLI bundle using tsup.
 
+### Testing Notes (`happy-dom` & Testing Library)
+
+- **Querying `AnimateNumber` / `StatsCard`**: Because each digit renders in its own animated `<span>`, `getByText("1,289")` will not match the full formatted string. Query via `getByLabelText("1,289")` using the built-in `aria-label`.
+- **`happy-dom` + `framer-motion`**: Components using `framer-motion` (`Modal`, `Toast`, `AreaChart`, `AnimateNumber`) may reject `Animation.finished` with an unhandled `AbortError` on unmount in `happy-dom` unless `MotionGlobalConfig.skipAnimations = true` is set in your test setup:
+  ```ts
+  import { MotionGlobalConfig } from 'framer-motion';
+  MotionGlobalConfig.skipAnimations = true;
+  ```
+
 ## Roadmap
 
 Dashkit is actively expanding its capabilities with an emphasis on developer ergonomics and AI-first readiness:
 
 - **Dashkit UI Builder Skill**: Dedicated AI agent skill (`SKILL.md`) with curated layout recipes, component pairing patterns, visual hierarchy rules, and best practices for generating modern UIs with Dashkit.
 - **Official MCP Server**: Model Context Protocol server (`@dashkit/mcp`) with component search, prop inspection, and scaffolding tools.
-- **Code Metadata & Typing**: JSDoc annotations with `@example` and `@default` blocks across all 56 components for inline LLM autocomplete.
+- **Code Metadata & Typing**: JSDoc annotations with `@example` and `@default` blocks across all 60 components for inline LLM autocomplete.
 - **Extended Slot & Prop Forwarding**: Complete `data-slot` coverage and `ComponentPropsWithoutRef` + `ref` forwarding across every overlay, navigation, and data display primitive.
 
 For detailed tracking and upcoming milestones, see [ROADMAP.md](ROADMAP.md).

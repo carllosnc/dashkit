@@ -59,4 +59,26 @@ describe('Chip', () => {
     const chip = screen.getByText('Soft Chip').closest('div');
     expect(chip).toHaveClass('text-primary');
   });
+
+  it('supports custom deleteLabel and does not fire parent onClick on delete keydown', () => {
+    const handleClick = vi.fn();
+    const handleDelete = vi.fn();
+    render(
+      <Chip
+        label="Page: /pricing"
+        onClick={handleClick}
+        onDelete={handleDelete}
+        deleteLabel="Remove Page filter"
+      />
+    );
+    const deleteButton = screen.getByRole('button', { name: 'Remove Page filter' });
+    fireEvent.keyDown(deleteButton, { key: 'Enter' });
+    expect(handleClick).not.toHaveBeenCalled();
+  });
+
+  it('omits aria-pressed when selected is not provided', () => {
+    render(<Chip label="Action" onClick={vi.fn()} />);
+    const btn = screen.getByRole('button', { name: 'Action' });
+    expect(btn).not.toHaveAttribute('aria-pressed');
+  });
 });

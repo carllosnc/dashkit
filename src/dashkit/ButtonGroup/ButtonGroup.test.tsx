@@ -14,7 +14,7 @@ describe('ButtonGroup', () => {
     expect(screen.getByText('Second')).toBeInTheDocument();
   });
 
-  it('applies correct classes for horizontal layout', () => {
+  it('applies correct classes for horizontal segmented layout by default', () => {
     const { container } = render(
       <ButtonGroup>
         <ButtonGroupItem>First</ButtonGroupItem>
@@ -23,12 +23,13 @@ describe('ButtonGroup', () => {
     );
 
     const group = container.firstChild as HTMLElement;
-    expect(group).toHaveClass('flex-row', '-space-x-px');
+    expect(group).toHaveClass('flex-row');
+    expect(group).toHaveAttribute('data-variant', 'segmented');
   });
 
-  it('applies correct classes for vertical layout', () => {
+  it('applies correct classes for vertical layout and outline variant', () => {
     const { container } = render(
-      <ButtonGroup vertical>
+      <ButtonGroup vertical variant="outline">
         <ButtonGroupItem>First</ButtonGroupItem>
         <ButtonGroupItem>Last</ButtonGroupItem>
       </ButtonGroup>
@@ -45,6 +46,7 @@ describe('ButtonGroup', () => {
       </ButtonGroup>
     );
     const button = screen.getByText('Selected');
-    expect(button).toHaveClass('bg-ds-200');
+    expect(button).toHaveClass('bg-background');
+    expect(button).toHaveAttribute('aria-pressed', 'true');
   });
 });

@@ -338,19 +338,33 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
       </div>
 
       {showLabels && (
-        <div className={cn("flex w-full mt-4 shrink-0", showYAxis && "pl-10")}>
-          {data.map((d, i) => (
-            <div key={i} className="flex-1 text-center">
-              <span
-                className={cn(
-                  'text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors inline-block',
-                  hoveredIndex === i && 'text-foreground'
-                )}
-              >
-                {d[labelKey] ?? d.label}
-              </span>
-            </div>
-          ))}
+        <div className={cn('flex w-full mt-4 shrink-0 overflow-hidden', showYAxis && 'pl-10')}>
+          {(() => {
+            const maxVisible = 12;
+            const visibleSet =
+              data.length <= maxVisible
+                ? null
+                : new Set(
+                    Array.from({ length: maxVisible }, (_, i) =>
+                      Math.round((i * (data.length - 1)) / (maxVisible - 1))
+                    )
+                  );
+            return data.map((d, i) => {
+              if (visibleSet && !visibleSet.has(i)) return null;
+              return (
+                <div key={i} className="flex-1 text-center min-w-0">
+                  <span
+                    className={cn(
+                      'text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors inline-block whitespace-nowrap',
+                      hoveredIndex === i && 'text-foreground'
+                    )}
+                  >
+                    {d[labelKey] ?? d.label}
+                  </span>
+                </div>
+              );
+            });
+          })()}
         </div>
       )}
 

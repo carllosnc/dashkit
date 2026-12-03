@@ -314,8 +314,18 @@ export default () => (
   {
     "prop": "animate",
     "type": "boolean",
-    "defaultValue": "true",
-    "description": "Enable entry and number animations."
+    "defaultValue": "false",
+    "description": "Enable entry and sparkline animations."
+  },
+  {
+    "prop": "loading",
+    "type": "boolean",
+    "defaultValue": "false",
+    "description": "Render skeleton placeholders while preserving card title and dimensions."
   }
 ]}
 />
+
+## Testing Notes
+
+Because `StatsCard` renders its value using `AnimateNumber` (splitting digits into individual `<span>` elements), query formatted numbers with `getByLabelText("$48,250")` rather than `getByText`. If running tests under `happy-dom`, set `MotionGlobalConfig.skipAnimations = true` in your test setup.

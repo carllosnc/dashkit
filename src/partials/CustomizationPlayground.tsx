@@ -42,7 +42,7 @@ export function CustomizationPlayground() {
   const [copiedCss, setCopiedCss] = useState(false);
 
   const activePreset =
-    THEME_PRESETS.find(p => p.id === preset) ?? THEME_PRESETS[0];
+    THEME_PRESETS.find(p => p.id === preset) ?? THEME_PRESETS[0]!;
 
   const handleCopyCss = async () => {
     try {

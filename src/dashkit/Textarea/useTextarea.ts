@@ -16,13 +16,17 @@ export function useTextarea({ id, autoGrow, value, onChange }: UseTextareaProps)
     const textarea = textareaRef.current;
     if (autoGrow && textarea) {
       textarea.style.height = 'auto';
-      textarea.style.height = `${textarea.scrollHeight}px`;
+      const borderHeight = textarea.offsetHeight - textarea.clientHeight;
+      textarea.style.height = `${textarea.scrollHeight + borderHeight}px`;
     }
   }, [autoGrow]);
 
   useEffect(() => {
+    const textarea = textareaRef.current;
     if (autoGrow) {
       adjustHeight();
+    } else if (textarea) {
+      textarea.style.height = '';
     }
   }, [value, autoGrow, adjustHeight]);
 
