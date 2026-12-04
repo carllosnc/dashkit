@@ -3815,6 +3815,8 @@ bunx carllosnc/dashkit add alert
 
 Use `color` (`neutral`, `info`, `success`, `warning`, `danger`) to communicate severity. `warning` and `danger` automatically expose `role="alert"`, while `neutral`, `info`, and `success` use `role="status"`.
 
+
+
 ```tsx
 <Alert color="info" title="New SDK version available" description="Upgrade to v2.4 for improved TypeScript inference." />
 <Alert color="success" title="Webhook verified" description="Events are now being delivered to your endpoint." />
@@ -3825,6 +3827,8 @@ Use `color` (`neutral`, `info`, `success`, `warning`, `danger`) to communicate s
 ### Outlined Variant & Actions
 
 Switch to `variant="outlined"` for a crisp card surface, and pass `action` or `dismissible` for interactive alerts.
+
+
 
 ```tsx
 <Alert
@@ -3838,6 +3842,7 @@ Switch to `variant="outlined"` for a crisp card surface, and pass `action` or `d
 
 ### Props
 
+
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `color` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Semantic color tone and default icon. |
@@ -3848,6 +3853,70 @@ Switch to `variant="outlined"` for a crisp card surface, and pass `action` or `d
 | `action` | `ReactNode` | - | Trailing action slot aligned to the right. |
 | `dismissible` | `boolean` | `false` | Renders a dismiss button that hides the alert. |
 | `onDismiss` | `() => void` | - | Callback fired when the alert is dismissed. |
+
+
+## EmptyState
+
+- Category: Feedback & Overlays
+- Slug: `empty-state`
+- Installation: `bunx carllosnc/dashkit add empty-state`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `class-variance-authority`
+
+A reusable placeholder for zero-data tables, charts, search results, and first-time onboarding views.
+
+### Import
+
+```tsx
+import { EmptyState } from '@/dashkit/EmptyState'
+```
+
+### Installation
+
+```bash
+bunx carllosnc/dashkit add empty-state
+```
+
+### Default & Dashed Variants
+
+Use `variant="default"` for standalone empty cards or `variant="dashed"` for onboarding and dropzone-style zero states.
+
+```tsx
+<EmptyState
+  variant="dashed"
+  icon={<FiSearch className="size-5" />}
+  title="No matching results"
+  description="Try adjusting your search query or clearing active filters."
+  action={<Button size="sm" variant="outlined">Reset filters</Button>}
+/>
+```
+
+### Compact Variant
+
+Use `variant="compact"` inside existing `Card`, `Table`, or chart containers without adding an extra outer border.
+
+```tsx
+<Card>
+  <CardContent>
+    <EmptyState
+      variant="compact"
+      icon={<FiInbox className="size-4" />}
+      title="No events recorded"
+      description="Incoming webhook deliveries will appear here in real time."
+    />
+  </CardContent>
+</Card>
+```
+
+### Props
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `ReactNode` | - | Primary heading describing the empty state. |
+| `description` | `ReactNode` | - | Optional supporting text explaining what to do next. |
+| `icon` | `ReactNode` | - | Optional icon rendered inside a circular muted badge. |
+| `action` | `ReactNode` | - | Primary or secondary call-to-action slot. |
+| `variant` | `'default' \| 'dashed' \| 'compact'` | `'default'` | Visual surface and density style. |
+| `children` | `ReactNode` | - | Optional additional action elements rendered alongside action. |
 
 
 ## Modal

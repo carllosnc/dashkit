@@ -115,6 +115,15 @@ export const registry: Record<string, ComponentConfig> = {
     registryDependencies: ['backdrop'],
     dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'class-variance-authority', 'react-icons'],
   },
+  'empty-state': {
+    name: 'EmptyState',
+    files: [
+      'src/dashkit/EmptyState/EmptyState.tsx',
+      'src/dashkit/EmptyState/EmptyState.test.tsx',
+      'src/dashkit/EmptyState/index.ts'
+    ],
+    dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority'],
+  },
   dropdown: {
     name: 'Dropdown',
     files: [

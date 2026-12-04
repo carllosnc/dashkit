@@ -1,6 +1,6 @@
 {
   "name": "Dashkit UI Registry",
-  "totalComponents": 61,
+  "totalComponents": 62,
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -61,7 +61,7 @@
         "Alert"
       ],
       "propsDefinitions": [
-        "export interface AlertProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'color'>,\n    StrictVariantProps<typeof alertVariants> {\n  /** Optional heading rendered above the description/children. */\n  title?: React.ReactNode;\n  /** Optional supporting copy. */\n  description?: React.ReactNode;\n  /** Custom icon node, or `false` to hide the default semantic icon. */\n  icon?: React.ReactNode | false;\n  /** Optional trailing action slot (e.g. a compact `Button`). */\n  action?: React.ReactNode;\n  /** When `true`, renders a dismiss button that hides the alert. @default false */\n  dismissible?: boolean;\n  /** Callback invoked when the alert is dismissed. */\n  onDismiss?: () => void;\n  /** Accessible label for the dismiss button. @default 'Dismiss alert' */\n  dismissLabel?: string;\n}"
+        "export interface AlertProps\r\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'color'>,\r\n    StrictVariantProps<typeof alertVariants> {\r\n  /** Optional heading rendered above the description/children. */\r\n  title?: React.ReactNode;\r\n  /** Optional supporting copy. */\r\n  description?: React.ReactNode;\r\n  /** Custom icon node, or `false` to hide the default semantic icon. */\r\n  icon?: React.ReactNode | false;\r\n  /** Optional trailing action slot (e.g. a compact `Button`). */\r\n  action?: React.ReactNode;\r\n  /** When `true`, renders a dismiss button that hides the alert. @default false */\r\n  dismissible?: boolean;\r\n  /** Callback invoked when the alert is dismissed. */\r\n  onDismiss?: () => void;\r\n  /** Accessible label for the dismiss button. @default 'Dismiss alert' */\r\n  dismissLabel?: string;\r\n}"
       ]
     },
     "animatenumber": {
@@ -716,6 +716,29 @@
         "export type DropdownLabelProps = React.ComponentPropsWithoutRef<'div'>;",
         "export type DropdownSeparatorProps = ComponentPropsWithoutRef<'div'>;",
         "export interface DropdownTriggerProps {\r\n  children: React.ReactNode;\r\n  asChild?: boolean;\r\n}"
+      ]
+    },
+    "empty-state": {
+      "slug": "empty-state",
+      "name": "EmptyState",
+      "category": "Feedback & Overlays",
+      "description": "A reusable placeholder for zero-data tables, charts, search results, and first-time onboarding views.",
+      "installCommand": "bunx carllosnc/dashkit add empty-state",
+      "files": [
+        "src/dashkit/EmptyState/EmptyState.tsx",
+        "src/dashkit/EmptyState/index.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "exports": [
+        "EmptyState"
+      ],
+      "propsDefinitions": [
+        "export interface EmptyStateProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>,\n    StrictVariantProps<typeof emptyStateVariants> {\n  /** Optional leading icon rendered inside a subtle container. */\n  icon?: React.ReactNode;\n  /** Primary empty-state heading. */\n  title: React.ReactNode;\n  /** Supporting explanation telling the user what to do next. */\n  description?: React.ReactNode;\n  /** Primary/secondary CTA slot (e.g. a `Button` or group of actions). */\n  action?: React.ReactNode;\n}\n\n/**\n * Reusable zero-data and onboarding placeholder (`variant=\"default\" | \"dashed\" | \"compact\"`).\n *\n * @example\n * ```tsx\n * <EmptyState\n *   variant=\"dashed\"\n *   icon={<FiInbox className=\"size-5\" />}\n *   title=\"No projects yet\"\n *   description=\"Create your first project to start tracking events.\"\n *   action={<Button>Create project</Button>}\n * />\n * ```\n */"
       ]
     },
     "fileupload": {

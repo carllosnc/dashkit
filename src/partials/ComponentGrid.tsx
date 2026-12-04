@@ -37,6 +37,7 @@ const components = [
   { to: '/docs/dock', label: 'Dock', icon: <FiMonitor size={24} />, description: 'Mac-style application dock.' },
   { to: '/docs/drawer', label: 'Drawer', icon: <FiSidebar size={24} />, description: 'Sliding side panels.' },
   { to: '/docs/dropdown-menu', label: 'Dropdown Menu', icon: <FiMoreVertical size={24} />, description: 'Toggleable menu lists.' },
+  { to: '/docs/empty-state', label: 'Empty State', icon: <FiInbox size={24} />, description: 'Zero-data and onboarding placeholders.' },
   { to: '/docs/float-action-menu', label: 'Float Action Menu', icon: <FiPlusCircle size={24} />, description: 'Floating action buttons.' },
   { to: '/docs/icon-button', label: 'Icon Button', icon: <FiCircle size={24} />, description: 'Compact button with icons.' },
   { to: '/docs/image-expander', label: 'Image Expander', icon: <FiMaximize2 size={24} />, description: 'Expandable image thumbnails.' },
