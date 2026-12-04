@@ -272,7 +272,7 @@ export const DevOpsDashboardExample = () => {
       </Helmet>
 
       {/* LEFT COLLAPSIBLE SIDEBAR */}
-      <Sidebar collapsible={false} defaultOpen>
+      <Sidebar defaultOpen>
         <SidebarHeader>
           <SidebarHeaderOpen>
             <div className="flex items-center gap-3">

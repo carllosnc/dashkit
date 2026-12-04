@@ -320,7 +320,7 @@ export function SaasAnalyticsExample() {
 
       <div className="min-h-screen flex bg-background text-foreground font-sans">
         {/* Persistent Collapsible Sidebar (Pillar 1: Application Shell) */}
-        <Sidebar collapsible={false} className="sticky top-0">
+        <Sidebar className="sticky top-0">
           <SidebarHeader>
             <SidebarHeaderOpen>
               <Dropdown>

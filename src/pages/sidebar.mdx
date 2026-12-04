@@ -39,13 +39,9 @@ export const InteractiveSidebar = () => {
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <div className="flex h-[450px] w-full border border-ds-200 dark:border-ds-800 rounded-2xl overflow-hidden bg-white dark:bg-ds-950 shadow-sm relative">
-      <Sidebar
-        responsive={false}
-        collapsible
-        open={isOpen}
-        onOpenChange={setIsOpen}
-      >
+    <SidebarProvider open={isOpen} onOpenChange={setIsOpen}>
+      <div className="flex h-[450px] w-full border border-ds-200 dark:border-ds-800 rounded-2xl overflow-hidden bg-white dark:bg-ds-950 shadow-sm relative">
+        <Sidebar responsive={false}>
         <SidebarHeader>
           <SidebarHeaderOpen>
             <div className="flex items-center gap-3 px-2">
@@ -96,10 +92,17 @@ export const InteractiveSidebar = () => {
           </div>
         </SidebarFooter>
       </Sidebar>
-      <div className="flex-1 bg-ds-50/50 dark:bg-ds-900/20 p-8 flex items-center justify-center">
-        <p className="text-ds-400 text-sm font-medium italic">Active: {activeTab}</p>
+        <div className="flex-1 bg-ds-50/50 dark:bg-ds-900/20 flex flex-col">
+          <div className="h-12 border-b border-border px-4 flex items-center gap-2 bg-card/60">
+            <SidebarTrigger size="sm" />
+            <span className="text-xs font-medium text-muted-foreground capitalize">{activeTab}</span>
+          </div>
+          <div className="flex-1 p-8 flex items-center justify-center">
+            <p className="text-ds-400 text-sm font-medium italic">Active: {activeTab}</p>
+          </div>
+        </div>
       </div>
-    </div>
+    </SidebarProvider>
   );
 };
 
@@ -251,18 +254,34 @@ export default function DashboardLayout({ children }) {
 }
 ```
 
-## Collapsible Sidebar
+## Collapsible Sidebar & Custom Triggers
 
-Enable the `collapsible` prop to show a floating toggle button on the desktop sidebar edge. You can use the `isOpen` state to conditionally render content using native utility components.
+`Sidebar` does not inject an opinionated floating button onto its rail. Instead, place `<SidebarTrigger />` in your top bar or inside `<SidebarHeader>`, wrap any custom control with `<SidebarTrigger asChild>`, or drive state directly with `useSidebar()`.
 
 ```tsx
-<Sidebar collapsible defaultOpen={true}>
-  <SidebarHeader>
-    <SidebarHeaderOpen>Full Branding</SidebarHeaderOpen>
-    <SidebarHeaderClose>Logo</SidebarHeaderClose>
-  </SidebarHeader>
-  {/* ... items ... */}
-</Sidebar>
+<SidebarProvider defaultOpen={true}>
+  <Sidebar>
+    <SidebarHeader>
+      <SidebarHeaderOpen>Full Branding</SidebarHeaderOpen>
+      <SidebarHeaderClose>Logo</SidebarHeaderClose>
+    </SidebarHeader>
+    {/* ... items ... */}
+  </Sidebar>
+
+  <main className="flex-1">
+    <header className="flex items-center gap-2 p-4 border-b border-border">
+      {/* Default icon trigger */}
+      <SidebarTrigger />
+
+      {/* Or bring your own custom trigger via asChild */}
+      <SidebarTrigger asChild>
+        <button type="button" className="text-sm font-medium">
+          Toggle menu
+        </button>
+      </SidebarTrigger>
+    </header>
+  </main>
+</SidebarProvider>
 ```
 
 ## Collapsible Sections
@@ -313,7 +332,6 @@ The Sidebar library is composed of several specialized layers designed for speci
   properties={[
     { "prop": "children", "type": "ReactNode", "defaultValue": "—", "description": "The content of the sidebar." },
     { "prop": "responsive", "type": "boolean", "defaultValue": "true", "description": "Automatically switches to an overlay Drawer with Backdrop on mobile." },
-    { "prop": "collapsible", "type": "boolean", "defaultValue": "true", "description": "Shows a floating toggle button on the desktop edge." },
     { "prop": "defaultOpen", "type": "boolean", "defaultValue": "true", "description": "Initial state for uncontrolled desktop sidebar." },
     { "prop": "open", "type": "boolean", "defaultValue": "—", "description": "Controlled open state for desktop sidebar." },
     { "prop": "onOpenChange", "type": "(open: boolean) => void", "defaultValue": "—", "description": "Event handler for desktop state changes." },
@@ -331,8 +349,10 @@ The Sidebar library is composed of several specialized layers designed for speci
 
 <PropertyDoc
   properties={[
-    { "prop": "icon", "type": "ReactNode", "defaultValue": "<FiMenu />", "description": "Custom icon for the trigger button." },
-    { "prop": "className", "type": "string", "defaultValue": "—", "description": "Custom class names for the button." }
+    { "prop": "icon", "type": "ReactNode", "defaultValue": "<FiMenu />", "description": "Custom icon for the default trigger button." },
+    { "prop": "size", "type": "'sm' | 'md' | 'lg'", "defaultValue": "'sm'", "description": "Size of the default trigger button." },
+    { "prop": "asChild", "type": "boolean", "defaultValue": "false", "description": "Renders a custom child element wired to sidebar toggle state, aria-expanded, and data-state." },
+    { "prop": "className", "type": "string", "defaultValue": "—", "description": "Custom class names for the trigger." }
   ]}
 />
 
