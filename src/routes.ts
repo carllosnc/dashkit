@@ -93,6 +93,9 @@ export const DevOpsDashboardExample = lazy(() =>
 export const AiGatewayDashboardExample = lazy(() =>
   import('./pages/examples/AiGatewayDashboardExample').then(m => ({ default: m.AiGatewayDashboardExample }))
 )
+export const SaasAnalyticsExample = lazy(() =>
+  import('./pages/examples/SaasAnalyticsExample').then(m => ({ default: m.SaasAnalyticsExample }))
+)
 export const ExamplesList = lazy(() =>
   import('./pages/examples/ExamplesList').then(m => ({ default: m.ExamplesList }))
 )

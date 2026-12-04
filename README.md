@@ -73,6 +73,7 @@ Dashkit provides native context for AI coding assistants (Cursor, Claude Code, W
 - **`/llms.txt` & `/llms-full.txt`**: Structured LLM index and single-file full technical specification generated automatically on build (`bun run build:llms`).
 - **`/registry.json`**: Machine-readable component schema with files, dependencies, exports, and TypeScript `*Props` interfaces.
 - **`dashkit ai-rules`**: CLI command to inject Dashkit's 3-Tier AI Customization Protocol and component API patterns directly into consumer repositories.
+- **Official Dashboard Design Skill (`skills/dashkit-dashboard-design`)**: Install the official architecture & design best-practices skill into your AI coding agent with `npx skills add carllosnc/dashkit` (or `bunx skills add carllosnc/dashkit`).
 - **Copy Page for AI**: Every documentation page includes a one-click button to copy clean Markdown specifications for any LLM prompt.
 
 ## Available Components
