@@ -97,7 +97,7 @@ Apply on `<html>`, `<body>`, or any scoped container `<div>`:
 
 ## Component Catalog
 
-Complete list of 62 production-ready components. For full API signatures, props tables, and code snippets, see [llms-full.txt](llms-full.txt).
+Complete list of 63 production-ready components. For full API signatures, props tables, and code snippets, see [llms-full.txt](llms-full.txt).
 
 ### Layout & Containers
 
@@ -106,6 +106,7 @@ Complete list of 62 production-ready components. For full API signatures, props 
 - [Card](llms-full.txt#card): Dashkit's Card is designed as a **composed wrapper**, providing total layout control through granular sub-components.
 - [Surface](llms-full.txt#surface): A lightweight, foundational component for creating containers with consistent background variants based on design system states. It provides a clean, borderless surface with no internal padding or margin, serving as a pure visual block.
 - [Divider](llms-full.txt#divider): A versatile component used to separate sections of content with horizontal or vertical lines.
+- [PageHeader](llms-full.txt#pageheader): A layout primitive for consistent page titles, subtitles, breadcrumbs, and right-aligned action slots across dashboard views.
 - [ScrollArea](llms-full.txt#scrollarea): A minimalist scroll area component that provides theme-aware, custom scrollbars across all browsers and operating systems.
 
 ### Navigation

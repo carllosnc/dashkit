@@ -62,6 +62,7 @@ const navItems: SidebarSection[] = [
       { to: '/docs/navbar', label: 'Navbar', icon: <FiLayout size={16} /> },
       { to: '/docs/navigation-menu', label: 'Navigation Menu', icon: <FiCompass size={16} /> },
       { to: '/docs/otp-input', label: 'OTP Input', icon: <FiLock size={16} /> },
+      { to: '/docs/page-header', label: 'Page Header', icon: <FiLayout size={16} /> },
       { to: '/docs/pagination', label: 'Pagination', icon: <FiChevronsRight size={16} /> },
       { to: '/docs/popover', label: 'Popover', icon: <FiMessageCircle size={16} /> },
       { to: '/docs/progressbar', label: 'Progress Bar', icon: <FiActivity size={16} /> },

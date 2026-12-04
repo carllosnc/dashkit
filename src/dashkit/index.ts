@@ -36,6 +36,7 @@ export * from './Modal';
 export * from './Navbar';
 export * from './NavigationMenu';
 export * from './OtpInput';
+export * from './PageHeader';
 export * from './Pagination';
 export * from './PieChart';
 export * from './Popover';

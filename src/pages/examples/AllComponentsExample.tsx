@@ -32,6 +32,7 @@ import { Skeleton } from '../../dashkit/Skeleton/Skeleton';
 import { Surface } from '../../dashkit/Surface/Surface';
 import { Alert } from '../../dashkit/Alert/Alert';
 import { EmptyState } from '../../dashkit/EmptyState/EmptyState';
+import { PageHeader } from '../../dashkit/PageHeader/PageHeader';
 import { Backdrop } from '../../dashkit/Backdrop/Backdrop';
 import { Modal, ModalHeader, ModalContent, ModalFooter } from '../../dashkit/Modal';
 import { Drawer, DrawerHeader, DrawerContent, DrawerFooter } from '../../dashkit/Drawer/Drawer';
@@ -1751,6 +1752,26 @@ export const AllComponentsExample = () => {
               variant="compact"
               title="No matching results"
               description="Try adjusting your search or clearing active filters."
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Page Header</CardTitle>
+            <CardDescription>Consistent dashboard view headers with breadcrumb, description, and responsive action slot.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <PageHeader
+              title="Analytics"
+              description="Monitor active traffic, conversion funnels, and latency."
+              actions={
+                <>
+                  <Button size="sm" variant="outlined">Export</Button>
+                  <Button size="sm">Create Report</Button>
+                </>
+              }
+              divider
             />
           </CardContent>
         </Card>
