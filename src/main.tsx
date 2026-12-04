@@ -24,6 +24,7 @@ import {
   BackdropDocs,
   BadgeDocs,
   BarChartDocs,
+  BarListDocs,
   BentoGridDocs,
   BreadcrumbDocs,
   ButtonDocs,
@@ -122,6 +123,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="animate-number" element={<MdxWrapper Component={AnimateNumberDocs} />} />
                     <Route path="circular-progress" element={<MdxWrapper Component={CircularProgressDocs} />} />
                     <Route path="badge" element={<MdxWrapper Component={BadgeDocs} />} />
+                    <Route path="bar-list" element={<MdxWrapper Component={BarListDocs} />} />
                     <Route path="bento-grid" element={<MdxWrapper Component={BentoGridDocs} />} />
                     <Route path="breadcrumb" element={<MdxWrapper Component={BreadcrumbDocs} />} />
                     <Route path="backdrop" element={<MdxWrapper Component={BackdropDocs} />} />

@@ -6289,6 +6289,100 @@ Combine badges with other components to create rich status indicators.
 | `offset` | `[number, number]` | - | Custom [x, y] offset in pixels. |
 
 
+## BarList
+
+- Category: Data Display & Metrics
+- Slug: `bar-list`
+- Installation: `bunx carllosnc/dashkit add bar-list`
+- NPM Dependencies: `clsx`, `tailwind-merge`
+
+{
+  const [activeKey, setActiveKey] = useState('pricing');
+
+  const topPages = [
+    { id: 'home', name: '/', value: 12480, secondaryValue: '38%', icon:  },
+    { id: 'pricing', name: '/pricing', value: 8420, secondaryValue: '26%', icon:  },
+    { id: 'docs', name: '/docs/introduction', value: 5310, secondaryValue: '16%', icon:  },
+    { id: 'blog', name: '/blog/launch', value: 3190, secondaryValue: '10%', icon:  },
+  ];
+
+  const referrers = [
+    { name: 'github.com', value: 4210, icon:  },
+    { name: 'google.com', value: 3890, icon:  },
+    { name: 'x.com', value: 1940, icon:  },
+    { name: 'news.ycombinator.com', value: 1120, icon:  },
+  ];
+
+  return (
+    
+      
+        
+          Top Pages (Fill & Filter)
+        
+        
+           {
+              const key = item.id ?? item.name;
+              setActiveKey((prev) => (prev === key ? undefined : key));
+            }}
+          />
+        
+      
+
+      
+        
+          Top Referrers (Underline)
+        
+        
+          
+        
+      
+    
+  );
+}
+
+A ranked horizontal breakdown component for analytics views (Top Pages, Referrers, Countries, Browsers, Campaigns) with proportional bars, `tabular-nums` alignment, and click-to-filter support.
+
+### Import
+
+```tsx
+import { BarList } from '@/dashkit/BarList'
+```
+
+### Installation
+
+```bash
+bunx carllosnc/dashkit add bar-list
+```
+
+### Fill & Underline Variants
+
+Click any row in the first card to toggle the active cross-filter state.
+
+```tsx
+<BarList
+  data={[
+    { id: 'home', name: '/', value: 12480, secondaryValue: '38%' },
+    { id: 'pricing', name: '/pricing', value: 8420, secondaryValue: '26%' },
+  ]}
+  activeKey={activeKey}
+  onSelect={(item) => setActiveKey(item.id ?? item.name)}
+/>
+```
+
+### Props
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `data` | `BarListItem[]` | - | Array of items with name, value, optional id, secondaryValue, icon, and href. |
+| `variant` | `'fill' \| 'underline'` | `'fill'` | Proportional background fill or bottom underline progress bar. |
+| `color` | `'primary' \| 'info' \| 'success' \| 'warning' \| 'danger' \| 'neutral'` | `'primary'` | Semantic color tone for the proportional bar. |
+| `valueFormatter` | `(value: number) => string` | `(v) => v.toLocaleString()` | Formats the primary numeric metric. |
+| `activeKey` | `string` | - | Highlights the active item key (item.id ?? item.name). |
+| `onSelect` | `(item: BarListItem) => void` | - | Enables interactive row selection for cross-filtering. |
+| `loading` | `boolean` | `false` | Renders animated skeleton placeholder rows. |
+| `emptyText` | `ReactNode` | `'No data available'` | Message rendered when data is empty. |
+
+
 ## CodeBlock
 
 - Category: Data Display & Metrics
@@ -6314,6 +6408,8 @@ bunx carllosnc/dashkit add code-block
 
 Provide `code` along with optional `title` and `language` metadata.
 
+
+
 ```tsx
 <CodeBlock
   title="analytics.ts"
@@ -6326,6 +6422,8 @@ Provide `code` along with optional `title` and `language` metadata.
 
 Enable `showLineNumbers` for longer configuration files or webhook payloads, and constrain vertical overflow with `maxHeight`.
 
+
+
 ```tsx
 <CodeBlock
   title="webhook-payload.json"
@@ -6337,6 +6435,7 @@ Enable `showLineNumbers` for longer configuration files or webhook payloads, and
 ```
 
 ### Props
+
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |

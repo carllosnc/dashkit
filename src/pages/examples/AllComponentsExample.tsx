@@ -15,6 +15,7 @@ import { Avatar, AvatarGroup } from '../../dashkit/Avatar';
 import { Input } from '../../dashkit/Input/Input';
 import { CopyField } from '../../dashkit/CopyField/CopyField';
 import { CodeBlock } from '../../dashkit/CodeBlock/CodeBlock';
+import { BarList } from '../../dashkit/BarList/BarList';
 import { ListTile } from '../../dashkit/ListTile/ListTile';
 import { Checkbox } from '../../dashkit/Checkbox/Checkbox';
 import { Radio } from '../../dashkit/Radio/Radio';
@@ -1811,6 +1812,22 @@ export const AllComponentsExample = () => {
               language="bash"
               showLineNumbers
               code={'bunx carllosnc/dashkit init\nbunx carllosnc/dashkit add code-block'}
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Bar List</CardTitle>
+            <CardDescription>Ranked horizontal metric breakdowns with proportional bars and tabular numbers.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <BarList
+              data={[
+                { name: '/pricing', value: 4820, secondaryValue: '42%' },
+                { name: '/docs', value: 3190, secondaryValue: '28%' },
+                { name: '/changelog', value: 1640, secondaryValue: '14%' },
+              ]}
             />
           </CardContent>
         </Card>

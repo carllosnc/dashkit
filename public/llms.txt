@@ -97,7 +97,7 @@ Apply on `<html>`, `<body>`, or any scoped container `<div>`:
 
 ## Component Catalog
 
-Complete list of 65 production-ready components. For full API signatures, props tables, and code snippets, see [llms-full.txt](llms-full.txt).
+Complete list of 66 production-ready components. For full API signatures, props tables, and code snippets, see [llms-full.txt](llms-full.txt).
 
 ### Layout & Containers
 
@@ -166,6 +166,7 @@ Complete list of 65 production-ready components. For full API signatures, props 
 - [Avatar](llms-full.txt#avatar): A versatile component for presenting user profile pictures, with built-in fallback Support and smooth loading transitions.
 - [Badge](llms-full.txt#badge): Visual indicators used for counts, statuses, or high-priority labels. Dashkit provides two distinct badge components optimized for different use cases.
 - [FloatBadge](llms-full.txt#floatbadge): Visual indicators used for counts, statuses, or high-priority labels. Dashkit provides two distinct badge components optimized for different use cases.
+- [BarList](llms-full.txt#barlist): A ranked horizontal breakdown component for analytics views (Top Pages, Referrers, Countries, Browsers, Campaigns) with proportional bars, `tabular-nums` alignment, and click-to-filter support.
 - [CodeBlock](llms-full.txt#codeblock): A multi-line monospace code block with an optional filename header, language badge, line numbers, and integrated copy-to-clipboard feedback.
 - [Chip](llms-full.txt#chip): A compact, interactive element that represents an input, attribute, or action, inspired by Material Design 3.
 - [ListTile](llms-full.txt#listtile): A flexible row component for building lists, menus, and settings panels. Supports leading icons or avatars, a title and subtitle text block, and a trailing slot for actions or indicators.
