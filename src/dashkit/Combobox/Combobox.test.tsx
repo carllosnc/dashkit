@@ -71,4 +71,16 @@ describe('Combobox', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
+
+  it('inherits scoped theme attributes from trigger ancestors in the portaled listbox', () => {
+    render(
+      <div data-primary="violet" data-base="zinc">
+        <Combobox options={options} />
+      </div>
+    );
+    fireEvent.focus(screen.getByRole('combobox'));
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toHaveAttribute('data-primary', 'violet');
+    expect(listbox).toHaveAttribute('data-base', 'zinc');
+  });
 });

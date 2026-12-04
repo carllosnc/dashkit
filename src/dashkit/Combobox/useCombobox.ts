@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect, useMemo } from 'react';
+import { getPortalThemeAttrs, type PortalThemeAttrs } from '../utils/portalTheme';
 import { type ComboboxOption } from './Combobox';
 
 export interface UseComboboxProps {
@@ -21,6 +22,7 @@ export function useCombobox({
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [triggerRect, setTriggerRect] = useState<DOMRect | null>(null);
+  const [portalThemeAttrs, setPortalThemeAttrs] = useState<PortalThemeAttrs>({});
   const [side, setSide] = useState<'top' | 'bottom'>('bottom');
 
   // The option highlighted via aria-activedescendant (focus stays in the input).
@@ -58,6 +60,7 @@ export function useCombobox({
       if (isOpen && inputWrapperRef.current) {
         const rect = inputWrapperRef.current.getBoundingClientRect();
         setTriggerRect(rect);
+        setPortalThemeAttrs(getPortalThemeAttrs(inputRef.current ?? inputWrapperRef.current));
 
         const spaceBelow = window.innerHeight - rect.bottom;
         const spaceAbove = rect.top;
@@ -231,6 +234,7 @@ export function useCombobox({
     query,
     setQuery,
     triggerRect,
+    portalThemeAttrs,
     side,
     containerRef,
     inputWrapperRef,
