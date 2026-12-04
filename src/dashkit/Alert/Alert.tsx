@@ -40,42 +40,42 @@ const alertVariants = cva(
       {
         color: 'info',
         variant: 'soft',
-        className: 'bg-ds-info-50/75 border-ds-info-200 dark:bg-ds-info-500/[0.08] dark:border-ds-info-400/20 text-foreground',
+        className: 'bg-ds-info-50/75 border-ds-info-200 dark:bg-ds-info-500/[0.06] dark:border-ds-info-400/15 text-foreground',
       },
       {
         color: 'info',
         variant: 'outlined',
-        className: 'border-ds-info-300 dark:border-ds-info-400/30 text-foreground',
+        className: 'border-ds-info-300 dark:border-ds-info-400/25 text-foreground',
       },
       {
         color: 'success',
         variant: 'soft',
-        className: 'bg-ds-success-50/75 border-ds-success-200 dark:bg-ds-success-500/[0.08] dark:border-ds-success-400/20 text-foreground',
+        className: 'bg-ds-success-50/75 border-ds-success-200 dark:bg-ds-success-500/[0.06] dark:border-ds-success-400/15 text-foreground',
       },
       {
         color: 'success',
         variant: 'outlined',
-        className: 'border-ds-success-300 dark:border-ds-success-400/30 text-foreground',
+        className: 'border-ds-success-300 dark:border-ds-success-400/25 text-foreground',
       },
       {
         color: 'warning',
         variant: 'soft',
-        className: 'bg-ds-warning-50/80 border-ds-warning-200 dark:bg-ds-warning-500/[0.08] dark:border-ds-warning-400/20 text-foreground',
+        className: 'bg-ds-warning-50/80 border-ds-warning-200 dark:bg-ds-warning-500/[0.06] dark:border-ds-warning-400/15 text-foreground',
       },
       {
         color: 'warning',
         variant: 'outlined',
-        className: 'border-ds-warning-300 dark:border-ds-warning-400/30 text-foreground',
+        className: 'border-ds-warning-300 dark:border-ds-warning-400/25 text-foreground',
       },
       {
         color: 'danger',
         variant: 'soft',
-        className: 'bg-ds-danger-50/75 border-ds-danger-200 dark:bg-ds-danger-500/[0.08] dark:border-ds-danger-400/20 text-foreground',
+        className: 'bg-ds-danger-50/75 border-ds-danger-200 dark:bg-ds-danger-500/[0.06] dark:border-ds-danger-400/15 text-foreground',
       },
       {
         color: 'danger',
         variant: 'outlined',
-        className: 'border-ds-danger-300 dark:border-ds-danger-400/30 text-foreground',
+        className: 'border-ds-danger-300 dark:border-ds-danger-400/25 text-foreground',
       },
     ],
     defaultVariants: {
