@@ -48,6 +48,7 @@ const components = [
   { to: '/docs/navbar', label: 'Navbar', icon: <FiLayout size={24} />, description: 'Top-level navigation bar.' },
   { to: '/docs/navigation-menu', label: 'Navigation Menu', icon: <FiCompass size={24} />, description: 'Advanced site navigation.' },
   { to: '/docs/otp-input', label: 'OTP Input', icon: <FiLock size={24} />, description: 'Secure one-time password entry.' },
+  { to: '/docs/page-header', label: 'Page Header', icon: <FiLayout size={24} />, description: 'Dashboard page titles, breadcrumbs, and actions.' },
   { to: '/docs/pagination', label: 'Pagination', icon: <FiChevronsRight size={24} />, description: 'Multi-page navigation controls.' },
   { to: '/charts/pie-chart', label: 'Pie Chart', icon: <FiPieChart size={24} />, description: 'Circular proportional data charts.' },
   { to: '/docs/popover', label: 'Popover', icon: <FiMessageCircle size={24} />, description: 'Floating contextual content.' },

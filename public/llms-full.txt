@@ -540,6 +540,77 @@ Horizontal dividers can contain text or other components, positioned along the l
 | `className` | `string` | - | Additional CSS classes for the container. |
 
 
+## PageHeader
+
+- Category: Layout & Containers
+- Slug: `page-header`
+- Installation: `bunx carllosnc/dashkit add page-header`
+- NPM Dependencies: `clsx`, `tailwind-merge`
+
+A layout primitive for consistent page titles, subtitles, breadcrumbs, and right-aligned action slots across dashboard views.
+
+### Import
+
+```tsx
+import { PageHeader } from '@/dashkit/PageHeader'
+```
+
+### Installation
+
+```bash
+bunx carllosnc/dashkit add page-header
+```
+
+### Basic Usage
+
+Provide `title`, `description`, and an `actions` slot. On small viewports the header stacks vertically and aligns horizontally from `sm:` upward.
+
+```tsx
+<PageHeader
+  title="Overview"
+  description="Track active users, API latency, and error rates across all regions."
+  actions={
+    <>
+      <Button size="sm" variant="outlined">Export</Button>
+      <Button size="sm">New Report</Button>
+    </>
+  }
+/>
+```
+
+### With Breadcrumb & Divider
+
+Combine `breadcrumb` and `divider` for nested subpages and settings screens.
+
+```tsx
+<PageHeader
+  breadcrumb={
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem href="#">Workspace</BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem active>API Keys</BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  }
+  title="API Keys"
+  description="Create and revoke scoped keys for server-side integrations."
+  actions={<Button size="sm">Create Key</Button>}
+  divider
+/>
+```
+
+### Props
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `ReactNode` | - | Primary page heading rendered as an h1 element. |
+| `description` | `ReactNode` | - | Optional subtitle or metadata below the title. |
+| `breadcrumb` | `ReactNode` | - | Optional breadcrumb element rendered above the title row. |
+| `actions` | `ReactNode` | - | Responsive right-aligned slot for primary actions or filters. |
+| `divider` | `boolean` | `false` | Adds a bottom border divider below the header. |
+
+
 ## ScrollArea
 
 - Category: Layout & Containers
@@ -3880,6 +3951,8 @@ bunx carllosnc/dashkit add empty-state
 
 Use `variant="default"` for standalone empty cards or `variant="dashed"` for onboarding and dropzone-style zero states.
 
+
+
 ```tsx
 <EmptyState
   variant="dashed"
@@ -3893,6 +3966,8 @@ Use `variant="default"` for standalone empty cards or `variant="dashed"` for onb
 ### Compact Variant
 
 Use `variant="compact"` inside existing `Card`, `Table`, or chart containers without adding an extra outer border.
+
+
 
 ```tsx
 <Card>
@@ -3908,6 +3983,7 @@ Use `variant="compact"` inside existing `Card`, `Table`, or chart containers wit
 ```
 
 ### Props
+
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |

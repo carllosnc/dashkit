@@ -1,6 +1,6 @@
 {
   "name": "Dashkit UI Registry",
-  "totalComponents": 62,
+  "totalComponents": 63,
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -738,7 +738,7 @@
         "EmptyState"
       ],
       "propsDefinitions": [
-        "export interface EmptyStateProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>,\n    StrictVariantProps<typeof emptyStateVariants> {\n  /** Optional leading icon rendered inside a subtle container. */\n  icon?: React.ReactNode;\n  /** Primary empty-state heading. */\n  title: React.ReactNode;\n  /** Supporting explanation telling the user what to do next. */\n  description?: React.ReactNode;\n  /** Primary/secondary CTA slot (e.g. a `Button` or group of actions). */\n  action?: React.ReactNode;\n}\n\n/**\n * Reusable zero-data and onboarding placeholder (`variant=\"default\" | \"dashed\" | \"compact\"`).\n *\n * @example\n * ```tsx\n * <EmptyState\n *   variant=\"dashed\"\n *   icon={<FiInbox className=\"size-5\" />}\n *   title=\"No projects yet\"\n *   description=\"Create your first project to start tracking events.\"\n *   action={<Button>Create project</Button>}\n * />\n * ```\n */"
+        "export interface EmptyStateProps\r\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'>,\r\n    StrictVariantProps<typeof emptyStateVariants> {\r\n  /** Optional leading icon rendered inside a subtle container. */\r\n  icon?: React.ReactNode;\r\n  /** Primary empty-state heading. */\r\n  title: React.ReactNode;\r\n  /** Supporting explanation telling the user what to do next. */\r\n  description?: React.ReactNode;\r\n  /** Primary/secondary CTA slot (e.g. a `Button` or group of actions). */\r\n  action?: React.ReactNode;\r\n}\r\n\r\n/**\r\n * Reusable zero-data and onboarding placeholder (`variant=\"default\" | \"dashed\" | \"compact\"`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <EmptyState\r\n *   variant=\"dashed\"\r\n *   icon={<FiInbox className=\"size-5\" />}\r\n *   title=\"No projects yet\"\r\n *   description=\"Create your first project to start tracking events.\"\r\n *   action={<Button>Create project</Button>}\r\n * />\r\n * ```\r\n */"
       ]
     },
     "fileupload": {
@@ -1079,6 +1079,31 @@
       "propsDefinitions": [
         "export interface OtpInputProps {\r\n  /** @default 6 */\r\n  length?: number;\r\n  /** @default '' */\r\n  value?: string;\r\n  onChange?: (value: string) => void;\r\n  disabled?: boolean;\r\n  label?: string;\r\n  className?: string;\r\n  containerClassName?: string;\r\n}\r\n\r\n/**\r\n * Prop-driven (`length`, `value`, `onChange`) multi-cell one-time passcode input.\r\n *\r\n * @example\r\n * ```tsx\r\n * <OtpInput length={6} value={code} onChange={setCode} />\r\n * ```\r\n */",
         "export interface UseOtpInputProps {\n  length: number;\n  value: string;\n  onChange?: (value: string) => void;\n  disabled?: boolean;\n}"
+      ]
+    },
+    "page-header": {
+      "slug": "page-header",
+      "name": "PageHeader",
+      "category": "Layout & Containers",
+      "description": "A layout primitive for consistent page titles, subtitles, breadcrumbs, and right-aligned action slots across dashboard views.",
+      "installCommand": "bunx carllosnc/dashkit add page-header",
+      "files": [
+        "src/dashkit/PageHeader/PageHeader.tsx",
+        "src/dashkit/PageHeader/index.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "exports": [
+        "PageHeaderTitle",
+        "PageHeaderDescription",
+        "PageHeaderActions",
+        "PageHeader"
+      ],
+      "propsDefinitions": [
+        "export interface PageHeaderProps\n  extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {\n  /** Primary page heading rendered as an `<h1>`. */\n  title?: React.ReactNode;\n  /** Optional subtitle or metadata displayed below the title. */\n  description?: React.ReactNode;\n  /** Optional breadcrumb trail rendered above the title row. */\n  breadcrumb?: React.ReactNode;\n  /** Optional right-aligned slot for primary actions, status badges, or global filters. */\n  actions?: React.ReactNode;\n  /** Adds a subtle bottom divider separating the header from page content. @default false */\n  divider?: boolean;\n}"
       ]
     },
     "pagination": {

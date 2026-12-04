@@ -1,0 +1,137 @@
+import { PageHeader } from '../dashkit/PageHeader/PageHeader';
+import { Button } from '../dashkit/Button/Button';
+import { Badge } from '../dashkit/Badge';
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbSeparator,
+} from '../dashkit/Breadcrumb';
+
+# Page Header
+
+A layout primitive for consistent page titles, subtitles, breadcrumbs, and right-aligned action slots across dashboard views.
+
+## Import
+
+```tsx
+import { PageHeader } from '@/dashkit/PageHeader'
+```
+
+## Installation
+
+```bash
+bunx carllosnc/dashkit add page-header
+```
+
+## Basic Usage
+
+Provide `title`, `description`, and an `actions` slot. On small viewports the header stacks vertically and aligns horizontally from `sm:` upward.
+
+<Preview>
+  <PageHeader
+    title="Overview"
+    description="Track active users, API latency, and error rates across all regions."
+    actions={
+      <>
+        <Button size="sm" variant="outlined">Export</Button>
+        <Button size="sm">New Report</Button>
+      </>
+    }
+  />
+</Preview>
+
+```tsx
+<PageHeader
+  title="Overview"
+  description="Track active users, API latency, and error rates across all regions."
+  actions={
+    <>
+      <Button size="sm" variant="outlined">Export</Button>
+      <Button size="sm">New Report</Button>
+    </>
+  }
+/>
+```
+
+## With Breadcrumb & Divider
+
+Combine `breadcrumb` and `divider` for nested subpages and settings screens.
+
+<Preview>
+  <PageHeader
+    breadcrumb={
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem href="#">Workspace</BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem active>API Keys</BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    }
+    title="API Keys"
+    description="Create and revoke scoped keys for server-side integrations."
+    actions={
+      <>
+        <Badge content="Production" color="success" variant="soft" />
+        <Button size="sm">Create Key</Button>
+      </>
+    }
+    divider
+  />
+</Preview>
+
+```tsx
+<PageHeader
+  breadcrumb={
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem href="#">Workspace</BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem active>API Keys</BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  }
+  title="API Keys"
+  description="Create and revoke scoped keys for server-side integrations."
+  actions={<Button size="sm">Create Key</Button>}
+  divider
+/>
+```
+
+## Props
+
+<PropertyDoc
+  properties={[
+    {
+      prop: 'title',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Primary page heading rendered as an h1 element.'
+    },
+    {
+      prop: 'description',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Optional subtitle or metadata below the title.'
+    },
+    {
+      prop: 'breadcrumb',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Optional breadcrumb element rendered above the title row.'
+    },
+    {
+      prop: 'actions',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Responsive right-aligned slot for primary actions or filters.'
+    },
+    {
+      prop: 'divider',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Adds a bottom border divider below the header.'
+    }
+  ]}
+/>

@@ -24,6 +24,7 @@ export const CATEGORIES: ComponentCategory[] = [
       { name: 'Card', slug: 'card', mdxFile: 'card.mdx' },
       { name: 'Surface', slug: 'surface', mdxFile: 'surface.mdx' },
       { name: 'Divider', slug: 'divider', mdxFile: 'divider.mdx' },
+      { name: 'PageHeader', slug: 'page-header', mdxFile: 'page-header.mdx' },
       { name: 'ScrollArea', slug: 'scrollarea', mdxFile: 'scroll-area.mdx' },
     ],
   },

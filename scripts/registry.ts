@@ -63,6 +63,15 @@ export const registry: Record<string, ComponentConfig> = {
     ],
     dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority'],
   },
+  'page-header': {
+    name: 'PageHeader',
+    files: [
+      'src/dashkit/PageHeader/PageHeader.tsx',
+      'src/dashkit/PageHeader/PageHeader.test.tsx',
+      'src/dashkit/PageHeader/index.ts'
+    ],
+    dependencies: ['clsx', 'tailwind-merge'],
+  },
   button: {
     name: 'Button',
     files: [
