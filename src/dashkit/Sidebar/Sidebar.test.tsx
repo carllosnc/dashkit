@@ -372,4 +372,57 @@ describe('Sidebar', () => {
       expect(collapseBtn).toHaveClass('rotate-180');
     });
   });
+
+  describe('SidebarItem asChild (#116)', () => {
+    it('renders a custom router link preserving styling, aria-current, icon, badge, and composed onClick', () => {
+      const handleItemClick = vi.fn();
+      const handleLinkClick = vi.fn((e: React.MouseEvent) => e.preventDefault());
+
+      render(
+        <Sidebar defaultOpen={true}>
+          <SidebarItem
+            asChild
+            active
+            icon={<span data-testid="custom-link-icon" />}
+            badgeSlot={<span data-testid="custom-link-badge">New</span>}
+            onClick={handleItemClick}
+          >
+            <a href="/analytics" data-router-link="true" className="custom-link" onClick={handleLinkClick}>
+              Analytics
+            </a>
+          </SidebarItem>
+        </Sidebar>
+      );
+
+      const link = screen.getByRole('link', { name: /analytics/i });
+      expect(link).toHaveAttribute('href', '/analytics');
+      expect(link).toHaveAttribute('data-router-link', 'true');
+      expect(link).toHaveAttribute('aria-current', 'page');
+      expect(link).toHaveClass('text-foreground', 'custom-link');
+      expect(screen.getByTestId('custom-link-icon')).toBeInTheDocument();
+      expect(screen.getByTestId('custom-link-badge')).toBeInTheDocument();
+
+      fireEvent.click(link);
+      expect(handleItemClick).toHaveBeenCalledTimes(1);
+      expect(handleLinkClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('renders collapsed tooltip with label text instead of nesting the link element', async () => {
+      render(
+        <Sidebar defaultOpen={false}>
+          <SidebarItem asChild icon={<span data-testid="collapsed-link-icon" />}>
+            <a href="/settings">Settings</a>
+          </SidebarItem>
+        </Sidebar>
+      );
+
+      const link = screen.getByRole('link', { name: /settings/i });
+      expect(link).toHaveAttribute('href', '/settings');
+      fireEvent.focus(link);
+
+      const tooltip = await screen.findByRole('tooltip');
+      expect(tooltip).toHaveTextContent('Settings');
+      expect(tooltip.querySelector('a')).toBeNull();
+    });
+  });
 });
