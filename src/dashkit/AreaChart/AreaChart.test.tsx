@@ -122,4 +122,16 @@ describe('AreaChart', () => {
     expect(screen.getByText('0.9')).toBeInTheDocument();
     expect(screen.getByText('-0.2')).toBeInTheDocument();
   });
+
+  it('animates stroke via clipPath instead of pathLength to avoid non-scaling-stroke truncation', () => {
+    const { container } = render(
+      <AreaChart data={testData} series={testSeries} animate={true} />
+    );
+    const clipPath = container.querySelector('clipPath');
+    expect(clipPath).toBeInTheDocument();
+    const linePath = container.querySelector('path[fill="none"]');
+    expect(linePath).toBeInTheDocument();
+    expect(linePath).not.toHaveAttribute('pathLength');
+    expect(linePath).not.toHaveAttribute('stroke-dasharray');
+  });
 });

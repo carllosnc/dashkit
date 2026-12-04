@@ -182,6 +182,18 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(functi
               onTouchEnd={() => setHoveredIndex(null)}
             >
               <defs>
+                {animate && (
+                  <clipPath id={`reveal-${chartId}`}>
+                    <motion.rect
+                      x={-10}
+                      y={-10}
+                      height={svgHeight + 20}
+                      initial={{ width: 0 }}
+                      animate={{ width: width + 20 }}
+                      transition={{ duration: 1.1, ease: 'easeOut' }}
+                    />
+                  </clipPath>
+                )}
                 {allSeriesPoints.map(s => (
                   <linearGradient key={`grad-${s.key}-${chartId}`} id={`grad-${s.key}-${chartId}`} x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor={s.color} stopOpacity={s.fillOpacity} style={{ stopColor: s.color }} />
@@ -239,21 +251,10 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(functi
                       strokeDasharray={s.strokeDasharray}
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      initial={
-                        animate
-                          ? s.strokeDasharray
-                            ? { opacity: 0 }
-                            : { pathLength: 0, opacity: 0 }
-                          : false
-                      }
-                      animate={
-                        animate
-                          ? s.strokeDasharray
-                            ? { opacity: 1 }
-                            : { pathLength: 1, opacity: 1 }
-                          : undefined
-                      }
-                      transition={{ duration: 1.5, ease: "easeInOut" }}
+                      clipPath={animate ? `url(#reveal-${chartId})` : undefined}
+                      initial={animate ? { opacity: 0 } : false}
+                      animate={animate ? { opacity: 1 } : undefined}
+                      transition={{ duration: 0.4, ease: 'easeOut' }}
                       vectorEffect="non-scaling-stroke"
                     />
                   </React.Fragment>

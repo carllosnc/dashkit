@@ -66,4 +66,16 @@ describe('LineChart', () => {
     expect(screen.getByText('0ms')).toBeInTheDocument();
     expect(container.querySelectorAll('.rounded-full')).toHaveLength(1); // only legend dot
   });
+
+  it('animates stroke via clipPath instead of pathLength to avoid non-scaling-stroke truncation', () => {
+    const { container } = render(
+      <LineChart data={data} series={series} animate={true} />
+    );
+    const clipPath = container.querySelector('clipPath');
+    expect(clipPath).toBeInTheDocument();
+    const linePath = container.querySelector('path[fill="none"]');
+    expect(linePath).toBeInTheDocument();
+    expect(linePath).not.toHaveAttribute('pathLength');
+    expect(linePath).not.toHaveAttribute('stroke-dasharray');
+  });
 });
