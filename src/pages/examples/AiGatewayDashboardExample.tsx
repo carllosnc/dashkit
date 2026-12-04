@@ -35,6 +35,7 @@ import {
   SidebarItem,
 } from '../../dashkit/Sidebar/Sidebar';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../../dashkit/Card';
+import { PageHeader } from '../../dashkit/PageHeader/PageHeader';
 import { StatsCard } from '../../dashkit/StatsCard/StatsCard';
 import { AreaChart } from '../../dashkit/AreaChart/AreaChart';
 import { ProgressBar } from '../../dashkit/ProgressBar/ProgressBar';
@@ -251,7 +252,7 @@ export const AiGatewayDashboardExample = () => {
       </Helmet>
 
       {/* LEFT COLLAPSIBLE SIDEBAR */}
-      <Sidebar collapsible defaultOpen>
+      <Sidebar collapsible={false} defaultOpen>
         <SidebarHeader>
           <SidebarHeaderOpen>
             <div className="flex items-center gap-3">
@@ -362,7 +363,7 @@ export const AiGatewayDashboardExample = () => {
         {/* TOP NAVBAR */}
         <header className="h-16 shrink-0 border-b border-border bg-card px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <SidebarTrigger size="sm" className="md:hidden" />
+            <SidebarTrigger size="sm" />
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -393,30 +394,24 @@ export const AiGatewayDashboardExample = () => {
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="max-w-7xl w-full mx-auto flex flex-col gap-6">
             {/* HERO TITLE & SEGMENTED TIMEFRAME */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="flex flex-col gap-1.5">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                  AI & Model Gateway Console
-                </h1>
-                <p className="text-sm text-muted-foreground">
-                  Unified inference endpoint, intelligent model routing, streaming telemetry, and guardrails.
-                </p>
-              </div>
-
-              {/* TIMEFRAME TABS (PILLS VARIANT) */}
-              <Tabs
-                value={timeRange}
-                onValueChange={(val) => setTimeRange(val as '24h' | '7d' | '30d')}
-                variant="pills"
-                className="w-fit shrink-0"
-              >
-                <TabsList>
-                  <TabsTrigger value="24h">24h</TabsTrigger>
-                  <TabsTrigger value="7d">7d</TabsTrigger>
-                  <TabsTrigger value="30d">30d</TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
+            <PageHeader
+              title="AI & Model Gateway Console"
+              description="Unified inference endpoint, intelligent model routing, streaming telemetry, and guardrails."
+              actions={
+                <Tabs
+                  value={timeRange}
+                  onValueChange={(val) => setTimeRange(val as '24h' | '7d' | '30d')}
+                  variant="pills"
+                  className="w-fit shrink-0"
+                >
+                  <TabsList>
+                    <TabsTrigger value="24h">24h</TabsTrigger>
+                    <TabsTrigger value="7d">7d</TabsTrigger>
+                    <TabsTrigger value="30d">30d</TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              }
+            />
 
             {/* 4 STATS CARDS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -792,7 +787,7 @@ export const AiGatewayDashboardExample = () => {
                 <CardHeader
                   leftIcon={<FiShield size={18} />}
                   action={
-                    <Badge color="success" variant="soft" dot content="Protected" />
+                    <Badge color="success" variant="soft" content="Protected" />
                   }
                 >
                   <CardTitle as="h2">Safety Guardrails & Compliance</CardTitle>
@@ -868,7 +863,7 @@ export const AiGatewayDashboardExample = () => {
                 leftIcon={<FiSliders size={18} />}
                 action={
                   <div className="flex items-center gap-2.5">
-                    <Badge color="info" variant="soft" dot content="Latency-First Routing" />
+                    <Badge color="info" variant="soft" content="Latency-First Routing" />
                     <Button
                       variant="outlined"
                       size="sm"
