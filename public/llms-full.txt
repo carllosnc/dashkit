@@ -565,6 +565,8 @@ bunx carllosnc/dashkit add page-header
 
 Provide `title`, `description`, and an `actions` slot. On small viewports the header stacks vertically and aligns horizontally from `sm:` upward.
 
+
+
 ```tsx
 <PageHeader
   title="Overview"
@@ -581,6 +583,8 @@ Provide `title`, `description`, and an `actions` slot. On small viewports the he
 ### With Breadcrumb & Divider
 
 Combine `breadcrumb` and `divider` for nested subpages and settings screens.
+
+
 
 ```tsx
 <PageHeader
@@ -601,6 +605,7 @@ Combine `breadcrumb` and `divider` for nested subpages and settings screens.
 ```
 
 ### Props
+
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
@@ -3924,6 +3929,91 @@ Switch to `variant="outlined"` for a crisp card surface, and pass `action` or `d
 | `action` | `ReactNode` | - | Trailing action slot aligned to the right. |
 | `dismissible` | `boolean` | `false` | Renders a dismiss button that hides the alert. |
 | `onDismiss` | `() => void` | - | Callback fired when the alert is dismissed. |
+
+
+## AlertDialog
+
+- Category: Feedback & Overlays
+- Slug: `alert-dialog`
+- Installation: `bunx carllosnc/dashkit add alert-dialog`
+- NPM Dependencies: `framer-motion`, `clsx`, `tailwind-merge`, `react-icons`
+- Dashkit Dependencies: `backdrop`, `button`
+
+{
+  const [openDanger, setOpenDanger] = useState(false);
+  const [openWarning, setOpenWarning] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleDelete = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setOpenDanger(false);
+    }, 800);
+  };
+
+  return (
+    
+       setOpenDanger(true)}>
+        Delete Project
+      
+       setOpenWarning(true)}>
+        Reset API Keys
+      
+
+      
+
+       setOpenWarning(false)}
+      />
+    
+  );
+}
+
+An accessible confirmation dialog (`role="alertdialog"`) tailored for destructive and critical confirmation flows such as deleting projects or revoking credentials.
+
+### Import
+
+```tsx
+import { AlertDialog } from '@/dashkit/AlertDialog'
+```
+
+### Installation
+
+```bash
+bunx carllosnc/dashkit add alert-dialog
+```
+
+### Interactive Demo
+
+`AlertDialog` focuses the Cancel button by default for safety, locks backdrop dismissal unless `closeOnBackdrop` is enabled, and supports async `loading` state.
+
+```tsx
+<AlertDialog
+  open={open}
+  onOpenChange={setOpen}
+  intent="danger"
+  title="Delete production project?"
+  description="This permanently deletes all events, dashboards, and webhook endpoints."
+  confirmLabel="Delete project"
+  loading={loading}
+  onConfirm={handleDelete}
+/>
+```
+
+### Props
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open` | `boolean` | - | Controls whether the alert dialog is open. |
+| `onOpenChange` | `(open: boolean) => void` | - | Callback invoked when the dialog requests to close. |
+| `title` | `ReactNode` | - | Primary confirmation heading linked via aria-labelledby. |
+| `description` | `ReactNode` | - | Supporting explanation linked via aria-describedby. |
+| `intent` | `'default' \| 'warning' \| 'danger'` | `'default'` | Visual severity and confirm button styling. |
+| `confirmLabel` | `ReactNode` | `'Confirm'` | Text label for the confirmation button. |
+| `cancelLabel` | `ReactNode` | `'Cancel'` | Text label for the cancel button (focused by default). |
+| `loading` | `boolean` | `false` | Displays a spinner on the confirm button and prevents dismissal. |
+| `closeOnBackdrop` | `boolean` | `false` | Allows closing when clicking outside on the backdrop. |
+| `onConfirm` | `() => void \| Promise` | - | Callback invoked when the user confirms the action. |
 
 
 ## EmptyState

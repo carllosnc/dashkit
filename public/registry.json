@@ -1,6 +1,6 @@
 {
   "name": "Dashkit UI Registry",
-  "totalComponents": 63,
+  "totalComponents": 64,
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -62,6 +62,33 @@
       ],
       "propsDefinitions": [
         "export interface AlertProps\r\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'color'>,\r\n    StrictVariantProps<typeof alertVariants> {\r\n  /** Optional heading rendered above the description/children. */\r\n  title?: React.ReactNode;\r\n  /** Optional supporting copy. */\r\n  description?: React.ReactNode;\r\n  /** Custom icon node, or `false` to hide the default semantic icon. */\r\n  icon?: React.ReactNode | false;\r\n  /** Optional trailing action slot (e.g. a compact `Button`). */\r\n  action?: React.ReactNode;\r\n  /** When `true`, renders a dismiss button that hides the alert. @default false */\r\n  dismissible?: boolean;\r\n  /** Callback invoked when the alert is dismissed. */\r\n  onDismiss?: () => void;\r\n  /** Accessible label for the dismiss button. @default 'Dismiss alert' */\r\n  dismissLabel?: string;\r\n}"
+      ]
+    },
+    "alert-dialog": {
+      "slug": "alert-dialog",
+      "name": "AlertDialog",
+      "category": "Feedback & Overlays",
+      "description": "An accessible confirmation dialog (`role=\"alertdialog\"`) tailored for destructive and critical confirmation flows such as deleting projects or revoking credentials.",
+      "installCommand": "bunx carllosnc/dashkit add alert-dialog",
+      "files": [
+        "src/dashkit/AlertDialog/AlertDialog.tsx",
+        "src/dashkit/AlertDialog/index.ts"
+      ],
+      "dependencies": [
+        "framer-motion",
+        "clsx",
+        "tailwind-merge",
+        "react-icons"
+      ],
+      "registryDependencies": [
+        "backdrop",
+        "button"
+      ],
+      "exports": [
+        "AlertDialog"
+      ],
+      "propsDefinitions": [
+        "export interface AlertDialogProps\n  extends Omit<HTMLMotionProps<'div'>, 'title' | 'children'> {\n  /** Controls whether the alert dialog is visible. */\n  open: boolean;\n  /** Called when the dialog requests to open or close. */\n  onOpenChange: (open: boolean) => void;\n  /** Primary heading announcing the confirmation action. */\n  title: ReactNode;\n  /** Supporting explanation of the action and its consequences. */\n  description?: ReactNode;\n  /** Label for the confirm button. @default 'Confirm' */\n  confirmLabel?: ReactNode;\n  /** Label for the cancel button. @default 'Cancel' */\n  cancelLabel?: ReactNode;\n  /** Visual severity and confirm button tone. @default 'default' */\n  intent?: AlertDialogIntent;\n  /** Shows a loading spinner on the confirm button and prevents accidental dismissal. @default false */\n  loading?: boolean;\n  /** Disables the confirm button (e.g. while awaiting typed confirmation). @default false */\n  confirmDisabled?: boolean;\n  /** Whether clicking the backdrop closes the dialog. @default false */\n  closeOnBackdrop?: boolean;\n  /** Custom icon node, or `false` to hide the default intent icon. */\n  icon?: ReactNode | false;\n  /** Callback invoked when the user confirms. */\n  onConfirm: () => void | Promise<void>;\n  /** Optional extra body content (e.g. a confirmation input). */\n  children?: ReactNode;\n}"
       ]
     },
     "animatenumber": {
@@ -1103,7 +1130,7 @@
         "PageHeader"
       ],
       "propsDefinitions": [
-        "export interface PageHeaderProps\n  extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {\n  /** Primary page heading rendered as an `<h1>`. */\n  title?: React.ReactNode;\n  /** Optional subtitle or metadata displayed below the title. */\n  description?: React.ReactNode;\n  /** Optional breadcrumb trail rendered above the title row. */\n  breadcrumb?: React.ReactNode;\n  /** Optional right-aligned slot for primary actions, status badges, or global filters. */\n  actions?: React.ReactNode;\n  /** Adds a subtle bottom divider separating the header from page content. @default false */\n  divider?: boolean;\n}"
+        "export interface PageHeaderProps\r\n  extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {\r\n  /** Primary page heading rendered as an `<h1>`. */\r\n  title?: React.ReactNode;\r\n  /** Optional subtitle or metadata displayed below the title. */\r\n  description?: React.ReactNode;\r\n  /** Optional breadcrumb trail rendered above the title row. */\r\n  breadcrumb?: React.ReactNode;\r\n  /** Optional right-aligned slot for primary actions, status badges, or global filters. */\r\n  actions?: React.ReactNode;\r\n  /** Adds a subtle bottom divider separating the header from page content. @default false */\r\n  divider?: boolean;\r\n}"
       ]
     },
     "pagination": {

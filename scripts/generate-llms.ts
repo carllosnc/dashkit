@@ -69,6 +69,7 @@ export const CATEGORIES: ComponentCategory[] = [
     name: 'Feedback & Overlays',
     components: [
       { name: 'Alert', slug: 'alert', mdxFile: 'alert.mdx' },
+      { name: 'AlertDialog', slug: 'alert-dialog', mdxFile: 'alert-dialog.mdx' },
       { name: 'EmptyState', slug: 'empty-state', mdxFile: 'empty-state.mdx' },
       { name: 'Modal', slug: 'modal', mdxFile: 'modal.mdx' },
       { name: 'Drawer', slug: 'drawer', mdxFile: 'drawer.mdx' },

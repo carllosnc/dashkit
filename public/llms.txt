@@ -97,7 +97,7 @@ Apply on `<html>`, `<body>`, or any scoped container `<div>`:
 
 ## Component Catalog
 
-Complete list of 63 production-ready components. For full API signatures, props tables, and code snippets, see [llms-full.txt](llms-full.txt).
+Complete list of 64 production-ready components. For full API signatures, props tables, and code snippets, see [llms-full.txt](llms-full.txt).
 
 ### Layout & Containers
 
@@ -145,6 +145,7 @@ Complete list of 63 production-ready components. For full API signatures, props 
 ### Feedback & Overlays
 
 - [Alert](llms-full.txt#alert): An inline contextual feedback banner for persistent status messages, warnings, configuration notices, and errors directly inside pages and forms.
+- [AlertDialog](llms-full.txt#alertdialog): An accessible confirmation dialog (`role="alertdialog"`) tailored for destructive and critical confirmation flows such as deleting projects or revoking credentials.
 - [EmptyState](llms-full.txt#emptystate): A reusable placeholder for zero-data tables, charts, search results, and first-time onboarding views.
 - [Modal](llms-full.txt#modal): A centered, layered dialog component that focuses user attention on critical information or actions.
 - [Drawer](llms-full.txt#drawer): A premium panel component that slides in from the edges of the screen, providing a temporary surface for navigation, settings, or details. It uses a compositional pattern to give you full control over the header, content, and footer sections.
