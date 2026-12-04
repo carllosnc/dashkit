@@ -114,6 +114,15 @@ export const registry: Record<string, ComponentConfig> = {
     ],
     dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority'],
   },
+  'code-block': {
+    name: 'CodeBlock',
+    files: [
+      'src/dashkit/CodeBlock/CodeBlock.tsx',
+      'src/dashkit/CodeBlock/CodeBlock.test.tsx',
+      'src/dashkit/CodeBlock/index.ts'
+    ],
+    dependencies: ['clsx', 'tailwind-merge', 'react-icons'],
+  },
   checkbox: {
     name: 'Checkbox',
     files: [

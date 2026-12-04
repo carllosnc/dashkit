@@ -34,6 +34,7 @@ import {
   ChipDocs,
   CliDocs,
   AiDocs,
+  CodeBlockDocs,
   ColorPickerDocs,
   ComboboxDocs,
   ComplexFormExample,
@@ -129,6 +130,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="card" element={<MdxWrapper Component={CardDocs} />} />
                     <Route path="checkbox" element={<MdxWrapper Component={CheckboxDocs} />} />
                     <Route path="chip" element={<MdxWrapper Component={ChipDocs} />} />
+                    <Route path="code-block" element={<MdxWrapper Component={CodeBlockDocs} />} />
                     <Route path="combobox" element={<MdxWrapper Component={ComboboxDocs} />} />
                     <Route path="copy-field" element={<MdxWrapper Component={CopyFieldDocs} />} />
                     <Route path="divider" element={<MdxWrapper Component={DividerDocs} />} />

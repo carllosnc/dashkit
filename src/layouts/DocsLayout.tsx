@@ -45,6 +45,7 @@ const navItems: SidebarSection[] = [
       { to: '/docs/checkbox', label: 'Checkbox', icon: <FiCheckSquare size={16} /> },
       { to: '/docs/chip', label: 'Chip', icon: <FiTag size={16} /> },
       { to: '/docs/circular-progress', label: 'Circular Progress', icon: <FiDisc size={16} /> },
+      { to: '/docs/code-block', label: 'Code Block', icon: <FiTerminal size={16} /> },
       { to: '/docs/color-picker', label: 'Color Picker', icon: <FiDroplet size={16} /> },
       { to: '/docs/combobox', label: 'Combobox', icon: <FiSearch size={16} /> },
       { to: '/docs/copy-field', label: 'Copy Field', icon: <FiCopy size={16} /> },

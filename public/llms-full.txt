@@ -3969,6 +3969,8 @@ Switch to `variant="outlined"` for a crisp card surface, and pass `action` or `d
   );
 }
 
+
+
 An accessible confirmation dialog (`role="alertdialog"`) tailored for destructive and critical confirmation flows such as deleting projects or revoking credentials.
 
 ### Import
@@ -3987,6 +3989,8 @@ bunx carllosnc/dashkit add alert-dialog
 
 `AlertDialog` focuses the Cancel button by default for safety, locks backdrop dismissal unless `closeOnBackdrop` is enabled, and supports async `loading` state.
 
+
+
 ```tsx
 <AlertDialog
   open={open}
@@ -4001,6 +4005,7 @@ bunx carllosnc/dashkit add alert-dialog
 ```
 
 ### Props
+
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
@@ -6282,6 +6287,66 @@ Combine badges with other components to create rich status indicators.
 | `children` | `ReactNode` | - | The element the badge will be attached to. |
 | `position` | `BadgePosition` | `'top-right'` | Placement (top-right, top-left, bottom-right, bottom-left). |
 | `offset` | `[number, number]` | - | Custom [x, y] offset in pixels. |
+
+
+## CodeBlock
+
+- Category: Data Display & Metrics
+- Slug: `code-block`
+- Installation: `bunx carllosnc/dashkit add code-block`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `react-icons`
+
+A multi-line monospace code block with an optional filename header, language badge, line numbers, and integrated copy-to-clipboard feedback.
+
+### Import
+
+```tsx
+import { CodeBlock } from '@/dashkit/CodeBlock'
+```
+
+### Installation
+
+```bash
+bunx carllosnc/dashkit add code-block
+```
+
+### Basic Usage
+
+Provide `code` along with optional `title` and `language` metadata.
+
+```tsx
+<CodeBlock
+  title="analytics.ts"
+  language="ts"
+  code={`import { initAnalytics } from '@acme/sdk';\n\nanalytics.track('checkout_completed', { amount: 4900 });`}
+/>
+```
+
+### Line Numbers & Max Height
+
+Enable `showLineNumbers` for longer configuration files or webhook payloads, and constrain vertical overflow with `maxHeight`.
+
+```tsx
+<CodeBlock
+  title="webhook-payload.json"
+  language="json"
+  showLineNumbers
+  maxHeight={180}
+  code={payload}
+/>
+```
+
+### Props
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `code` | `string` | - | Source code text to display and copy. |
+| `title` | `string` | - | Optional filename or label shown in the top header. |
+| `language` | `string` | - | Optional language badge shown in the top header. |
+| `copyable` | `boolean` | `true` | Displays an integrated copy button with Copied! feedback. |
+| `showLineNumbers` | `boolean` | `false` | Renders non-selectable tabular line numbers in the left gutter. |
+| `maxHeight` | `number \| string` | - | Maximum height of the scrollable code container. |
+| `onCopy` | `(code: string) => void` | - | Callback invoked after copying the code snippet. |
 
 
 ## Chip

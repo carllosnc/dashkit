@@ -1,6 +1,6 @@
 {
   "name": "Dashkit UI Registry",
-  "totalComponents": 64,
+  "totalComponents": 65,
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -88,7 +88,7 @@
         "AlertDialog"
       ],
       "propsDefinitions": [
-        "export interface AlertDialogProps\n  extends Omit<HTMLMotionProps<'div'>, 'title' | 'children'> {\n  /** Controls whether the alert dialog is visible. */\n  open: boolean;\n  /** Called when the dialog requests to open or close. */\n  onOpenChange: (open: boolean) => void;\n  /** Primary heading announcing the confirmation action. */\n  title: ReactNode;\n  /** Supporting explanation of the action and its consequences. */\n  description?: ReactNode;\n  /** Label for the confirm button. @default 'Confirm' */\n  confirmLabel?: ReactNode;\n  /** Label for the cancel button. @default 'Cancel' */\n  cancelLabel?: ReactNode;\n  /** Visual severity and confirm button tone. @default 'default' */\n  intent?: AlertDialogIntent;\n  /** Shows a loading spinner on the confirm button and prevents accidental dismissal. @default false */\n  loading?: boolean;\n  /** Disables the confirm button (e.g. while awaiting typed confirmation). @default false */\n  confirmDisabled?: boolean;\n  /** Whether clicking the backdrop closes the dialog. @default false */\n  closeOnBackdrop?: boolean;\n  /** Custom icon node, or `false` to hide the default intent icon. */\n  icon?: ReactNode | false;\n  /** Callback invoked when the user confirms. */\n  onConfirm: () => void | Promise<void>;\n  /** Optional extra body content (e.g. a confirmation input). */\n  children?: ReactNode;\n}"
+        "export interface AlertDialogProps\r\n  extends Omit<HTMLMotionProps<'div'>, 'title' | 'children'> {\r\n  /** Controls whether the alert dialog is visible. */\r\n  open: boolean;\r\n  /** Called when the dialog requests to open or close. */\r\n  onOpenChange: (open: boolean) => void;\r\n  /** Primary heading announcing the confirmation action. */\r\n  title: ReactNode;\r\n  /** Supporting explanation of the action and its consequences. */\r\n  description?: ReactNode;\r\n  /** Label for the confirm button. @default 'Confirm' */\r\n  confirmLabel?: ReactNode;\r\n  /** Label for the cancel button. @default 'Cancel' */\r\n  cancelLabel?: ReactNode;\r\n  /** Visual severity and confirm button tone. @default 'default' */\r\n  intent?: AlertDialogIntent;\r\n  /** Shows a loading spinner on the confirm button and prevents accidental dismissal. @default false */\r\n  loading?: boolean;\r\n  /** Disables the confirm button (e.g. while awaiting typed confirmation). @default false */\r\n  confirmDisabled?: boolean;\r\n  /** Whether clicking the backdrop closes the dialog. @default false */\r\n  closeOnBackdrop?: boolean;\r\n  /** Custom icon node, or `false` to hide the default intent icon. */\r\n  icon?: ReactNode | false;\r\n  /** Callback invoked when the user confirms. */\r\n  onConfirm: () => void | Promise<void>;\r\n  /** Optional extra body content (e.g. a confirmation input). */\r\n  children?: ReactNode;\r\n}"
       ]
     },
     "animatenumber": {
@@ -457,6 +457,29 @@
       ],
       "propsDefinitions": [
         "export interface CircularProgressProps extends Omit<React.ComponentPropsWithoutRef<'div'>, 'color'> {\r\n  value: number;\r\n  /** @default 'md' */\r\n  size?: CircularProgressSize;\r\n  strokeWidth?: number;\r\n  /** @default 'primary' */\r\n  color?: CircularProgressColor;\r\n  /** @default 'solid' */\r\n  variant?: CircularProgressVariant;\r\n  /** @default false */\r\n  showValue?: boolean;\r\n  /** @default true */\r\n  showTrack?: boolean;\r\n  /** @default true */\r\n  roundCaps?: boolean;\r\n  trackColor?: string;\r\n}"
+      ]
+    },
+    "code-block": {
+      "slug": "code-block",
+      "name": "CodeBlock",
+      "category": "Data Display & Metrics",
+      "description": "A multi-line monospace code block with an optional filename header, language badge, line numbers, and integrated copy-to-clipboard feedback.",
+      "installCommand": "bunx carllosnc/dashkit add code-block",
+      "files": [
+        "src/dashkit/CodeBlock/CodeBlock.tsx",
+        "src/dashkit/CodeBlock/index.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "react-icons"
+      ],
+      "registryDependencies": [],
+      "exports": [
+        "CodeBlock"
+      ],
+      "propsDefinitions": [
+        "export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCopy'> {\n  /** Source code string to display and copy. */\n  code: string;\n  /** Optional header label or filename (e.g. `install.sh` or `sdk.ts`). */\n  title?: string;\n  /** Optional language badge displayed in the header (e.g. `tsx`, `bash`, `json`). */\n  language?: string;\n  /** Shows an integrated copy-to-clipboard button. @default true */\n  copyable?: boolean;\n  /** Displays line numbers along the left gutter. @default false */\n  showLineNumbers?: boolean;\n  /** Optional max height for scrollable code blocks (number in px or CSS length). */\n  maxHeight?: number | string;\n  /** Callback invoked after the code is copied to the clipboard. */\n  onCopy?: (code: string) => void;\n}\n\n/**\n * Multi-line monospace code viewer with optional header, language badge, line numbers,\n * and integrated copy-to-clipboard feedback.\n *\n * @example\n * ```tsx\n * <CodeBlock\n *   title=\"install.sh\"\n *   language=\"bash\"\n *   code=\"bunx carllosnc/dashkit add code-block\"\n * />\n * ```\n */"
       ]
     },
     "colorpicker": {
