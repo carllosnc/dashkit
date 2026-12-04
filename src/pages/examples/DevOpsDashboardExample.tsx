@@ -42,6 +42,7 @@ import {
   SidebarItem,
 } from '../../dashkit/Sidebar/Sidebar';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../../dashkit/Card';
+import { PageHeader } from '../../dashkit/PageHeader/PageHeader';
 import { StatsCard } from '../../dashkit/StatsCard/StatsCard';
 import { AreaChart } from '../../dashkit/AreaChart/AreaChart';
 import { ProgressBar } from '../../dashkit/ProgressBar/ProgressBar';
@@ -271,7 +272,7 @@ export const DevOpsDashboardExample = () => {
       </Helmet>
 
       {/* LEFT COLLAPSIBLE SIDEBAR */}
-      <Sidebar collapsible defaultOpen>
+      <Sidebar collapsible={false} defaultOpen>
         <SidebarHeader>
           <SidebarHeaderOpen>
             <div className="flex items-center gap-3">
@@ -390,9 +391,9 @@ export const DevOpsDashboardExample = () => {
       {/* RIGHT MAIN CONTENT VIEWPORT */}
       <div className="flex-1 flex flex-col h-[100dvh] min-w-0 overflow-hidden">
         {/* TOP NAVBAR */}
-        <header className="h-16 shrink-0 border-b bg-card px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        <header className="h-16 shrink-0 border-b border-border bg-card px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <SidebarTrigger size="sm" className="md:hidden" />
+            <SidebarTrigger size="sm" />
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -431,30 +432,24 @@ export const DevOpsDashboardExample = () => {
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="max-w-7xl w-full mx-auto flex flex-col gap-6">
           {/* HEADER HERO TITLE */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex flex-col gap-1">
-              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                Deployments & Infrastructure
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                Edge telemetry, global pipelines, and production clusters.
-              </p>
-            </div>
-
-            {/* TIMEFRAME SELECTOR */}
-            <Tabs
-              value={timeRange}
-              onValueChange={(val) => setTimeRange(val as '24h' | '7d' | '30d')}
-              variant="pills"
-              className="w-fit shrink-0 self-start sm:self-auto"
-            >
-              <TabsList>
-                <TabsTrigger value="24h">24h</TabsTrigger>
-                <TabsTrigger value="7d">7d</TabsTrigger>
-                <TabsTrigger value="30d">30d</TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+          <PageHeader
+            title="Deployments & Infrastructure"
+            description="Edge telemetry, global pipelines, and production clusters."
+            actions={
+              <Tabs
+                value={timeRange}
+                onValueChange={(val) => setTimeRange(val as '24h' | '7d' | '30d')}
+                variant="pills"
+                className="w-fit shrink-0"
+              >
+                <TabsList>
+                  <TabsTrigger value="24h">24h</TabsTrigger>
+                  <TabsTrigger value="7d">7d</TabsTrigger>
+                  <TabsTrigger value="30d">30d</TabsTrigger>
+                </TabsList>
+              </Tabs>
+            }
+          />
 
           {/* 4 STATS CARDS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">

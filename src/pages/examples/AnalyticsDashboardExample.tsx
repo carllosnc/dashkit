@@ -23,6 +23,8 @@ import { CircularProgress } from '../../dashkit/CircularProgress/CircularProgres
 import { Header } from '../../partials/Header';
 import { Footer } from '../../partials/Footer';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../dashkit/Card';
+import { PageHeader } from '../../dashkit/PageHeader/PageHeader';
+import { Badge } from '../../dashkit/Badge/Badge';
 import { StatsCard } from '../../dashkit/StatsCard/StatsCard';
 import { AreaChart } from '../../dashkit/AreaChart/AreaChart';
 import { BarChart } from '../../dashkit/BarChart/BarChart';
@@ -37,7 +39,6 @@ import {
   TableHead,
   TableCell,
 } from '../../dashkit/Table/Table';
-import { clsx } from 'clsx';
 import { Avatar } from '../../dashkit/Avatar/Avatar';
 import { Button } from '../../dashkit/Button/Button';
 import { Select } from '../../dashkit/Select/Select';
@@ -250,35 +251,25 @@ export const AnalyticsDashboardExample = () => {
             <FiArrowLeft size={16} />
             Back to Examples
           </Link>
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">Analytics Dashboard</h1>
-            <p className="text-muted-foreground text-base">
-              Real-time metrics, growth performance, and billing overview for your workspace.
-            </p>
-          </div>
+          <PageHeader
+            title="Analytics Dashboard"
+            description="Real-time metrics, growth performance, and billing overview for your workspace."
+            actions={
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="w-48">
+                  <Select
+                    options={environmentOptions}
+                    value={selectedEnvironment}
+                    onChange={setSelectedEnvironment}
+                  />
+                </div>
+                <Button variant="filled" color="primary" leftIcon={<FiDownload />}>
+                  Export Report
+                </Button>
+              </div>
+            }
+          />
         </div>
-
-        {/* Dashboard Toolbar Bar */}
-        <Card className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-4 py-3">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <FiServer className="size-3.5 text-muted-foreground" />
-              Environment:
-            </span>
-            <div className="w-44">
-              <Select
-                options={environmentOptions}
-                value={selectedEnvironment}
-                onChange={setSelectedEnvironment}
-              />
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button variant="outlined" leftIcon={<FiDownload />}>
-              Export Report
-            </Button>
-          </div>
-        </Card>
 
         {/* KPI Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -525,11 +516,11 @@ export const AnalyticsDashboardExample = () => {
                 <div className="flex flex-col gap-2.5 flex-1 min-w-0">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">30-Day Uptime</span>
-                    <span className="font-semibold text-foreground">99.98%</span>
+                    <span className="font-semibold text-foreground tabular-nums">99.98%</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">Global P99 Latency</span>
-                    <span className="font-semibold text-foreground">18ms</span>
+                    <span className="font-semibold text-foreground tabular-nums">18ms</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted-foreground">Active Incidents</span>
@@ -709,23 +700,11 @@ export const AnalyticsDashboardExample = () => {
                         </div>
                       </TableCell>
                       <TableCell className="text-muted-foreground">{tx.plan}</TableCell>
-                      <TableCell className="text-muted-foreground">{tx.date}</TableCell>
+                      <TableCell className="text-muted-foreground tabular-nums">{tx.date}</TableCell>
                       <TableCell>
-                        <div className="flex items-center gap-2 whitespace-nowrap">
-                          <span
-                            className={clsx(
-                              'size-1.5 rounded-full shrink-0',
-                              tx.status === 'success' && 'bg-emerald-500',
-                              tx.status === 'warning' && 'bg-amber-500',
-                              tx.status === 'danger' && 'bg-rose-500'
-                            )}
-                          />
-                          <span className="text-xs font-medium text-foreground">
-                            {tx.statusLabel}
-                          </span>
-                        </div>
+                        <Badge color={tx.status} variant="soft" content={tx.statusLabel} />
                       </TableCell>
-                      <TableCell align="right" className="font-medium text-foreground">
+                      <TableCell align="right" className="font-medium text-foreground tabular-nums">
                         {tx.amount}
                       </TableCell>
                     </TableRow>
