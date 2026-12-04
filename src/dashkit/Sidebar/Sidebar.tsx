@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { cn } from '../utils/cn';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
-import { FiChevronsLeft, FiMenu, FiChevronDown, FiX } from 'react-icons/fi';
+import { FiMenu, FiChevronDown, FiX } from 'react-icons/fi';
 import { IconButton } from '../IconButton/IconButton';
 import { Backdrop } from '../Backdrop/Backdrop';
 import { lockBodyScroll } from '../utils/scrollLock';
@@ -47,8 +47,6 @@ export interface SidebarProps extends
   Omit<HTMLMotionProps<'aside'>, 'children' | 'defaultValue'> {
   children: React.ReactNode;
   /** @default true */
-  collapsible?: boolean;
-  /** @default true */
   defaultOpen?: boolean;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -64,8 +62,6 @@ export interface SidebarProps extends
   onOpenMobileChange?: (open: boolean) => void;
   /** @default 768 */
   mobileBreakpoint?: number;
-  /** Optional className override for the desktop rail collapse button */
-  collapseButtonClassName?: string;
 }
 
 /**
@@ -89,7 +85,6 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
     {
       className,
       children,
-      collapsible = true,
       defaultOpen = true,
       open: controlledOpen,
       onOpenChange,
@@ -100,7 +95,6 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
       collapsedWidth = 72,
       responsive = true,
       mobileBreakpoint = 768,
-      collapseButtonClassName,
       ...props
     },
     ref
@@ -118,7 +112,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
     });
 
     const activeContext = parentContext ?? localState;
-    const { isOpen, isMobile, openMobile, setOpenMobile, toggle } = activeContext;
+    const { isOpen, isMobile, openMobile, setOpenMobile } = activeContext;
 
     const isMobileMode = responsive && isMobile;
     const mobileDrawerRef = useFocusTrap<HTMLElement>(isMobileMode && openMobile);
@@ -157,22 +151,6 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
         {...props}
       >
         {children}
-        {collapsible && (
-          <IconButton
-            variant="outlined"
-            data-slot="sidebar-collapse-button"
-            icon={<FiChevronsLeft size={14} />}
-            aria-label={isOpen ? 'Collapse sidebar' : 'Expand sidebar'}
-            aria-expanded={isOpen}
-            onClick={toggle}
-            rounded
-            className={cn(
-              'absolute -right-3 top-8 -translate-y-1/2 z-[60] size-6 text-muted-foreground hover:text-foreground shadow-sm transition-transform',
-              !isOpen && 'rotate-180',
-              collapseButtonClassName
-            )}
-          />
-        )}
       </motion.aside>
     );
 
@@ -237,22 +215,53 @@ export interface SidebarTriggerProps extends Omit<React.ButtonHTMLAttributes<HTM
   icon?: React.ReactNode;
   /** @default 'sm' */
   size?: 'sm' | 'md' | 'lg';
+  /** Render a custom trigger element (e.g. `<Button>` or custom control) wired to sidebar toggle state. @default false */
+  asChild?: boolean;
 }
 
 export const SidebarTrigger = React.forwardRef<HTMLButtonElement, SidebarTriggerProps>(
-  function SidebarTrigger({ icon, size = 'sm', className, ...props }, ref) {
+  function SidebarTrigger({ icon, size = 'sm', asChild = false, children, className, onClick, ...props }, ref) {
     const { toggle, isOpen, isMobile, openMobile } = useSidebar();
     const activeOpen = isMobile ? openMobile : isOpen;
+    const defaultAriaLabel = activeOpen ? 'Collapse sidebar' : 'Expand sidebar';
+
+    if (asChild && React.isValidElement(children)) {
+      const child = children as React.ReactElement<React.ButtonHTMLAttributes<HTMLElement> & { 'data-state'?: string; 'data-slot'?: string }>;
+      const childOnClick = child.props.onClick;
+
+      return React.cloneElement(child, {
+        ...props,
+        'data-slot': child.props['data-slot'] ?? 'sidebar-trigger',
+        'data-state': activeOpen ? 'open' : 'closed',
+        'aria-expanded': activeOpen,
+        'aria-label': child.props['aria-label'] ?? props['aria-label'] ?? defaultAriaLabel,
+        className: cn(child.props.className, className),
+        onClick: (e: React.MouseEvent<HTMLElement>) => {
+          childOnClick?.(e);
+          onClick?.(e as React.MouseEvent<HTMLButtonElement>);
+          if (!e.defaultPrevented) {
+            toggle();
+          }
+        },
+      });
+    }
 
     return (
       <IconButton
         ref={ref}
+        data-slot="sidebar-trigger"
+        data-state={activeOpen ? 'open' : 'closed'}
         variant="ghost"
         size={size}
-        aria-label={activeOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+        aria-label={props['aria-label'] ?? defaultAriaLabel}
         aria-expanded={activeOpen}
         icon={icon ?? <FiMenu size={size === 'sm' ? 18 : 20} />}
-        onClick={toggle}
+        onClick={(e) => {
+          onClick?.(e);
+          if (!e.defaultPrevented) {
+            toggle();
+          }
+        }}
         className={cn('text-muted-foreground hover:text-foreground cursor-pointer', className)}
         {...props}
       />

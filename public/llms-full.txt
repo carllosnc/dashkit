@@ -929,6 +929,7 @@ The Navigation Menu uses a value-based system to track the active item. Ensure t
     
       
         
+        
           
             
               
@@ -978,8 +979,15 @@ The Navigation Menu uses a value-based system to track the active item. Ensure t
           
         
       
-      
-        Active: {activeTab}
+        
+          
+            
+            {activeTab}
+          
+          
+            Active: {activeTab}
+          
+        
       
     
   );
@@ -1131,18 +1139,34 @@ export default function DashboardLayout({ children }) {
 }
 ```
 
-### Collapsible Sidebar
+### Collapsible Sidebar & Custom Triggers
 
-Enable the `collapsible` prop to show a floating toggle button on the desktop sidebar edge. You can use the `isOpen` state to conditionally render content using native utility components.
+`Sidebar` does not inject an opinionated floating button onto its rail. Instead, place `` in your top bar or inside ``, wrap any custom control with ``, or drive state directly with `useSidebar()`.
 
 ```tsx
-<Sidebar collapsible defaultOpen={true}>
-  <SidebarHeader>
-    <SidebarHeaderOpen>Full Branding</SidebarHeaderOpen>
-    <SidebarHeaderClose>Logo</SidebarHeaderClose>
-  </SidebarHeader>
-  {/* ... items ... */}
-</Sidebar>
+<SidebarProvider defaultOpen={true}>
+  <Sidebar>
+    <SidebarHeader>
+      <SidebarHeaderOpen>Full Branding</SidebarHeaderOpen>
+      <SidebarHeaderClose>Logo</SidebarHeaderClose>
+    </SidebarHeader>
+    {/* ... items ... */}
+  </Sidebar>
+
+  <main className="flex-1">
+    <header className="flex items-center gap-2 p-4 border-b border-border">
+      {/* Default icon trigger */}
+      <SidebarTrigger />
+
+      {/* Or bring your own custom trigger via asChild */}
+      <SidebarTrigger asChild>
+        <button type="button" className="text-sm font-medium">
+          Toggle menu
+        </button>
+      </SidebarTrigger>
+    </header>
+  </main>
+</SidebarProvider>
 ```
 
 ### Collapsible Sections
@@ -1192,7 +1216,6 @@ The Sidebar library is composed of several specialized layers designed for speci
 | :--- | :--- | :--- | :--- |
 | `children` | `ReactNode` | - | The content of the sidebar. |
 | `responsive` | `boolean` | `true` | Automatically switches to an overlay Drawer with Backdrop on mobile. |
-| `collapsible` | `boolean` | `true` | Shows a floating toggle button on the desktop edge. |
 | `defaultOpen` | `boolean` | `true` | Initial state for uncontrolled desktop sidebar. |
 | `open` | `boolean` | - | Controlled open state for desktop sidebar. |
 | `onOpenChange` | `(open: boolean) => void` | - | Event handler for desktop state changes. |
@@ -1207,8 +1230,10 @@ The Sidebar library is composed of several specialized layers designed for speci
 
 #### SidebarTrigger
 
-", "description": "Custom icon for the trigger button." },
-    { "prop": "className", "type": "string", "defaultValue": "—", "description": "Custom class names for the button." }
+", "description": "Custom icon for the default trigger button." },
+    { "prop": "size", "type": "'sm' | 'md' | 'lg'", "defaultValue": "'sm'", "description": "Size of the default trigger button." },
+    { "prop": "asChild", "type": "boolean", "defaultValue": "false", "description": "Renders a custom child element wired to sidebar toggle state, aria-expanded, and data-state." },
+    { "prop": "className", "type": "string", "defaultValue": "—", "description": "Custom class names for the trigger." }
   ]}
 />
 
@@ -6340,6 +6365,8 @@ Combine badges with other components to create rich status indicators.
   );
 }
 
+
+
 A ranked horizontal breakdown component for analytics views (Top Pages, Referrers, Countries, Browsers, Campaigns) with proportional bars, `tabular-nums` alignment, and click-to-filter support.
 
 ### Import
@@ -6358,6 +6385,8 @@ bunx carllosnc/dashkit add bar-list
 
 Click any row in the first card to toggle the active cross-filter state.
 
+
+
 ```tsx
 <BarList
   data={[
@@ -6370,6 +6399,7 @@ Click any row in the first card to toggle the active cross-filter state.
 ```
 
 ### Props
+
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |

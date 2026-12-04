@@ -71,14 +71,60 @@ describe('Sidebar', () => {
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
-  it('sets aria-expanded on the collapse toggle button', () => {
+  it('sets aria-expanded and toggles desktop state via SidebarTrigger', () => {
     render(
-      <Sidebar collapsible defaultOpen={true}>
-        Content
-      </Sidebar>
+      <SidebarProvider defaultOpen={true}>
+        <SidebarTrigger />
+        <Sidebar>
+          <div>Content</div>
+        </Sidebar>
+      </SidebarProvider>
     );
     const toggleButton = screen.getByRole('button', { name: /collapse sidebar/i });
     expect(toggleButton).toHaveAttribute('aria-expanded', 'true');
+    expect(toggleButton).toHaveAttribute('data-state', 'open');
+
+    fireEvent.click(toggleButton);
+    expect(toggleButton).toHaveAttribute('aria-expanded', 'false');
+    expect(toggleButton).toHaveAttribute('data-state', 'closed');
+    expect(toggleButton).toHaveAttribute('aria-label', 'Expand sidebar');
+  });
+
+  it('does not render a built-in floating collapse button on the sidebar rail', () => {
+    const { container } = render(
+      <Sidebar defaultOpen={true}>
+        <div>Nav</div>
+      </Sidebar>
+    );
+
+    expect(container.querySelector('[data-slot="sidebar-collapse-button"]')).toBeNull();
+  });
+
+  it('supports custom collapse triggers via SidebarTrigger asChild', () => {
+    const handleCustomClick = vi.fn();
+    render(
+      <SidebarProvider defaultOpen={true}>
+        <SidebarTrigger asChild>
+          <button type="button" onClick={handleCustomClick} className="custom-toggle">
+            Toggle Navigation
+          </button>
+        </SidebarTrigger>
+        <Sidebar>
+          <div>Nav</div>
+        </Sidebar>
+      </SidebarProvider>
+    );
+
+    const customButton = screen.getByRole('button', { name: /collapse sidebar/i });
+    expect(customButton).toHaveClass('custom-toggle');
+    expect(customButton).toHaveAttribute('data-slot', 'sidebar-trigger');
+    expect(customButton).toHaveAttribute('aria-expanded', 'true');
+    expect(customButton).toHaveAttribute('data-state', 'open');
+
+    fireEvent.click(customButton);
+    expect(handleCustomClick).toHaveBeenCalledTimes(1);
+    expect(customButton).toHaveAttribute('aria-expanded', 'false');
+    expect(customButton).toHaveAttribute('data-state', 'closed');
   });
 
   it('exposes a working setIsOpen via useSidebar (not a no-op)', () => {
@@ -355,21 +401,23 @@ describe('Sidebar', () => {
       expect(header).not.toHaveClass('overflow-hidden');
     });
 
-    it('renders subtle customizable collapse button with data-slot and rotation on collapse', () => {
+    it('keeps SidebarTrigger accessible when placed inside SidebarHeader', () => {
       render(
-        <Sidebar defaultOpen={true} collapseButtonClassName="top-12">
+        <Sidebar defaultOpen={true}>
+          <SidebarHeader>
+            <SidebarTrigger />
+          </SidebarHeader>
           <div>Nav</div>
         </Sidebar>
       );
 
-      const collapseBtn = screen.getByRole('button', { name: /collapse sidebar/i });
-      expect(collapseBtn).toHaveAttribute('data-slot', 'sidebar-collapse-button');
-      expect(collapseBtn).toHaveClass('bg-card', 'border-border', 'top-12');
-      expect(collapseBtn).not.toHaveClass('rotate-180');
+      const trigger = screen.getByRole('button', { name: /collapse sidebar/i });
+      expect(trigger).toHaveAttribute('data-slot', 'sidebar-trigger');
+      expect(trigger).toHaveAttribute('aria-expanded', 'true');
 
-      fireEvent.click(collapseBtn);
-      expect(collapseBtn).toHaveAttribute('aria-label', 'Expand sidebar');
-      expect(collapseBtn).toHaveClass('rotate-180');
+      fireEvent.click(trigger);
+      expect(trigger).toHaveAttribute('aria-label', 'Expand sidebar');
+      expect(trigger).toHaveAttribute('aria-expanded', 'false');
     });
   });
 

@@ -28,7 +28,7 @@ Choose the shell based on product scope—never mix competing navigation pattern
 - **Workspace / project switcher in `SidebarHeader`**: Place the active project or organization selector inside `SidebarHeaderOpen` (and a compact mark in `SidebarHeaderClose`).
 - **Smart root route (`/`)**: Redirect to the active workspace's Overview when a project exists; render an onboarding `EmptyState` with a primary setup CTA only when the user has zero projects.
 - **Separate core work from administration**: Group primary workflows (e.g., *Overview*, *Traffic & Pages*, *Realtime*) in one `SidebarSection` and administrative surfaces (*Settings & Setup*, *API Keys*, *Billing*) in a separate `SidebarSection`.
-- **Single collapse control**: When placing `<SidebarTrigger />` in a top header bar, pass `<Sidebar className="sticky top-0" collapsible={false}>` so the floating edge collapse button never collides with `<SidebarTrigger />`.
+- **Clean collapse control**: Place `<SidebarTrigger />` in your top bar (or wrap a custom control with `<SidebarTrigger asChild>` / `useSidebar()`), and keep `<Sidebar className="sticky top-0">` pinned cleanly to viewport height.
 - **Real router links via `asChild`**: Render navigation links with `<SidebarItem asChild icon={...}><Link to="/overview">Overview</Link></SidebarItem>` so active state, keyboard focus, and collapsed-mode `Tooltip` work without nested interactive elements.
 
 ---
@@ -129,7 +129,7 @@ When asked to **review or improve** an existing Dashkit dashboard, execute this 
    - Ad-hoc status banners → `Alert`
    - Blank `"No data"` paragraphs → `EmptyState`
 3. **Audit charts, tables & numbers**: Check for `PieChart` > 4 slices, missing `tabular-nums` / right-alignment on numeric cells, un-truncated long table cells, or crowded per-row buttons.
-4. **Close state & API gaps**: Verify `Badge` uses `content="..."`, `CardHeader` uses `action={...}`, `Sidebar` uses `collapsible={false}` when paired with `SidebarTrigger`, and loading/empty/error states exist.
+4. **Close state & API gaps**: Verify `Badge` uses `content="..."`, `CardHeader` uses `action={...}`, `SidebarTrigger` (or `SidebarTrigger asChild`) controls collapse cleanly, and loading/empty/error states exist.
 5. **Respect the 3-Tier Customization Protocol**:
    - **Tier 1 (`dashkit.css`)**: Brand palette, dark/OLED theme, global `--radius`, flat vs gradient surfaces.
    - **Tier 2 (`src/dashkit/[Component]/[Component].tsx`)**: App-wide component variant changes via `cva(...)`.
