@@ -320,4 +320,56 @@ describe('Sidebar', () => {
       expect(container).toHaveClass('justify-center');
     });
   });
+
+  describe('Header, active icon, and collapse button polish (#117, #118, #121)', () => {
+    it('lets SidebarItem icon inherit parent foreground color when active', () => {
+      render(
+        <Sidebar defaultOpen={true}>
+          <SidebarItem active icon={<span data-testid="nav-icon" />}>
+            Overview
+          </SidebarItem>
+        </Sidebar>
+      );
+
+      const iconWrapper = screen.getByTestId('nav-icon').parentElement;
+      expect(iconWrapper).toHaveAttribute('data-slot', 'sidebar-item-icon');
+      expect(iconWrapper).toHaveClass('text-current');
+      expect(iconWrapper).not.toHaveClass('text-muted-foreground');
+    });
+
+    it('uses min-h-16 without vertical clipping in SidebarHeader', () => {
+      render(
+        <Sidebar defaultOpen={true}>
+          <SidebarHeader>
+            <div data-testid="multi-row-header">
+              <div>Brand</div>
+              <div>Workspace Switcher</div>
+            </div>
+          </SidebarHeader>
+        </Sidebar>
+      );
+
+      const header = screen.getByTestId('multi-row-header').closest('[data-slot="sidebar-header"]');
+      expect(header).toHaveClass('min-h-16');
+      expect(header).not.toHaveClass('h-16');
+      expect(header).not.toHaveClass('overflow-hidden');
+    });
+
+    it('renders subtle customizable collapse button with data-slot and rotation on collapse', () => {
+      render(
+        <Sidebar defaultOpen={true} collapseButtonClassName="top-12">
+          <div>Nav</div>
+        </Sidebar>
+      );
+
+      const collapseBtn = screen.getByRole('button', { name: /collapse sidebar/i });
+      expect(collapseBtn).toHaveAttribute('data-slot', 'sidebar-collapse-button');
+      expect(collapseBtn).toHaveClass('bg-card', 'border-border', 'top-12');
+      expect(collapseBtn).not.toHaveClass('rotate-180');
+
+      fireEvent.click(collapseBtn);
+      expect(collapseBtn).toHaveAttribute('aria-label', 'Expand sidebar');
+      expect(collapseBtn).toHaveClass('rotate-180');
+    });
+  });
 });
