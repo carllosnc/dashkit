@@ -5,11 +5,11 @@ import { cn } from '../utils/cn';
 import type { StrictVariantProps } from '../utils/types';
 
 const cardVariants = cva(
-  'relative bg-card text-card-foreground p-6 rounded-xl gap-6 flex flex-col font-sans',
+  'relative bg-card text-card-foreground p-5 ds-rounded-xl gap-5 flex flex-col font-sans',
   {
     variants: {
       bordered: {
-        true: 'border border-border/80 ds-border-width',
+        true: 'border border-border ds-border-width',
         false: 'border-0',
       },
       shadowed: {

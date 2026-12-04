@@ -128,11 +128,11 @@
   --color-chart-4: var(--ds-chart-4);
   --color-chart-5: var(--ds-chart-5);
 
-  --radius-xl: calc(var(--radius) * 1.3333);
-  --radius-2xl: calc(var(--radius) * 1.6667);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.6);
   --radius-lg: var(--radius);
-  --radius-md: max(0px, calc(var(--radius) - 3px));
-  --radius-sm: max(0px, calc(var(--radius) - 5px));
+  --radius-md: max(0px, calc(var(--radius) - 2px));
+  --radius-sm: max(0px, calc(var(--radius) - 4px));
   --radius-base: var(--radius-md);
 }
 
@@ -140,23 +140,24 @@
    2. Base Variable Definitions
 ──────────────────────────────────────────────── */
 :root {
-  --radius: 0.5rem;
+  --radius: 0.625rem;
   --ds-pill-radius: calc(var(--radius) * 9999);
+  --ds-button-radius: var(--radius-md);
   --ds-border-width: 1px;
   --ds-button-border: transparent;
-  --ds-button-shadow: none;
-  --ds-button-outlined-shadow: none;
+  --ds-button-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ds-button-outlined-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
   --ds-button-soft-shadow: none;
   --ds-primary-gradient: none;
   --ds-danger-gradient: none;
-  --ds-card-shadow: none;
-  --ds-popover-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --ds-input-shadow: none;
+  --ds-card-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --ds-popover-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+  --ds-input-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
 
   --ds-bg: var(--color-ds-50);
-  --ds-fg: var(--color-ds-800);
+  --ds-fg: var(--color-ds-900);
 
-  --ds-border: var(--color-ds-300);
+  --ds-border: color-mix(in srgb, var(--color-ds-200) 75%, var(--color-ds-300));
   --ds-border-subtle: var(--color-ds-200);
 
   --ds-card: var(--color-ds-0);
@@ -164,18 +165,18 @@
 
   --ds-popover: var(--color-ds-0);
   --ds-popover-fg: var(--color-ds-900);
-  --ds-popover-border: var(--color-ds-300);
+  --ds-popover-border: color-mix(in srgb, var(--color-ds-200) 70%, var(--color-ds-300));
   --ds-popover-item: var(--color-ds-100);
   --ds-popover-item-selected: var(--color-ds-200);
-  --ds-popover-item-selected-fg: var(--color-ds-900);
+  --ds-popover-item-selected-fg: var(--color-ds-950);
 
   --ds-primary: var(--color-ds-primary-600);
   --ds-primary-fg: var(--color-white);
   --ds-secondary: var(--color-ds-200);
   --ds-secondary-fg: var(--color-ds-900);
 
-  --ds-muted: var(--color-ds-200);
-  --ds-muted-fg: var(--color-ds-500);
+  --ds-muted: var(--color-ds-100);
+  --ds-muted-fg: var(--color-ds-600);
   --ds-accent: var(--color-ds-100);
   --ds-accent-fg: var(--color-ds-950);
 
@@ -188,11 +189,11 @@
   --ds-info: var(--color-ds-info-600);
   --ds-info-fg: var(--color-white);
 
-  --ds-input-bg: var(--color-ds-100);
+  --ds-input-bg: var(--color-ds-0);
   --ds-input-border: var(--color-ds-300);
-  --ds-input-focus: var(--color-ds-400);
+  --ds-input-focus: var(--color-ds-500);
   --ds-input-fg: var(--color-ds-900);
-  --ds-input-ring: var(--color-ds-300);
+  --ds-input-ring: var(--color-ds-400);
 
   --ds-chart-1: var(--color-ds-primary-600);
   --ds-chart-2: var(--color-teal-600);
@@ -202,31 +203,36 @@
 }
 
 .dark {
-  --ds-bg: var(--color-ds-950);
-  --ds-fg: var(--color-ds-100);
+  --ds-button-shadow: none;
+  --ds-button-outlined-shadow: none;
+  --ds-card-shadow: none;
+  --ds-input-shadow: none;
 
-  --ds-border: color-mix(in srgb, var(--color-ds-700) 50%, var(--color-ds-800));
+  --ds-bg: var(--color-ds-950);
+  --ds-fg: var(--color-ds-50);
+
+  --ds-border: color-mix(in srgb, var(--color-ds-700) 55%, var(--color-ds-800));
   --ds-border-subtle: color-mix(in srgb, var(--ds-border) 55%, transparent);
 
   --ds-card: var(--color-ds-900);
-  --ds-card-fg: var(--color-ds-100);
+  --ds-card-fg: var(--color-ds-50);
 
   --ds-popover: var(--color-ds-900);
-  --ds-popover-fg: var(--color-ds-100);
-  --ds-popover-border: color-mix(in srgb, var(--color-ds-700) 50%, var(--color-ds-800));
+  --ds-popover-fg: var(--color-ds-50);
+  --ds-popover-border: color-mix(in srgb, var(--color-ds-700) 60%, var(--color-ds-800));
   --ds-popover-shadow: 0 12px 24px -4px rgb(0 0 0 / 0.55), 0 4px 10px -2px rgb(0 0 0 / 0.4);
   --ds-popover-item: var(--color-ds-800);
-  --ds-popover-item-selected: var(--color-ds-800);
-  --ds-popover-item-selected-fg: var(--color-ds-100);
+  --ds-popover-item-selected: color-mix(in srgb, var(--color-ds-700) 75%, var(--color-ds-800));
+  --ds-popover-item-selected-fg: var(--color-ds-50);
 
   --ds-primary: var(--color-ds-primary-500);
   --ds-primary-fg: var(--color-white);
   --ds-secondary: var(--color-ds-800);
-  --ds-secondary-fg: var(--color-ds-100);
+  --ds-secondary-fg: var(--color-ds-50);
 
   --ds-muted: var(--color-ds-800);
   --ds-muted-fg: var(--color-ds-400);
-  --ds-accent: var(--color-ds-900);
+  --ds-accent: var(--color-ds-800);
   --ds-accent-fg: var(--color-ds-50);
 
   --ds-danger: var(--color-ds-danger-500);
@@ -238,11 +244,11 @@
   --ds-info: var(--color-ds-info-500);
   --ds-info-fg: var(--color-white);
 
-  --ds-input-bg: var(--color-ds-800);
+  --ds-input-bg: color-mix(in srgb, var(--color-ds-800) 55%, var(--color-ds-900));
   --ds-input-border: var(--color-ds-700);
   --ds-input-focus: var(--color-ds-500);
-  --ds-input-fg: var(--color-ds-100);
-  --ds-input-ring: var(--color-ds-600);
+  --ds-input-fg: var(--color-ds-50);
+  --ds-input-ring: var(--color-ds-500);
 
   --ds-chart-1: var(--color-ds-primary-500);
   --ds-chart-2: var(--color-teal-400);

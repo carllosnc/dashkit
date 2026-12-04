@@ -16,7 +16,7 @@ const selectTriggerVariants = cva(
     variants: {
       size: {
         sm: 'h-7 text-xs px-2.5',
-        md: 'h-9 text-sm px-4',
+        md: 'h-9 text-sm px-3',
         lg: 'h-11 text-base px-4',
       },
       error: {
