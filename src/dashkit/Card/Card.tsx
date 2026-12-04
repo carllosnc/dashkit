@@ -10,15 +10,15 @@ const cardVariants = cva(
     variants: {
       bordered: {
         true: 'border border-border ds-border-width',
-        false: 'border-0',
+        false: 'border-border ds-card-border',
       },
       shadowed: {
         true: 'shadow-sm',
-        false: 'shadow-none ds-card-shadow',
+        false: 'ds-card-shadow',
       },
     },
     defaultVariants: {
-      bordered: true,
+      bordered: false,
       shadowed: false,
     },
   }
@@ -47,7 +47,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card(
   {
     children,
     animate = false,
-    bordered = true,
+    bordered = false,
     shadowed = false,
     className,
     ...props

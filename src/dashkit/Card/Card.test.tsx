@@ -21,18 +21,20 @@ describe('Card', () => {
     expect(screen.getByText('Card Footer')).toBeInTheDocument();
   });
 
-  it('defaults to unshadowed and applies border and shadow management correctly', () => {
+  it('defaults to borderless theme-driven elevation and supports explicit bordered/shadowed props', () => {
     const { unmount } = render(<Card>Default Content</Card>);
     const defaultCard = screen.getByText('Default Content');
-    expect(defaultCard).toHaveClass('shadow-none');
+    expect(defaultCard).toHaveClass('ds-card-border');
+    expect(defaultCard).toHaveClass('ds-card-shadow');
     expect(defaultCard).not.toHaveClass('shadow-sm');
-    expect(defaultCard).toHaveClass('border');
+    expect(defaultCard).not.toHaveClass('border');
     unmount();
 
-    render(<Card bordered={false} shadowed={false}>Content</Card>);
-    const card = screen.getByText('Content');
-    expect(card).toHaveClass('border-0');
-    expect(card).toHaveClass('shadow-none');
+    render(<Card bordered shadowed={false}>Bordered Content</Card>);
+    const card = screen.getByText('Bordered Content');
+    expect(card).toHaveClass('border');
+    expect(card).toHaveClass('ds-border-width');
+    expect(card).toHaveClass('ds-card-shadow');
   });
 
   it('applies shadow when shadowed prop is true', () => {
