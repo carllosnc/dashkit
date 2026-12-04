@@ -50,9 +50,9 @@ export interface AlertDialogProps
 }
 
 const intentIconStyles: Record<AlertDialogIntent, string> = {
-  default: 'bg-primary/10 text-primary',
-  warning: 'bg-warning/15 text-warning',
-  danger: 'bg-danger/10 text-danger',
+  default: 'bg-primary/10 text-ds-primary-600 dark:text-ds-primary-400',
+  warning: 'bg-ds-warning-500/12 text-ds-warning-600 dark:bg-ds-warning-400/12 dark:text-ds-warning-300',
+  danger: 'bg-ds-danger-500/10 text-ds-danger-600 dark:bg-ds-danger-400/12 dark:text-ds-danger-300',
 };
 
 const defaultIntentIcons: Record<AlertDialogIntent, ReactNode> = {

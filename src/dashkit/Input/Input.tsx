@@ -12,7 +12,7 @@ const inputWrapperVariants = cva(
         lg: '',
       },
       error: {
-        true: 'border-ds-danger-500/50 focus-within:border-ds-danger-500 focus-within:ring-danger/20 dark:border-ds-danger-500/30 dark:focus-within:border-ds-danger-500/50',
+        true: 'border-ds-danger-500/50 focus-within:border-ds-danger-600 focus-within:ring-danger/20 dark:border-ds-danger-400/45 dark:focus-within:border-ds-danger-300/70',
         false: '',
       },
       disabled: {
@@ -192,7 +192,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             className={cn(
               'text-xs ml-1 tracking-tight',
               error
-                ? 'text-ds-danger-600 dark:text-ds-danger-400'
+                ? 'text-ds-danger-600 dark:text-ds-danger-300'
                 : 'text-muted-foreground'
             )}
           >

@@ -40,42 +40,42 @@ const alertVariants = cva(
       {
         color: 'info',
         variant: 'soft',
-        className: 'bg-info/10 dark:bg-info/15 border-info/25 text-foreground',
+        className: 'bg-ds-info-50/75 border-ds-info-200 dark:bg-ds-info-500/[0.08] dark:border-ds-info-400/20 text-foreground',
       },
       {
         color: 'info',
         variant: 'outlined',
-        className: 'border-info/40 text-foreground',
+        className: 'border-ds-info-300 dark:border-ds-info-400/30 text-foreground',
       },
       {
         color: 'success',
         variant: 'soft',
-        className: 'bg-success/10 dark:bg-success/15 border-success/25 text-foreground',
+        className: 'bg-ds-success-50/75 border-ds-success-200 dark:bg-ds-success-500/[0.08] dark:border-ds-success-400/20 text-foreground',
       },
       {
         color: 'success',
         variant: 'outlined',
-        className: 'border-success/40 text-foreground',
+        className: 'border-ds-success-300 dark:border-ds-success-400/30 text-foreground',
       },
       {
         color: 'warning',
         variant: 'soft',
-        className: 'bg-warning/12 dark:bg-warning/15 border-warning/30 text-foreground',
+        className: 'bg-ds-warning-50/80 border-ds-warning-200 dark:bg-ds-warning-500/[0.08] dark:border-ds-warning-400/20 text-foreground',
       },
       {
         color: 'warning',
         variant: 'outlined',
-        className: 'border-warning/40 text-foreground',
+        className: 'border-ds-warning-300 dark:border-ds-warning-400/30 text-foreground',
       },
       {
         color: 'danger',
         variant: 'soft',
-        className: 'bg-danger/10 dark:bg-danger/15 border-danger/25 text-foreground',
+        className: 'bg-ds-danger-50/75 border-ds-danger-200 dark:bg-ds-danger-500/[0.08] dark:border-ds-danger-400/20 text-foreground',
       },
       {
         color: 'danger',
         variant: 'outlined',
-        className: 'border-danger/40 text-foreground',
+        className: 'border-ds-danger-300 dark:border-ds-danger-400/30 text-foreground',
       },
     ],
     defaultVariants: {
@@ -87,10 +87,10 @@ const alertVariants = cva(
 
 const alertIconColorClasses: Record<AlertColor, string> = {
   neutral: 'text-muted-foreground',
-  info: 'text-info',
-  success: 'text-success',
-  warning: 'text-warning',
-  danger: 'text-danger',
+  info: 'text-ds-info-600 dark:text-ds-info-400',
+  success: 'text-ds-success-600 dark:text-ds-success-400',
+  warning: 'text-ds-warning-600 dark:text-ds-warning-300',
+  danger: 'text-ds-danger-600 dark:text-ds-danger-300',
 };
 
 const defaultIcons: Record<AlertColor, React.ReactNode> = {

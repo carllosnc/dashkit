@@ -146,7 +146,7 @@ export function ColorPicker({
           role={error ? 'alert' : undefined}
           className={cn(
             'text-[12px] ml-1 tracking-tight',
-            error ? 'text-ds-danger-600 dark:text-ds-danger-400 font-medium' : 'text-muted-foreground'
+            error ? 'text-ds-danger-600 dark:text-ds-danger-300 font-medium' : 'text-muted-foreground'
           )}
         >
           {error || helperText}
