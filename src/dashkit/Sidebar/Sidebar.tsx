@@ -555,6 +555,8 @@ export interface SidebarItemProps extends Omit<HTMLMotionProps<'button'>, 'child
   badgeSlot?: React.ReactNode;
   href?: string;
   target?: string;
+  /** Render the child element (e.g. a router Link) instead of a native button/anchor. @default false */
+  asChild?: boolean;
   /** @default false */
   collapsible?: boolean;
   /** @default false */
@@ -572,6 +574,7 @@ export function SidebarItem({
   className,
   href,
   target,
+  asChild = false,
   collapsible = false,
   defaultOpen = false,
   open: controlledOpen,
@@ -616,6 +619,30 @@ export function SidebarItem({
     className
   );
 
+  let asChildElement: React.ReactElement | null = null;
+  let asChildProps: {
+    className?: string;
+    children?: React.ReactNode;
+    onClick?: React.MouseEventHandler<HTMLElement>;
+    'aria-current'?: React.AriaAttributes['aria-current'];
+  } | null = null;
+
+  if (asChild && !hasSubItems) {
+    const onlyChild = React.Children.only(children);
+    if (!React.isValidElement(onlyChild)) {
+      throw new Error('SidebarItem with asChild must have a single React element as its child.');
+    }
+    asChildElement = onlyChild;
+    asChildProps = onlyChild.props as {
+      className?: string;
+      children?: React.ReactNode;
+      onClick?: React.MouseEventHandler<HTMLElement>;
+      'aria-current'?: React.AriaAttributes['aria-current'];
+    };
+  }
+
+  const labelContent = asChildProps ? asChildProps.children : children;
+
   const content = (
     <>
       {icon && (
@@ -627,7 +654,7 @@ export function SidebarItem({
         </span>
       )}
       {!effectiveOpen && (
-        <span className="sr-only">{children}</span>
+        <span className="sr-only">{labelContent}</span>
       )}
       <motion.span
         initial={false}
@@ -636,13 +663,13 @@ export function SidebarItem({
           width: effectiveOpen ? 'auto' : 0
         }}
         transition={{ duration: 0.2 }}
-        title={typeof children === 'string' ? children : undefined}
+        title={typeof labelContent === 'string' ? labelContent : undefined}
         className={cn(
           'text-left truncate whitespace-nowrap',
           effectiveOpen ? 'flex-1 min-w-0' : 'invisible w-0 min-w-0 overflow-hidden'
         )}
       >
-        {children}
+        {labelContent}
       </motion.span>
 
       {effectiveOpen && badgeSlot && (
@@ -663,29 +690,50 @@ export function SidebarItem({
     </>
   );
 
-  const itemElement = href && !hasSubItems ? (
-    <motion.a
-      href={href}
-      target={target}
-      aria-current={active ? 'page' : undefined}
-      className={sharedClasses}
-      onClick={handleToggleSub as unknown as React.MouseEventHandler<HTMLAnchorElement>}
-      {...props as HTMLMotionProps<'a'>}
-    >
-      {content}
-    </motion.a>
-  ) : (
-    <motion.button
-      type="button"
-      aria-current={active ? 'page' : undefined}
-      aria-expanded={hasSubItems ? isExpanded : undefined}
-      className={sharedClasses}
-      onClick={handleToggleSub as unknown as React.MouseEventHandler<HTMLButtonElement>}
-      {...props as HTMLMotionProps<'button'>}
-    >
-      {content}
-    </motion.button>
-  );
+  let itemElement: React.ReactElement;
+  if (asChildElement && asChildProps) {
+    const childOnClick = asChildProps.onClick;
+    const handleAsChildClick: React.MouseEventHandler<HTMLElement> = (e) => {
+      handleToggleSub(e as React.MouseEvent<HTMLAnchorElement>);
+      childOnClick?.(e);
+    };
+    itemElement = React.cloneElement(
+      asChildElement,
+      {
+        ...props,
+        'aria-current': asChildProps['aria-current'] ?? (active ? 'page' : undefined),
+        className: cn(sharedClasses, asChildProps.className),
+        onClick: handleAsChildClick,
+        children: content,
+      } as React.Attributes & Record<string, unknown>
+    );
+  } else if (href && !hasSubItems) {
+    itemElement = (
+      <motion.a
+        href={href}
+        target={target}
+        aria-current={active ? 'page' : undefined}
+        className={sharedClasses}
+        onClick={handleToggleSub as unknown as React.MouseEventHandler<HTMLAnchorElement>}
+        {...props as HTMLMotionProps<'a'>}
+      >
+        {content}
+      </motion.a>
+    );
+  } else {
+    itemElement = (
+      <motion.button
+        type="button"
+        aria-current={active ? 'page' : undefined}
+        aria-expanded={hasSubItems ? isExpanded : undefined}
+        className={sharedClasses}
+        onClick={handleToggleSub as unknown as React.MouseEventHandler<HTMLButtonElement>}
+        {...props as HTMLMotionProps<'button'>}
+      >
+        {content}
+      </motion.button>
+    );
+  }
 
   if (!effectiveOpen) {
     return (
@@ -694,7 +742,7 @@ export function SidebarItem({
           {itemElement}
         </TooltipTrigger>
         <TooltipContent side="right" sideOffset={12}>
-          {children}
+          {labelContent}
         </TooltipContent>
       </Tooltip>
     );
