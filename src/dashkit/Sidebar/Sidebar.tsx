@@ -64,6 +64,8 @@ export interface SidebarProps extends
   onOpenMobileChange?: (open: boolean) => void;
   /** @default 768 */
   mobileBreakpoint?: number;
+  /** Optional className override for the desktop rail collapse button */
+  collapseButtonClassName?: string;
 }
 
 /**
@@ -98,6 +100,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
       collapsedWidth = 72,
       responsive = true,
       mobileBreakpoint = 768,
+      collapseButtonClassName,
       ...props
     },
     ref
@@ -156,15 +159,17 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
         {children}
         {collapsible && (
           <IconButton
-            variant="filled"
-            icon={isOpen ? <FiChevronsLeft /> : <FiMenu />}
+            variant="outlined"
+            data-slot="sidebar-collapse-button"
+            icon={<FiChevronsLeft size={14} />}
             aria-label={isOpen ? 'Collapse sidebar' : 'Expand sidebar'}
             aria-expanded={isOpen}
             onClick={toggle}
             rounded
             className={cn(
-              'absolute -right-3 top-16 -translate-y-1/2 z-[60] size-6 shadow-md transition-transform',
-              !isOpen && 'rotate-180'
+              'absolute -right-3 top-8 -translate-y-1/2 z-[60] size-6 text-muted-foreground hover:text-foreground shadow-sm transition-transform',
+              !isOpen && 'rotate-180',
+              collapseButtonClassName
             )}
           />
         )}
@@ -273,7 +278,10 @@ export function SidebarHeader({ children, className }: { children: React.ReactNo
 
   if (isMobile) {
     return (
-      <div className={cn('h-16 flex items-center shrink-0 border-b border-border overflow-hidden px-4 justify-between', className)}>
+      <div
+        data-slot="sidebar-header"
+        className={cn('min-h-16 py-2 flex items-center shrink-0 border-b border-border overflow-x-hidden px-4 justify-between', className)}
+      >
         <div className="flex items-center min-w-0 flex-1">
           {children}
         </div>
@@ -291,13 +299,14 @@ export function SidebarHeader({ children, className }: { children: React.ReactNo
 
   return (
     <motion.div
+      data-slot="sidebar-header"
       initial={false}
       animate={{
         paddingLeft: isOpen ? 16 : 0,
         paddingRight: isOpen ? 16 : 0,
         justifyContent: isOpen ? 'flex-start' : 'center'
       }}
-      className={cn('h-16 flex items-center shrink-0 border-b border-border overflow-hidden', className)}
+      className={cn('min-h-16 py-2 flex items-center shrink-0 border-b border-border overflow-x-hidden', className)}
     >
       <div className={cn('flex items-center min-w-0', isOpen ? 'flex-1' : 'justify-center w-full')}>
         {children}
@@ -610,7 +619,10 @@ export function SidebarItem({
   const content = (
     <>
       {icon && (
-        <span className="shrink-0 relative flex items-center justify-center text-muted-foreground">
+        <span
+          data-slot="sidebar-item-icon"
+          className="shrink-0 relative flex items-center justify-center text-current"
+        >
           {icon}
         </span>
       )}
