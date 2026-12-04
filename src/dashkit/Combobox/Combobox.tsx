@@ -3,7 +3,6 @@ import { useId } from 'react';
 import { FiChevronDown, FiCheck, FiSearch, FiX } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../utils/cn';
-import { getPortalThemeAttrs } from '../utils/portalTheme';
 import { Chip } from '../Chip/Chip';
 import { useCombobox } from './useCombobox';
 
@@ -58,6 +57,7 @@ export function Combobox({
     query,
     setQuery,
     triggerRect,
+    portalThemeAttrs,
     side,
     containerRef,
     inputWrapperRef,
@@ -184,7 +184,7 @@ export function Combobox({
         {isOpen && triggerRect && createPortal(
           <div
             ref={portalRef}
-            {...getPortalThemeAttrs()}
+            {...portalThemeAttrs}
             data-slot="content"
             id={listId}
             role="listbox"

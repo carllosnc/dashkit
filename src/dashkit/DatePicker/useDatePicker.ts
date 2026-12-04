@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { getPortalThemeAttrs, type PortalThemeAttrs } from '../utils/portalTheme';
 
 export const months = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -17,6 +18,7 @@ export function useDatePicker({ value, onChange, disabled }: UseDatePickerProps)
   const [isOpen, setIsOpen] = useState(false);
   const [viewDate, setViewDate] = useState(value || new Date());
   const [triggerRect, setTriggerRect] = useState<DOMRect | null>(null);
+  const [portalThemeAttrs, setPortalThemeAttrs] = useState<PortalThemeAttrs>({});
   const [position, setPosition] = useState<'bottom' | 'top'>('bottom');
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -37,6 +39,7 @@ export function useDatePicker({ value, onChange, disabled }: UseDatePickerProps)
         setPosition('bottom');
       }
       setTriggerRect(rect);
+      setPortalThemeAttrs(getPortalThemeAttrs(buttonRef.current));
     }
     setIsOpen(!isOpen);
   };
@@ -134,6 +137,7 @@ export function useDatePicker({ value, onChange, disabled }: UseDatePickerProps)
     viewDate,
     setViewDate,
     triggerRect,
+    portalThemeAttrs,
     position,
     containerRef,
     buttonRef,

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect, type KeyboardEvent } from 'react';
+import { getPortalThemeAttrs, type PortalThemeAttrs } from '../utils/portalTheme';
 import { type SelectOption } from './Select';
 
 export interface UseSelectProps {
@@ -10,6 +11,7 @@ export interface UseSelectProps {
 export function useSelect({ options, value, disabled }: UseSelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [triggerRect, setTriggerRect] = useState<DOMRect | null>(null);
+  const [portalThemeAttrs, setPortalThemeAttrs] = useState<PortalThemeAttrs>({});
   const [side, setSide] = useState<'top' | 'bottom'>('bottom');
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -22,6 +24,7 @@ export function useSelect({ options, value, disabled }: UseSelectProps) {
       if (isOpen && buttonRef.current) {
         const rect = buttonRef.current.getBoundingClientRect();
         setTriggerRect(rect);
+        setPortalThemeAttrs(getPortalThemeAttrs(buttonRef.current));
 
         const spaceBelow = window.innerHeight - rect.bottom;
         const spaceAbove = rect.top;
@@ -156,6 +159,7 @@ export function useSelect({ options, value, disabled }: UseSelectProps) {
     isOpen,
     setIsOpen,
     triggerRect,
+    portalThemeAttrs,
     side,
     containerRef,
     buttonRef,

@@ -79,4 +79,17 @@ describe('DatePicker', () => {
       expect(screen.queryByText('Jump to today')).not.toBeInTheDocument();
     });
   });
+
+  it('inherits scoped theme attributes from trigger ancestors in the portaled calendar', async () => {
+    render(
+      <div data-primary="amber" data-base="stone">
+        <DatePicker placeholder="Select date" />
+      </div>
+    );
+    fireEvent.click(screen.getByRole('button'));
+    const dialog = await screen.findByRole('dialog');
+    const portalContent = dialog.closest('[data-slot="content"]');
+    expect(portalContent).toHaveAttribute('data-primary', 'amber');
+    expect(portalContent).toHaveAttribute('data-base', 'stone');
+  });
 });

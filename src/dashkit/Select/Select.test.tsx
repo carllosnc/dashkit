@@ -85,4 +85,16 @@ describe('Select', () => {
       expect(option).toHaveAttribute('type', 'button');
     }
   });
+
+  it('inherits scoped theme attributes from trigger ancestors in the portaled listbox', () => {
+    render(
+      <div data-primary="emerald" data-base="slate">
+        <Select options={options} />
+      </div>
+    );
+    fireEvent.click(screen.getByRole('button'));
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toHaveAttribute('data-primary', 'emerald');
+    expect(listbox).toHaveAttribute('data-base', 'slate');
+  });
 });

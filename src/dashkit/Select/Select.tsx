@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { FiChevronDown, FiCheck } from 'react-icons/fi';
 import { cva } from 'class-variance-authority';
 import { cn } from '../utils/cn';
-import { getPortalThemeAttrs } from '../utils/portalTheme';
 import { useSelect } from './useSelect';
 
 export interface SelectOption {
@@ -87,6 +86,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
       isOpen,
       setIsOpen,
       triggerRect,
+      portalThemeAttrs,
       side,
       containerRef,
       buttonRef,
@@ -184,7 +184,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
           {isOpen && triggerRect && createPortal(
             <div
               ref={portalRef}
-              {...getPortalThemeAttrs()}
+              {...portalThemeAttrs}
               data-slot="content"
               id={listId}
               role="listbox"

@@ -2,7 +2,6 @@ import { useId } from 'react';
 import { createPortal } from 'react-dom';
 import { FiCalendar, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { cn } from '../utils/cn';
-import { getPortalThemeAttrs } from '../utils/portalTheme';
 import { useDatePicker, months, daysOfWeek } from './useDatePicker';
 
 export interface DatePickerProps {
@@ -36,6 +35,7 @@ export function DatePicker({
   const {
     isOpen,
     triggerRect,
+    portalThemeAttrs,
     position,
     containerRef,
     buttonRef,
@@ -89,7 +89,7 @@ export function DatePicker({
         {isOpen && triggerRect && createPortal(
           <div
             ref={portalRef}
-            {...getPortalThemeAttrs()}
+            {...portalThemeAttrs}
             data-slot="content"
             style={{
               position: 'fixed',
