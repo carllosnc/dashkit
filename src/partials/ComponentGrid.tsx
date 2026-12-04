@@ -7,11 +7,12 @@ import {
   FiInbox, FiChevronRight, FiGrid, FiLayout, FiLoader, FiSliders, FiMoreHorizontal, FiCalendar, FiTable, FiUser, FiActivity,
   FiMonitor, FiMessageCircle, FiAlignLeft, FiEdit3, FiTrendingUp, FiTerminal, FiBarChart2, FiPieChart,
   FiPlusSquare, FiDroplet, FiClock, FiPlusCircle, FiCompass, FiChevronsRight, FiChevronsDown, FiChevronDown, FiTarget, FiCheck, FiCheckCircle, FiHelpCircle,
-  FiCopy
+  FiCopy, FiAlertCircle
 } from 'react-icons/fi';
 
 const components = [
   { to: '/docs/accordion', label: 'Accordion', icon: <FiPlusSquare size={24} />, description: 'Expandable content sections.' },
+  { to: '/docs/alert', label: 'Alert', icon: <FiAlertCircle size={24} />, description: 'Inline contextual feedback banners.' },
   { to: '/docs/animate-number', label: 'Animate Number', icon: <FiTrendingUp size={24} />, description: 'Smoothly transition numeric values.' },
   { to: '/charts/area-chart', label: 'Area Chart', icon: <FiActivity size={24} />, description: 'Visual area data representations.' },
   { to: '/docs/avatar', label: 'Avatar', icon: <FiUser size={24} />, description: 'Visual representation of a user.' },

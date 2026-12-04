@@ -67,6 +67,7 @@ export const CATEGORIES: ComponentCategory[] = [
   {
     name: 'Feedback & Overlays',
     components: [
+      { name: 'Alert', slug: 'alert', mdxFile: 'alert.mdx' },
       { name: 'Modal', slug: 'modal', mdxFile: 'modal.mdx' },
       { name: 'Drawer', slug: 'drawer', mdxFile: 'drawer.mdx' },
       { name: 'Dropdown', slug: 'dropdown', mdxFile: 'dropdown-menu.mdx' },

@@ -1,0 +1,123 @@
+import { Alert, AlertTitle, AlertDescription } from '../dashkit/Alert/Alert';
+import { Button } from '../dashkit/Button/Button';
+
+# Alert
+
+An inline contextual feedback banner for persistent status messages, warnings, configuration notices, and errors directly inside pages and forms.
+
+## Import
+
+```tsx
+import { Alert, AlertTitle, AlertDescription } from '@/dashkit/Alert'
+```
+
+## Installation
+
+```bash
+bunx carllosnc/dashkit add alert
+```
+
+## Semantic Colors
+
+Use `color` (`neutral`, `info`, `success`, `warning`, `danger`) to communicate severity. `warning` and `danger` automatically expose `role="alert"`, while `neutral`, `info`, and `success` use `role="status"`.
+
+<Preview>
+  <div className="flex flex-col gap-3 w-full">
+    <Alert color="info" title="New SDK version available" description="Upgrade to v2.4 for improved TypeScript inference and streaming support." />
+    <Alert color="success" title="Webhook verified" description="Events are now being delivered to your production endpoint." />
+    <Alert color="warning" title="Approaching monthly quota" description="You have used 85% of your included event volume for this billing cycle." />
+    <Alert color="danger" title="Payment failed" description="Update your billing method to prevent service interruption." />
+  </div>
+</Preview>
+
+```tsx
+<Alert color="info" title="New SDK version available" description="Upgrade to v2.4 for improved TypeScript inference." />
+<Alert color="success" title="Webhook verified" description="Events are now being delivered to your endpoint." />
+<Alert color="warning" title="Approaching monthly quota" description="You have used 85% of your included volume." />
+<Alert color="danger" title="Payment failed" description="Update your billing method to prevent interruption." />
+```
+
+## Outlined Variant & Actions
+
+Switch to `variant="outlined"` for a crisp card surface, and pass `action` or `dismissible` for interactive alerts.
+
+<Preview>
+  <div className="flex flex-col gap-3 w-full">
+    <Alert
+      color="warning"
+      variant="outlined"
+      title="Sandbox environment"
+      description="Live webhooks are disabled while sandbox mode is active."
+      action={<Button size="sm" variant="outlined">Switch to Live</Button>}
+    />
+    <Alert color="info" variant="outlined" dismissible>
+      <AlertTitle>Compound composition</AlertTitle>
+      <AlertDescription>Use AlertTitle and AlertDescription when you need custom markup inside the alert body.</AlertDescription>
+    </Alert>
+  </div>
+</Preview>
+
+```tsx
+<Alert
+  color="warning"
+  variant="outlined"
+  title="Sandbox environment"
+  description="Live webhooks are disabled while sandbox mode is active."
+  action={<Button size="sm" variant="outlined">Switch to Live</Button>}
+/>
+```
+
+## Props
+
+<PropertyDoc
+  properties={[
+    {
+      prop: 'color',
+      type: "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+      defaultValue: "'info'",
+      description: 'Semantic color tone and default icon.'
+    },
+    {
+      prop: 'variant',
+      type: "'soft' | 'outlined'",
+      defaultValue: "'soft'",
+      description: 'Surface style of the alert container.'
+    },
+    {
+      prop: 'title',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Optional heading rendered above the description.'
+    },
+    {
+      prop: 'description',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Optional supporting message.'
+    },
+    {
+      prop: 'icon',
+      type: 'ReactNode | false',
+      defaultValue: 'Semantic icon',
+      description: 'Custom icon element, or false to hide the icon.'
+    },
+    {
+      prop: 'action',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Trailing action slot aligned to the right.'
+    },
+    {
+      prop: 'dismissible',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Renders a dismiss button that hides the alert.'
+    },
+    {
+      prop: 'onDismiss',
+      type: '() => void',
+      defaultValue: '—',
+      description: 'Callback fired when the alert is dismissed.'
+    }
+  ]}
+/>

@@ -19,6 +19,15 @@ export const registry: Record<string, ComponentConfig> = {
     ],
     dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'react-icons'],
   },
+  alert: {
+    name: 'Alert',
+    files: [
+      'src/dashkit/Alert/Alert.tsx',
+      'src/dashkit/Alert/Alert.test.tsx',
+      'src/dashkit/Alert/index.ts'
+    ],
+    dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority', 'react-icons'],
+  },
   avatar: {
     name: 'Avatar',
     files: [
