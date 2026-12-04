@@ -1,0 +1,153 @@
+import { useState } from 'react';
+import { AlertDialog } from '../dashkit/AlertDialog/AlertDialog';
+import { Button } from '../dashkit/Button/Button';
+
+export function AlertDialogDemo() {
+  const [openDanger, setOpenDanger] = useState(false);
+  const [openWarning, setOpenWarning] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleDelete = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setOpenDanger(false);
+    }, 800);
+  };
+
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button color="danger" onClick={() => setOpenDanger(true)}>
+        Delete Project
+      </Button>
+      <Button variant="outlined" onClick={() => setOpenWarning(true)}>
+        Reset API Keys
+      </Button>
+
+      <AlertDialog
+        open={openDanger}
+        onOpenChange={setOpenDanger}
+        intent="danger"
+        title="Delete production project?"
+        description="This permanently deletes all events, dashboards, and webhook endpoints. This action cannot be undone."
+        confirmLabel="Delete project"
+        loading={loading}
+        onConfirm={handleDelete}
+      />
+
+      <AlertDialog
+        open={openWarning}
+        onOpenChange={setOpenWarning}
+        intent="warning"
+        title="Rotate all API keys?"
+        description="Existing keys will stop working immediately until your services are updated."
+        confirmLabel="Rotate keys"
+        onConfirm={() => setOpenWarning(false)}
+      />
+    </div>
+  );
+}
+
+# Alert Dialog
+
+An accessible confirmation dialog (`role="alertdialog"`) tailored for destructive and critical confirmation flows such as deleting projects or revoking credentials.
+
+## Import
+
+```tsx
+import { AlertDialog } from '@/dashkit/AlertDialog'
+```
+
+## Installation
+
+```bash
+bunx carllosnc/dashkit add alert-dialog
+```
+
+## Interactive Demo
+
+`AlertDialog` focuses the Cancel button by default for safety, locks backdrop dismissal unless `closeOnBackdrop` is enabled, and supports async `loading` state.
+
+<Preview>
+  <AlertDialogDemo />
+</Preview>
+
+```tsx
+<AlertDialog
+  open={open}
+  onOpenChange={setOpen}
+  intent="danger"
+  title="Delete production project?"
+  description="This permanently deletes all events, dashboards, and webhook endpoints."
+  confirmLabel="Delete project"
+  loading={loading}
+  onConfirm={handleDelete}
+/>
+```
+
+## Props
+
+<PropertyDoc
+  properties={[
+    {
+      prop: 'open',
+      type: 'boolean',
+      defaultValue: '—',
+      description: 'Controls whether the alert dialog is open.'
+    },
+    {
+      prop: 'onOpenChange',
+      type: '(open: boolean) => void',
+      defaultValue: '—',
+      description: 'Callback invoked when the dialog requests to close.'
+    },
+    {
+      prop: 'title',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Primary confirmation heading linked via aria-labelledby.'
+    },
+    {
+      prop: 'description',
+      type: 'ReactNode',
+      defaultValue: '—',
+      description: 'Supporting explanation linked via aria-describedby.'
+    },
+    {
+      prop: 'intent',
+      type: "'default' | 'warning' | 'danger'",
+      defaultValue: "'default'",
+      description: 'Visual severity and confirm button styling.'
+    },
+    {
+      prop: 'confirmLabel',
+      type: 'ReactNode',
+      defaultValue: "'Confirm'",
+      description: 'Text label for the confirmation button.'
+    },
+    {
+      prop: 'cancelLabel',
+      type: 'ReactNode',
+      defaultValue: "'Cancel'",
+      description: 'Text label for the cancel button (focused by default).'
+    },
+    {
+      prop: 'loading',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Displays a spinner on the confirm button and prevents dismissal.'
+    },
+    {
+      prop: 'closeOnBackdrop',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Allows closing when clicking outside on the backdrop.'
+    },
+    {
+      prop: 'onConfirm',
+      type: '() => void | Promise<void>',
+      defaultValue: '—',
+      description: 'Callback invoked when the user confirms the action.'
+    }
+  ]}
+/>

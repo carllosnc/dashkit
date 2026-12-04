@@ -28,6 +28,16 @@ export const registry: Record<string, ComponentConfig> = {
     ],
     dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority', 'react-icons'],
   },
+  'alert-dialog': {
+    name: 'AlertDialog',
+    files: [
+      'src/dashkit/AlertDialog/AlertDialog.tsx',
+      'src/dashkit/AlertDialog/AlertDialog.test.tsx',
+      'src/dashkit/AlertDialog/index.ts'
+    ],
+    registryDependencies: ['backdrop', 'button'],
+    dependencies: ['framer-motion', 'clsx', 'tailwind-merge', 'react-icons'],
+  },
   avatar: {
     name: 'Avatar',
     files: [

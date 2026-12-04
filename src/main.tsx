@@ -13,6 +13,7 @@ import { MotionConfig } from 'framer-motion'
 import {
   AccordionDocs,
   AlertDocs,
+  AlertDialogDocs,
   AllComponentsExample,
   AnalyticsDashboardExample,
   DevOpsDashboardExample,
@@ -116,6 +117,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="customization" element={<MdxWrapper Component={CustomizationDocs} />} />
                     <Route path="accordion" element={<MdxWrapper Component={AccordionDocs} />} />
                     <Route path="alert" element={<MdxWrapper Component={AlertDocs} />} />
+                    <Route path="alert-dialog" element={<MdxWrapper Component={AlertDialogDocs} />} />
                     <Route path="animate-number" element={<MdxWrapper Component={AnimateNumberDocs} />} />
                     <Route path="circular-progress" element={<MdxWrapper Component={CircularProgressDocs} />} />
                     <Route path="badge" element={<MdxWrapper Component={BadgeDocs} />} />

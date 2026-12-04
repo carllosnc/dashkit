@@ -13,6 +13,7 @@ import {
 const components = [
   { to: '/docs/accordion', label: 'Accordion', icon: <FiPlusSquare size={24} />, description: 'Expandable content sections.' },
   { to: '/docs/alert', label: 'Alert', icon: <FiAlertCircle size={24} />, description: 'Inline contextual feedback banners.' },
+  { to: '/docs/alert-dialog', label: 'Alert Dialog', icon: <FiAlertCircle size={24} />, description: 'Accessible dialogs for critical confirmations.' },
   { to: '/docs/animate-number', label: 'Animate Number', icon: <FiTrendingUp size={24} />, description: 'Smoothly transition numeric values.' },
   { to: '/charts/area-chart', label: 'Area Chart', icon: <FiActivity size={24} />, description: 'Visual area data representations.' },
   { to: '/docs/avatar', label: 'Avatar', icon: <FiUser size={24} />, description: 'Visual representation of a user.' },

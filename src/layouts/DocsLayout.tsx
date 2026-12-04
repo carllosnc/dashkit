@@ -32,6 +32,7 @@ const navItems: SidebarSection[] = [
     links: [
       { to: '/docs/accordion', label: 'Accordion', icon: <FiPlusSquare size={16} /> },
       { to: '/docs/alert', label: 'Alert', icon: <FiAlertCircle size={16} /> },
+      { to: '/docs/alert-dialog', label: 'Alert Dialog', icon: <FiAlertCircle size={16} /> },
       { to: '/docs/animate-number', label: 'Animate Number', icon: <FiTrendingUp size={16} /> },
       { to: '/docs/avatar', label: 'Avatar', icon: <FiUser size={16} /> },
       { to: '/docs/backdrop', label: 'Backdrop', icon: <FiLayers size={16} /> },

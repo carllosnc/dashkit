@@ -31,6 +31,7 @@ import { ColorPicker } from '../../dashkit/ColorPicker/ColorPicker';
 import { Skeleton } from '../../dashkit/Skeleton/Skeleton';
 import { Surface } from '../../dashkit/Surface/Surface';
 import { Alert } from '../../dashkit/Alert/Alert';
+import { AlertDialog } from '../../dashkit/AlertDialog/AlertDialog';
 import { EmptyState } from '../../dashkit/EmptyState/EmptyState';
 import { PageHeader } from '../../dashkit/PageHeader/PageHeader';
 import { Backdrop } from '../../dashkit/Backdrop/Backdrop';
@@ -116,6 +117,7 @@ export const AllComponentsExample = () => {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [fieldDate, setFieldDate] = useState<Date | null>(new Date());
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAlertDialogOpen, setIsAlertDialogOpen] = useState(false);
   const [modalSize, setModalSize] = useState<'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'>('md');
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isBackdropOpen, setIsBackdropOpen] = useState(false);
@@ -1772,6 +1774,27 @@ export const AllComponentsExample = () => {
                 </>
               }
               divider
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Alert Dialog</CardTitle>
+            <CardDescription>Accessible confirmation dialog for destructive and critical actions.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button color="danger" size="sm" onClick={() => setIsAlertDialogOpen(true)}>
+              Open Alert Dialog
+            </Button>
+            <AlertDialog
+              open={isAlertDialogOpen}
+              onOpenChange={setIsAlertDialogOpen}
+              intent="danger"
+              title="Delete project?"
+              description="This permanently removes all events and API keys."
+              confirmLabel="Delete project"
+              onConfirm={() => setIsAlertDialogOpen(false)}
             />
           </CardContent>
         </Card>
