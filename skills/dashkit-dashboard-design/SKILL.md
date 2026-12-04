@@ -26,6 +26,7 @@ Choose the shell based on product scope—never mix competing navigation pattern
 - **Workspace / project switcher in `SidebarHeader`**: Place the active project or organization selector inside `SidebarHeaderOpen` (and a compact mark in `SidebarHeaderClose`).
 - **Smart root route (`/`)**: Redirect to the active workspace's Overview when a project exists; render an onboarding `EmptyState` with a primary setup CTA only when the user has zero projects.
 - **Separate core work from administration**: Group primary workflows (e.g., *Overview*, *Traffic & Pages*, *Realtime*) in one `SidebarSection` and administrative surfaces (*Settings & Setup*, *API Keys*, *Billing*) in a separate `SidebarSection`.
+- **Single collapse control**: When placing `<SidebarTrigger />` in a top header bar, pass `collapsible={false}` on `<Sidebar className="sticky top-0" collapsible={false}>` so the floating edge collapse button never collides with `<SidebarTrigger />`.
 - **Real router links via `asChild`**: Render navigation links with `<SidebarItem asChild icon={...}><Link to="/overview">Overview</Link></SidebarItem>` so active state, keyboard focus, and collapsed-mode `Tooltip` work without nested interactive elements.
 
 ---
@@ -121,5 +122,7 @@ When asked to **review or improve** an existing Dashkit dashboard, execute this 
 - Never scatter duplicate global filters (date range, workspace) inside individual cards.
 - Never mix destructive settings forms into read-only analytics views.
 - Never place multiple `variant="filled"` primary buttons side by side in the same header or toolbar.
+- Never pass text as `children` to `Badge`—always pass `content="..."` (`Badge` is prop-driven; passing `children` renders an empty box).
+- Never manually flex-wrap `CardHeader` children to right-align a button or badge—use `<CardHeader action={...}>`.
 - Never use raw Tailwind neutral scales (`zinc-*`, `slate-*`, `gray-*`) instead of Dashkit semantic tokens.
 - Never nest interactive elements (e.g., `<button>` inside `<a>`); use `asChild` on `Button` and `SidebarItem`.

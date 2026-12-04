@@ -320,7 +320,7 @@ export function SaasAnalyticsExample() {
 
       <div className="min-h-screen flex bg-background text-foreground font-sans">
         {/* Persistent Collapsible Sidebar (Pillar 1: Application Shell) */}
-        <Sidebar>
+        <Sidebar collapsible={false} className="sticky top-0">
           <SidebarHeader>
             <SidebarHeaderOpen>
               <Dropdown>
@@ -415,7 +415,10 @@ export function SaasAnalyticsExample() {
               </div>
             </SidebarFooterOpen>
             <SidebarFooterClose>
-              <div className="flex flex-col items-center gap-2">
+              <div className="flex flex-col items-center gap-2 w-full">
+                <SidebarItem asChild icon={<FiArrowLeft />}>
+                  <Link to="/examples">Back to Examples</Link>
+                </SidebarItem>
                 <Avatar fallback="CM" size="sm" />
               </div>
             </SidebarFooterClose>
@@ -428,12 +431,11 @@ export function SaasAnalyticsExample() {
           <header className="sticky top-0 z-20 h-14 border-b border-border bg-background/85 backdrop-blur-md px-4 md:px-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <SidebarTrigger />
-              <div className="flex items-center gap-2 min-w-0">
-                <Badge color="info" variant="soft">
-                  dashkit-dashboard-design
-                </Badge>
-                <span className="hidden sm:inline text-xs text-muted-foreground truncate">
-                  Reference implementation of the official skill
+              <div className="flex items-center gap-2 text-sm min-w-0">
+                <span className="font-medium text-foreground truncate">{workspace.name}</span>
+                <span className="text-muted-foreground/50">/</span>
+                <span className="text-muted-foreground capitalize truncate">
+                  {activeView === 'traffic' ? 'Traffic & Pages' : activeView}
                 </span>
               </div>
             </div>
@@ -536,16 +538,19 @@ export function SaasAnalyticsExample() {
 
                     {/* Layer 2: One Primary Time-Series Chart */}
                     <Card>
-                      <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                          <CardTitle>Traffic Trend</CardTitle>
-                          <CardDescription>
-                            Unique visitors and total page views across the selected window
-                          </CardDescription>
-                        </div>
-                        <Badge color="base" variant="soft">
-                          {PERIOD_OPTIONS.find((p) => p.value === period)?.label}
-                        </Badge>
+                      <CardHeader
+                        action={
+                          <Badge
+                            color="base"
+                            variant="soft"
+                            content={PERIOD_OPTIONS.find((p) => p.value === period)?.label}
+                          />
+                        }
+                      >
+                        <CardTitle>Traffic Trend</CardTitle>
+                        <CardDescription>
+                          Unique visitors and total page views across the selected window
+                        </CardDescription>
                       </CardHeader>
                       <CardContent>
                         {simulateLoading ? (
@@ -566,18 +571,19 @@ export function SaasAnalyticsExample() {
                     {/* Layer 3: At most 2 side-by-side Top-5 BarList preview cards */}
                     <BentoGrid cols={{ base: 1, lg: 2 }} gap="md">
                       <Card>
-                        <CardHeader className="flex flex-row items-center justify-between gap-2">
-                          <div>
-                            <CardTitle>Top Pages</CardTitle>
-                            <CardDescription>Most visited routes with conversion rate</CardDescription>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleDrillDown('pages')}
-                          >
-                            View all →
-                          </Button>
+                        <CardHeader
+                          action={
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleDrillDown('pages')}
+                            >
+                              View all →
+                            </Button>
+                          }
+                        >
+                          <CardTitle>Top Pages</CardTitle>
+                          <CardDescription>Most visited routes with conversion rate</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <BarList
@@ -589,18 +595,19 @@ export function SaasAnalyticsExample() {
                       </Card>
 
                       <Card>
-                        <CardHeader className="flex flex-row items-center justify-between gap-2">
-                          <div>
-                            <CardTitle>Top Referrers</CardTitle>
-                            <CardDescription>Primary acquisition sources and traffic share</CardDescription>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleDrillDown('referrers')}
-                          >
-                            View all →
-                          </Button>
+                        <CardHeader
+                          action={
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleDrillDown('referrers')}
+                            >
+                              View all →
+                            </Button>
+                          }
+                        >
+                          <CardTitle>Top Referrers</CardTitle>
+                          <CardDescription>Primary acquisition sources and traffic share</CardDescription>
                         </CardHeader>
                         <CardContent>
                           <BarList
@@ -688,9 +695,12 @@ export function SaasAnalyticsExample() {
                                           {row.bounce}
                                         </TableCell>
                                         <TableCell className="text-right">
-                                          <Badge color={row.status} variant="soft" className="tabular-nums">
-                                            {row.conversion}
-                                          </Badge>
+                                          <Badge
+                                            color={row.status}
+                                            variant="soft"
+                                            content={row.conversion}
+                                            className="tabular-nums"
+                                          />
                                         </TableCell>
                                       </TableRow>
                                     ))}
@@ -736,9 +746,12 @@ export function SaasAnalyticsExample() {
                                           {row.visitors.toLocaleString()}
                                         </TableCell>
                                         <TableCell className="text-right">
-                                          <Badge color={row.status} variant="soft" className="tabular-nums">
-                                            {row.share}
-                                          </Badge>
+                                          <Badge
+                                            color={row.status}
+                                            variant="soft"
+                                            content={row.share}
+                                            className="tabular-nums"
+                                          />
                                         </TableCell>
                                         <TableCell className="text-right tabular-nums text-muted-foreground">
                                           {row.bounce}
@@ -790,9 +803,11 @@ export function SaasAnalyticsExample() {
                       description="Live active sessions and incoming telemetry stream."
                       actions={
                         <div className="flex items-center gap-2">
-                          <Badge color="success" variant="soft">
-                            Live · {activeUsers} active
-                          </Badge>
+                          <Badge
+                            color="success"
+                            variant="soft"
+                            content={`Live · ${activeUsers} active`}
+                          />
                           <Button variant="outlined" size="sm" onClick={handleSimulateEvent}>
                             Simulate Event
                           </Button>
