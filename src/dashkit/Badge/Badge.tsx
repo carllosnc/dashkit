@@ -26,25 +26,25 @@ const badgeVariants = cva(
     },
     compoundVariants: [
       // Base
-      { variant: 'solid', color: 'base', className: 'bg-ds-600 text-ds-50 dark:bg-ds-500 dark:text-ds-950' },
-      { variant: 'soft', color: 'base', className: 'bg-ds-500/15 text-ds-600 dark:text-ds-400 dark:bg-ds-500/20' },
+      { variant: 'solid', color: 'base', className: 'bg-ds-700 text-white dark:bg-ds-700 dark:text-ds-50' },
+      { variant: 'soft', color: 'base', className: 'bg-ds-500/15 text-ds-700 dark:text-ds-200 dark:bg-ds-500/20' },
       // Success
-      { variant: 'solid', color: 'success', className: 'bg-ds-success-600 text-ds-success-50 dark:bg-ds-success-500 dark:text-ds-success-950' },
-      { variant: 'soft', color: 'success', className: 'bg-ds-success-600/15 text-ds-success-600 dark:text-ds-success-400 dark:bg-ds-success-500/20' },
+      { variant: 'solid', color: 'success', className: 'bg-ds-success-600 text-white dark:bg-ds-success-600 dark:text-white' },
+      { variant: 'soft', color: 'success', className: 'bg-ds-success-600/15 text-ds-success-700 dark:text-ds-success-300 dark:bg-ds-success-500/15' },
       // Warning
       { variant: 'solid', color: 'warning', className: 'bg-ds-warning-500 text-ds-warning-950 dark:bg-ds-warning-400 dark:text-ds-warning-950' },
-      { variant: 'soft', color: 'warning', className: 'bg-ds-warning-500/15 text-ds-warning-600 dark:text-ds-warning-400 dark:bg-ds-warning-500/20' },
+      { variant: 'soft', color: 'warning', className: 'bg-ds-warning-500/15 text-ds-warning-700 dark:text-ds-warning-300 dark:bg-ds-warning-500/15' },
       // Danger / Error
-      { variant: 'solid', color: 'danger', className: 'bg-ds-danger-600 text-ds-danger-50 dark:bg-ds-danger-500 dark:text-ds-danger-950' },
-      { variant: 'soft', color: 'danger', className: 'bg-ds-danger-600/15 text-ds-danger-600 dark:text-ds-danger-400 dark:bg-ds-danger-500/20' },
-      { variant: 'solid', color: 'error', className: 'bg-ds-danger-600 text-ds-danger-50 dark:bg-ds-danger-500 dark:text-ds-danger-950' },
-      { variant: 'soft', color: 'error', className: 'bg-ds-danger-600/15 text-ds-danger-600 dark:text-ds-danger-400 dark:bg-ds-danger-500/20' },
+      { variant: 'solid', color: 'danger', className: 'bg-ds-danger-600 text-white dark:bg-ds-danger-600 dark:text-white' },
+      { variant: 'soft', color: 'danger', className: 'bg-ds-danger-600/15 text-ds-danger-700 dark:text-ds-danger-300 dark:bg-ds-danger-500/15' },
+      { variant: 'solid', color: 'error', className: 'bg-ds-danger-600 text-white dark:bg-ds-danger-600 dark:text-white' },
+      { variant: 'soft', color: 'error', className: 'bg-ds-danger-600/15 text-ds-danger-700 dark:text-ds-danger-300 dark:bg-ds-danger-500/15' },
       // Info
-      { variant: 'solid', color: 'info', className: 'bg-ds-info-600 text-ds-info-50 dark:bg-ds-info-500 dark:text-ds-info-950' },
-      { variant: 'soft', color: 'info', className: 'bg-ds-info-600/15 text-ds-info-600 dark:text-ds-info-400 dark:bg-ds-info-500/20' },
+      { variant: 'solid', color: 'info', className: 'bg-ds-info-600 text-white dark:bg-ds-info-600 dark:text-white' },
+      { variant: 'soft', color: 'info', className: 'bg-ds-info-600/15 text-ds-info-700 dark:text-ds-info-300 dark:bg-ds-info-500/15' },
       // Primary
       { variant: 'solid', color: 'primary', className: 'bg-primary text-primary-foreground' },
-      { variant: 'soft', color: 'primary', className: 'bg-primary/15 text-primary dark:text-ds-primary-400 dark:bg-ds-primary-500/20' },
+      { variant: 'soft', color: 'primary', className: 'bg-primary/15 text-primary dark:text-ds-primary-300 dark:bg-ds-primary-500/15' },
     ],
     defaultVariants: {
       variant: 'solid',
