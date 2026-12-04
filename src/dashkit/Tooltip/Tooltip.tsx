@@ -235,7 +235,7 @@ export const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentPro
             ...userStyle,
           }}
           className={cn(
-            'px-3 py-1.5 text-xs font-medium shadow-lg pointer-events-none relative ds-rounded bg-ds-950 text-ds-0 border border-ds-800 dark:bg-ds-0 dark:text-ds-950 dark:border-ds-200',
+            'px-3 py-1.5 text-xs font-medium shadow-lg pointer-events-none ds-rounded bg-ds-950 text-ds-0 border border-ds-800 dark:bg-ds-0 dark:text-ds-950 dark:border-ds-200',
             className
           )}
           {...props}

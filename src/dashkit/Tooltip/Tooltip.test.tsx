@@ -34,5 +34,7 @@ describe('Tooltip', () => {
     // The trigger is associated with the tooltip through aria-describedby.
     const described = button.closest('[aria-describedby]');
     expect(described).toHaveAttribute('aria-describedby', tooltip.id);
+    expect(tooltip).toHaveStyle({ position: 'fixed' });
+    expect(tooltip).not.toHaveClass('relative');
   });
 });
