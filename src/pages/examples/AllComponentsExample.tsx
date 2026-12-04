@@ -14,6 +14,7 @@ import { CircularProgress } from '../../dashkit/CircularProgress/CircularProgres
 import { Avatar, AvatarGroup } from '../../dashkit/Avatar';
 import { Input } from '../../dashkit/Input/Input';
 import { CopyField } from '../../dashkit/CopyField/CopyField';
+import { CodeBlock } from '../../dashkit/CodeBlock/CodeBlock';
 import { ListTile } from '../../dashkit/ListTile/ListTile';
 import { Checkbox } from '../../dashkit/Checkbox/Checkbox';
 import { Radio } from '../../dashkit/Radio/Radio';
@@ -1795,6 +1796,21 @@ export const AllComponentsExample = () => {
               description="This permanently removes all events and API keys."
               confirmLabel="Delete project"
               onConfirm={() => setIsAlertDialogOpen(false)}
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Code Block</CardTitle>
+            <CardDescription>Multi-line code snippet viewer with line numbers and integrated copy action.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <CodeBlock
+              title="install.sh"
+              language="bash"
+              showLineNumbers
+              code={'bunx carllosnc/dashkit init\nbunx carllosnc/dashkit add code-block'}
             />
           </CardContent>
         </Card>

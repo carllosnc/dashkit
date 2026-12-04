@@ -1,0 +1,110 @@
+import { CodeBlock } from '../dashkit/CodeBlock/CodeBlock';
+
+# Code Block
+
+A multi-line monospace code block with an optional filename header, language badge, line numbers, and integrated copy-to-clipboard feedback.
+
+## Import
+
+```tsx
+import { CodeBlock } from '@/dashkit/CodeBlock'
+```
+
+## Installation
+
+```bash
+bunx carllosnc/dashkit add code-block
+```
+
+## Basic Usage
+
+Provide `code` along with optional `title` and `language` metadata.
+
+<Preview>
+  <CodeBlock
+    title="analytics.ts"
+    language="ts"
+    code={`import { initAnalytics } from '@acme/sdk';\n\nconst analytics = initAnalytics({\n  projectKey: 'pk_live_9f82a1c0',\n  region: 'us-east-1',\n});\n\nanalytics.track('checkout_completed', { amount: 4900 });`}
+  />
+</Preview>
+
+```tsx
+<CodeBlock
+  title="analytics.ts"
+  language="ts"
+  code={`import { initAnalytics } from '@acme/sdk';\n\nanalytics.track('checkout_completed', { amount: 4900 });`}
+/>
+```
+
+## Line Numbers & Max Height
+
+Enable `showLineNumbers` for longer configuration files or webhook payloads, and constrain vertical overflow with `maxHeight`.
+
+<Preview>
+  <CodeBlock
+    title="webhook-payload.json"
+    language="json"
+    showLineNumbers
+    maxHeight={180}
+    code={`{\n  "id": "evt_01J9X4M2",\n  "type": "invoice.paid",\n  "created": 1733281200,\n  "data": {\n    "customer": "cus_84K92",\n    "amount_paid": 4900,\n    "currency": "usd"\n  }\n}`}
+  />
+</Preview>
+
+```tsx
+<CodeBlock
+  title="webhook-payload.json"
+  language="json"
+  showLineNumbers
+  maxHeight={180}
+  code={payload}
+/>
+```
+
+## Props
+
+<PropertyDoc
+  properties={[
+    {
+      prop: 'code',
+      type: 'string',
+      defaultValue: '—',
+      description: 'Source code text to display and copy.'
+    },
+    {
+      prop: 'title',
+      type: 'string',
+      defaultValue: '—',
+      description: 'Optional filename or label shown in the top header.'
+    },
+    {
+      prop: 'language',
+      type: 'string',
+      defaultValue: '—',
+      description: 'Optional language badge shown in the top header.'
+    },
+    {
+      prop: 'copyable',
+      type: 'boolean',
+      defaultValue: 'true',
+      description: 'Displays an integrated copy button with Copied! feedback.'
+    },
+    {
+      prop: 'showLineNumbers',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Renders non-selectable tabular line numbers in the left gutter.'
+    },
+    {
+      prop: 'maxHeight',
+      type: 'number | string',
+      defaultValue: '—',
+      description: 'Maximum height of the scrollable code container.'
+    },
+    {
+      prop: 'onCopy',
+      type: '(code: string) => void',
+      defaultValue: '—',
+      description: 'Callback invoked after copying the code snippet.'
+    }
+  ]}
+/>

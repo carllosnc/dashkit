@@ -29,6 +29,7 @@ const components = [
   { to: '/docs/checkbox', label: 'Checkbox', icon: <FiCheckSquare size={24} />, description: 'Multi-select input toggle.' },
   { to: '/docs/chip', label: 'Chip', icon: <FiTag size={24} />, description: 'Compact interactive elements.' },
   { to: '/docs/circular-progress', label: 'Circular Progress', icon: <FiDisc size={24} />, description: 'Round progress indicators.' },
+  { to: '/docs/code-block', label: 'Code Block', icon: <FiTerminal size={24} />, description: 'Multi-line code snippets with copy action.' },
   { to: '/docs/color-picker', label: 'Color Picker', icon: <FiDroplet size={24} />, description: 'Standardized color selection.' },
   { to: '/docs/combobox', label: 'Combobox', icon: <FiSearch size={24} />, description: 'Select with search capability.' },
   { to: '/docs/copy-field', label: 'Copy Field', icon: <FiCopy size={24} />, description: 'Read-only field with copy action.' },
