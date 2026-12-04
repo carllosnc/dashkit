@@ -1,11 +1,19 @@
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { FiArrowRight, FiArrowLeft, FiLogIn, FiSettings, FiLayers, FiCreditCard, FiTrendingUp, FiServer, FiCpu } from 'react-icons/fi';
+import { FiArrowRight, FiArrowLeft, FiLogIn, FiSettings, FiLayers, FiCreditCard, FiTrendingUp, FiServer, FiCpu, FiLayout } from 'react-icons/fi';
 import { Divider } from '../../dashkit/Divider/Divider';
 import { Header } from '../../partials/Header';
 import { Footer } from '../../partials/Footer';
 
 const examples = [
+  {
+    title: 'SaaS Analytics (Dashboard Design Skill)',
+    description: 'Reference multi-view SaaS dashboard built strictly with the official dashkit-dashboard-design skill: 3-Layer Overview, BarList drill-downs, tabbed breakdowns, Realtime logs, EmptyState onboarding, and isolated Danger Zone.',
+    href: '/examples/saas-analytics',
+    icon: <FiLayout size={20} />,
+    color: 'text-ds-500',
+    bg: 'bg-ds-50 dark:bg-ds-900',
+  },
   {
     title: 'AI & Model Gateway',
     description: 'An enterprise LLM inference gateway console featuring streaming token telemetry, model fallback pipelines, and guardrail monitoring.',

@@ -16,8 +16,9 @@ Use this skill when generating application screens, dashboards, data tables, set
    - For a link styled as a button, use `<Button asChild><a href="...">...</a></Button>`.
    - For an icon link, use `<IconButton href="..." icon={...} aria-label="..." />` (automatically renders `<a>`).
 5. **Distinguish Prop-Driven vs. Compound Components**:
-   - **Prop-driven**: `Select` (`options={...}`), `Combobox` (`options={...}`), `StatsCard` (`title`, `value`, `trend`), `Pagination` (`totalPages`, `currentPage`, `onPageChange`), `BarChart`/`AreaChart`/`LineChart`/`PieChart` (`data`, `series`), `SystemLogs` (`logs`).
+   - **Prop-driven**: `Select` (`options={...}`), `Combobox` (`options={...}`), `StatsCard` (`title`, `value`, `trend`), `BarList` (`data`), `CodeBlock` (`code`, `language`, `title`), `PageHeader` (`title`, `description`, `actions`, `breadcrumb`), `EmptyState` (`icon`, `title`, `description`, `action`, `variant`), `Alert` (`color`, `variant`, `title`, `description`), `AlertDialog` (`open`, `onOpenChange`, `title`, `description`, `intent`, `onConfirm`), `Pagination` (`totalPages`, `currentPage`, `onPageChange`), `BarChart`/`AreaChart`/`LineChart`/`PieChart` (`data`, `series`), `SystemLogs` (`logs`).
    - **Compound (`children`)**: `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`), `Table` (`TableContainer`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`), `Tabs` (`TabsList`, `TabsTrigger`, `TabsContent`), `Modal` (`ModalHeader`, `ModalContent`, `ModalFooter`), `Drawer` (`DrawerHeader`, `DrawerContent`, `DrawerFooter`), `Accordion`, `Breadcrumb`, `Dropdown`, `NavigationMenu`, `Sidebar`.
+6. **Dashboard Architecture & Design Quality**: For multi-page dashboards, follow `skills/dashkit-dashboard-design/SKILL.md` (3-Layer Overview Rule, `PageHeader` + global filters, `BarList` Top-5 previews, `Tabs` for sibling dimensions, `AlertDialog` for destructive actions, and full `Skeleton`/`EmptyState`/`Alert` state coverage).
 
 ## 2. Layout Recipes
 

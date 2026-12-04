@@ -72,6 +72,7 @@ import {
   ProgressBarDocs,
   RadioDocs,
   RadioCardDocs,
+  SaasAnalyticsExample,
   ScrollAreaDocs,
   SelectDocs,
   SidebarDocs,
@@ -193,6 +194,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="analytics" element={<AnalyticsDashboardExample />} />
                     <Route path="devops" element={<DevOpsDashboardExample />} />
                     <Route path="ai-gateway" element={<AiGatewayDashboardExample />} />
+                    <Route path="saas-analytics" element={<SaasAnalyticsExample />} />
                     <Route path="all-components" element={<AllComponentsExample />} />
                   </Route>
                   <Route path="*" element={<NotFound />} />

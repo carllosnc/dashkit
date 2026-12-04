@@ -26,6 +26,18 @@ bunx carllosnc/dashkit ai-rules -o .cursorrules
 
 The generated block teaches AI agents where your components live, how to install new components via the CLI, and how to customize themes without breaking design system consistency.
 
+## Official Dashboard Design Skill
+
+Install the official **`dashkit-dashboard-design`** agent skill to teach your AI assistant dashboard information architecture, the 3-Layer Overview Rule, subpage archetypes (`Tabs`, `BarList`, `Table`, `SystemLogs`, `CodeBlock`, `AlertDialog`), visual density, and design-audit workflows:
+
+```bash
+bunx skills add carllosnc/dashkit
+# or
+npx skills add carllosnc/dashkit
+```
+
+Explore a live multi-view dashboard built strictly with this skill in the [SaaS Analytics Architecture Example](/examples/saas-analytics).
+
 ## CLI Introspection for Coding Agents
 
 Autonomous agents can query the Dashkit CLI in non-interactive mode using `--json` flags:
