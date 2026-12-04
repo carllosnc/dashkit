@@ -31,6 +31,7 @@ import { ColorPicker } from '../../dashkit/ColorPicker/ColorPicker';
 import { Skeleton } from '../../dashkit/Skeleton/Skeleton';
 import { Surface } from '../../dashkit/Surface/Surface';
 import { Alert } from '../../dashkit/Alert/Alert';
+import { EmptyState } from '../../dashkit/EmptyState/EmptyState';
 import { Backdrop } from '../../dashkit/Backdrop/Backdrop';
 import { Modal, ModalHeader, ModalContent, ModalFooter } from '../../dashkit/Modal';
 import { Drawer, DrawerHeader, DrawerContent, DrawerFooter } from '../../dashkit/Drawer/Drawer';
@@ -1731,6 +1732,26 @@ export const AllComponentsExample = () => {
             <Alert color="info" title="New SDK available" description="Upgrade to v2.4 for improved streaming support." />
             <Alert color="warning" variant="outlined" title="Approaching quota" description="You have used 85% of your monthly event budget." dismissible />
             <Alert color="danger" title="Webhook failing" description="3 consecutive delivery attempts returned HTTP 500." />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Empty State</CardTitle>
+            <CardDescription>Zero-data placeholders for tables, charts, search results, and onboarding.</CardDescription>
+          </CardHeader>
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <EmptyState
+              variant="dashed"
+              title="No projects yet"
+              description="Create your first project to start tracking events."
+              action={<Button size="sm">Create project</Button>}
+            />
+            <EmptyState
+              variant="compact"
+              title="No matching results"
+              description="Try adjusting your search or clearing active filters."
+            />
           </CardContent>
         </Card>
       </main>

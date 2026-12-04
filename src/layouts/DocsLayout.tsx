@@ -53,6 +53,7 @@ const navItems: SidebarSection[] = [
       { to: '/docs/dock', label: 'Dock', icon: <FiMonitor size={16} /> },
       { to: '/docs/drawer', label: 'Drawer', icon: <FiSidebar size={16} /> },
       { to: '/docs/dropdown-menu', label: 'Dropdown Menu', icon: <FiMoreVertical size={16} /> },
+      { to: '/docs/empty-state', label: 'Empty State', icon: <FiInbox size={16} /> },
       { to: '/docs/float-action-menu', label: 'Float Action Menu', icon: <FiPlusCircle size={16} /> },
       { to: '/docs/icon-button', label: 'Icon Button', icon: <FiCircle size={16} /> },
       { to: '/docs/image-expander', label: 'Image Expander', icon: <FiMaximize2 size={16} /> },

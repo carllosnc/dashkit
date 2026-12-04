@@ -46,6 +46,7 @@ import {
   DockDocs,
   DrawerDocs,
   DropdownMenuDocs,
+  EmptyStateDocs,
   ExamplesList,
   FloatActionMenuDocs,
   IconButtonDocs,
@@ -132,6 +133,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="drawer" element={<MdxWrapper Component={DrawerDocs} />} />
                     <Route path="avatar" element={<MdxWrapper Component={AvatarDocs} />} />
                     <Route path="dropdown-menu" element={<MdxWrapper Component={DropdownMenuDocs} />} />
+                    <Route path="empty-state" element={<MdxWrapper Component={EmptyStateDocs} />} />
                     <Route path="icon-button" element={<MdxWrapper Component={IconButtonDocs} />} />
                     <Route path="image-expander" element={<MdxWrapper Component={ImageExpanderDocs} />} />
                     <Route path="input" element={<MdxWrapper Component={InputDocs} />} />
