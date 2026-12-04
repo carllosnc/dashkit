@@ -1,0 +1,141 @@
+import { useState } from 'react';
+import { FiGlobe, FiFileText } from 'react-icons/fi';
+import { BarList } from '../dashkit/BarList/BarList';
+import { Card, CardHeader, CardTitle, CardContent } from '../dashkit/Card';
+
+export function BarListInteractiveDemo() {
+  const [activeKey, setActiveKey] = useState('pricing');
+
+  const topPages = [
+    { id: 'home', name: '/', value: 12480, secondaryValue: '38%', icon: <FiFileText className="size-3.5" /> },
+    { id: 'pricing', name: '/pricing', value: 8420, secondaryValue: '26%', icon: <FiFileText className="size-3.5" /> },
+    { id: 'docs', name: '/docs/introduction', value: 5310, secondaryValue: '16%', icon: <FiFileText className="size-3.5" /> },
+    { id: 'blog', name: '/blog/launch', value: 3190, secondaryValue: '10%', icon: <FiFileText className="size-3.5" /> },
+  ];
+
+  const referrers = [
+    { name: 'github.com', value: 4210, icon: <FiGlobe className="size-3.5" /> },
+    { name: 'google.com', value: 3890, icon: <FiGlobe className="size-3.5" /> },
+    { name: 'x.com', value: 1940, icon: <FiGlobe className="size-3.5" /> },
+    { name: 'news.ycombinator.com', value: 1120, icon: <FiGlobe className="size-3.5" /> },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+      <Card>
+        <CardHeader>
+          <CardTitle>Top Pages (Fill & Filter)</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <BarList
+            data={topPages}
+            activeKey={activeKey}
+            onSelect={(item) => {
+              const key = item.id ?? item.name;
+              setActiveKey((prev) => (prev === key ? undefined : key));
+            }}
+          />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Top Referrers (Underline)</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <BarList data={referrers} variant="underline" color="info" />
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+# Bar List
+
+A ranked horizontal breakdown component for analytics views (Top Pages, Referrers, Countries, Browsers, Campaigns) with proportional bars, `tabular-nums` alignment, and click-to-filter support.
+
+## Import
+
+```tsx
+import { BarList } from '@/dashkit/BarList'
+```
+
+## Installation
+
+```bash
+bunx carllosnc/dashkit add bar-list
+```
+
+## Fill & Underline Variants
+
+Click any row in the first card to toggle the active cross-filter state.
+
+<Preview>
+  <BarListInteractiveDemo />
+</Preview>
+
+```tsx
+<BarList
+  data={[
+    { id: 'home', name: '/', value: 12480, secondaryValue: '38%' },
+    { id: 'pricing', name: '/pricing', value: 8420, secondaryValue: '26%' },
+  ]}
+  activeKey={activeKey}
+  onSelect={(item) => setActiveKey(item.id ?? item.name)}
+/>
+```
+
+## Props
+
+<PropertyDoc
+  properties={[
+    {
+      prop: 'data',
+      type: 'BarListItem[]',
+      defaultValue: '—',
+      description: 'Array of items with name, value, optional id, secondaryValue, icon, and href.'
+    },
+    {
+      prop: 'variant',
+      type: "'fill' | 'underline'",
+      defaultValue: "'fill'",
+      description: 'Proportional background fill or bottom underline progress bar.'
+    },
+    {
+      prop: 'color',
+      type: "'primary' | 'info' | 'success' | 'warning' | 'danger' | 'neutral'",
+      defaultValue: "'primary'",
+      description: 'Semantic color tone for the proportional bar.'
+    },
+    {
+      prop: 'valueFormatter',
+      type: '(value: number) => string',
+      defaultValue: '(v) => v.toLocaleString()',
+      description: 'Formats the primary numeric metric.'
+    },
+    {
+      prop: 'activeKey',
+      type: 'string',
+      defaultValue: '—',
+      description: 'Highlights the active item key (item.id ?? item.name).'
+    },
+    {
+      prop: 'onSelect',
+      type: '(item: BarListItem) => void',
+      defaultValue: '—',
+      description: 'Enables interactive row selection for cross-filtering.'
+    },
+    {
+      prop: 'loading',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Renders animated skeleton placeholder rows.'
+    },
+    {
+      prop: 'emptyText',
+      type: 'ReactNode',
+      defaultValue: "'No data available'",
+      description: 'Message rendered when data is empty.'
+    }
+  ]}
+/>

@@ -92,6 +92,7 @@ export const CATEGORIES: ComponentCategory[] = [
       { name: 'Avatar', slug: 'avatar', mdxFile: 'avatar.mdx' },
       { name: 'Badge', slug: 'badge', mdxFile: 'badge.mdx' },
       { name: 'FloatBadge', slug: 'floatbadge', mdxFile: 'badge.mdx' },
+      { name: 'BarList', slug: 'bar-list', mdxFile: 'bar-list.mdx' },
       { name: 'CodeBlock', slug: 'code-block', mdxFile: 'code-block.mdx' },
       { name: 'Chip', slug: 'chip', mdxFile: 'chip.mdx' },
       { name: 'ListTile', slug: 'listtile', mdxFile: 'list-tile.mdx' },

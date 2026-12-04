@@ -64,6 +64,15 @@ export const registry: Record<string, ComponentConfig> = {
     dependencies: ['clsx', 'tailwind-merge'],
     registryDependencies: ['badge'],
   },
+  'bar-list': {
+    name: 'BarList',
+    files: [
+      'src/dashkit/BarList/BarList.tsx',
+      'src/dashkit/BarList/BarList.test.tsx',
+      'src/dashkit/BarList/index.ts'
+    ],
+    dependencies: ['clsx', 'tailwind-merge'],
+  },
   'bento-grid': {
     name: 'BentoGrid',
     files: [

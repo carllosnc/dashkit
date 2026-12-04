@@ -1,6 +1,6 @@
 {
   "name": "Dashkit UI Registry",
-  "totalComponents": 65,
+  "totalComponents": 66,
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -217,6 +217,28 @@
       "propsDefinitions": [
         "export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'content'> {\r\n  content?: React.ReactNode;\r\n  /** @default 'success' */\r\n  color?: BadgeColor;\r\n  /** @default 'solid' */\r\n  variant?: BadgeVariant;\r\n  /** @default false */\r\n  pulse?: boolean;\r\n  /** @default false */\r\n  dot?: boolean;\r\n  /** @default true */\r\n  show?: boolean;\r\n  /** @default 99 */\r\n  max?: number;\r\n}\r\n\r\n/**\r\n * Prop-driven status or count indicator (`content`, `variant`, `color`, `dot`, `pulse`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <Badge variant=\"soft\" color=\"success\" content=\"Active\" />\r\n * ```\r\n */",
         "export interface FloatBadgeProps extends BadgeProps {\r\n  children: React.ReactNode;\r\n  /** @default 'top-right' */\r\n  position?: BadgePosition;\r\n  offset?: [number, number];\r\n}"
+      ]
+    },
+    "bar-list": {
+      "slug": "bar-list",
+      "name": "BarList",
+      "category": "Data Display & Metrics",
+      "description": "A ranked horizontal breakdown component for analytics views (Top Pages, Referrers, Countries, Browsers, Campaigns) with proportional bars, `tabular-nums` alignment, and click-to-filter support.",
+      "installCommand": "bunx carllosnc/dashkit add bar-list",
+      "files": [
+        "src/dashkit/BarList/BarList.tsx",
+        "src/dashkit/BarList/index.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "exports": [
+        "BarList"
+      ],
+      "propsDefinitions": [
+        "export interface BarListProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect' | 'color'> {\n  /** Ranked breakdown items to visualize. */\n  data: BarListItem[];\n  /** Formats primary numeric values. @default (v) => v.toLocaleString() */\n  valueFormatter?: (value: number) => string;\n  /** Formats optional secondary values (e.g. conversion rate or share). */\n  secondaryValueFormatter?: (value: number | string) => string;\n  /** Currently selected item key (`item.id ?? item.name`) for interactive cross-filtering. */\n  activeKey?: string;\n  /** Makes rows interactive and fires when a row is clicked. */\n  onSelect?: (item: BarListItem) => void;\n  /** Bar visual style: proportional background fill or bottom underline bar. @default 'fill' */\n  variant?: BarListVariant;\n  /** Semantic color tone of the proportional bar. @default 'primary' */\n  color?: BarListColor;\n  /** Optional sort order applied to items. @default 'none' */\n  sortOrder?: 'descending' | 'ascending' | 'none';\n  /** Displays skeleton placeholder rows while loading. @default false */\n  loading?: boolean;\n  /** Number of skeleton rows shown when `loading` is true. @default 5 */\n  loadingRows?: number;\n  /** Content shown when `data` is empty and not loading. @default 'No data available' */\n  emptyText?: ReactNode;\n}"
       ]
     },
     "barchart": {
@@ -479,7 +501,7 @@
         "CodeBlock"
       ],
       "propsDefinitions": [
-        "export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCopy'> {\n  /** Source code string to display and copy. */\n  code: string;\n  /** Optional header label or filename (e.g. `install.sh` or `sdk.ts`). */\n  title?: string;\n  /** Optional language badge displayed in the header (e.g. `tsx`, `bash`, `json`). */\n  language?: string;\n  /** Shows an integrated copy-to-clipboard button. @default true */\n  copyable?: boolean;\n  /** Displays line numbers along the left gutter. @default false */\n  showLineNumbers?: boolean;\n  /** Optional max height for scrollable code blocks (number in px or CSS length). */\n  maxHeight?: number | string;\n  /** Callback invoked after the code is copied to the clipboard. */\n  onCopy?: (code: string) => void;\n}\n\n/**\n * Multi-line monospace code viewer with optional header, language badge, line numbers,\n * and integrated copy-to-clipboard feedback.\n *\n * @example\n * ```tsx\n * <CodeBlock\n *   title=\"install.sh\"\n *   language=\"bash\"\n *   code=\"bunx carllosnc/dashkit add code-block\"\n * />\n * ```\n */"
+        "export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCopy'> {\r\n  /** Source code string to display and copy. */\r\n  code: string;\r\n  /** Optional header label or filename (e.g. `install.sh` or `sdk.ts`). */\r\n  title?: string;\r\n  /** Optional language badge displayed in the header (e.g. `tsx`, `bash`, `json`). */\r\n  language?: string;\r\n  /** Shows an integrated copy-to-clipboard button. @default true */\r\n  copyable?: boolean;\r\n  /** Displays line numbers along the left gutter. @default false */\r\n  showLineNumbers?: boolean;\r\n  /** Optional max height for scrollable code blocks (number in px or CSS length). */\r\n  maxHeight?: number | string;\r\n  /** Callback invoked after the code is copied to the clipboard. */\r\n  onCopy?: (code: string) => void;\r\n}\r\n\r\n/**\r\n * Multi-line monospace code viewer with optional header, language badge, line numbers,\r\n * and integrated copy-to-clipboard feedback.\r\n *\r\n * @example\r\n * ```tsx\r\n * <CodeBlock\r\n *   title=\"install.sh\"\r\n *   language=\"bash\"\r\n *   code=\"bunx carllosnc/dashkit add code-block\"\r\n * />\r\n * ```\r\n */"
       ]
     },
     "colorpicker": {
