@@ -1,6 +1,6 @@
 {
   "name": "Dashkit UI Registry",
-  "totalComponents": 60,
+  "totalComponents": 61,
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -36,6 +36,32 @@
         "export interface AccordionItemProps extends React.ComponentPropsWithoutRef<'div'> {\r\n  value: string;\r\n  children: React.ReactNode;\r\n  disabled?: boolean;\r\n}",
         "export type AccordionTriggerProps = React.ComponentPropsWithoutRef<'button'>;",
         "export type AccordionContentProps = React.ComponentPropsWithoutRef<'div'>;"
+      ]
+    },
+    "alert": {
+      "slug": "alert",
+      "name": "Alert",
+      "category": "Feedback & Overlays",
+      "description": "An inline contextual feedback banner for persistent status messages, warnings, configuration notices, and errors directly inside pages and forms.",
+      "installCommand": "bunx carllosnc/dashkit add alert",
+      "files": [
+        "src/dashkit/Alert/Alert.tsx",
+        "src/dashkit/Alert/index.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "class-variance-authority",
+        "react-icons"
+      ],
+      "registryDependencies": [],
+      "exports": [
+        "AlertTitle",
+        "AlertDescription",
+        "Alert"
+      ],
+      "propsDefinitions": [
+        "export interface AlertProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title' | 'color'>,\n    StrictVariantProps<typeof alertVariants> {\n  /** Optional heading rendered above the description/children. */\n  title?: React.ReactNode;\n  /** Optional supporting copy. */\n  description?: React.ReactNode;\n  /** Custom icon node, or `false` to hide the default semantic icon. */\n  icon?: React.ReactNode | false;\n  /** Optional trailing action slot (e.g. a compact `Button`). */\n  action?: React.ReactNode;\n  /** When `true`, renders a dismiss button that hides the alert. @default false */\n  dismissible?: boolean;\n  /** Callback invoked when the alert is dismissed. */\n  onDismiss?: () => void;\n  /** Accessible label for the dismiss button. @default 'Dismiss alert' */\n  dismissLabel?: string;\n}"
       ]
     },
     "animatenumber": {
@@ -1287,12 +1313,12 @@
       ],
       "propsDefinitions": [
         "export interface SidebarProviderProps extends UseSidebarProps {\r\n  children: React.ReactNode;\r\n}",
-        "export interface SidebarProps extends\r\n  Omit<HTMLMotionProps<'aside'>, 'children' | 'defaultValue'> {\r\n  children: React.ReactNode;\r\n  /** @default true */\r\n  collapsible?: boolean;\r\n  /** @default true */\r\n  defaultOpen?: boolean;\r\n  open?: boolean;\r\n  onOpenChange?: (open: boolean) => void;\r\n  /** @default 272 */\r\n  width?: number;\r\n  /** @default 72 */\r\n  collapsedWidth?: number;\r\n  /** @default true */\r\n  responsive?: boolean;\r\n  /** @default false */\r\n  defaultOpenMobile?: boolean;\r\n  openMobile?: boolean;\r\n  onOpenMobileChange?: (open: boolean) => void;\r\n  /** @default 768 */\r\n  mobileBreakpoint?: number;\r\n}\r\n\r\n/**\r\n * Compound collapsible application sidebar (`children` inside `SidebarProvider`, using `SidebarContent`, `SidebarSection`, `SidebarItem`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <SidebarProvider>\r\n *   <Sidebar>\r\n *     <SidebarContent>\r\n *       <SidebarSection title=\"Menu\">\r\n *         <SidebarItem label=\"Dashboard\" active />\r\n *       </SidebarSection>\r\n *     </SidebarContent>\r\n *   </Sidebar>\r\n * </SidebarProvider>\r\n * ```\r\n */",
+        "export interface SidebarProps extends\r\n  Omit<HTMLMotionProps<'aside'>, 'children' | 'defaultValue'> {\r\n  children: React.ReactNode;\r\n  /** @default true */\r\n  collapsible?: boolean;\r\n  /** @default true */\r\n  defaultOpen?: boolean;\r\n  open?: boolean;\r\n  onOpenChange?: (open: boolean) => void;\r\n  /** @default 272 */\r\n  width?: number;\r\n  /** @default 72 */\r\n  collapsedWidth?: number;\r\n  /** @default true */\r\n  responsive?: boolean;\r\n  /** @default false */\r\n  defaultOpenMobile?: boolean;\r\n  openMobile?: boolean;\r\n  onOpenMobileChange?: (open: boolean) => void;\r\n  /** @default 768 */\r\n  mobileBreakpoint?: number;\r\n  /** Optional className override for the desktop rail collapse button */\r\n  collapseButtonClassName?: string;\r\n}\r\n\r\n/**\r\n * Compound collapsible application sidebar (`children` inside `SidebarProvider`, using `SidebarContent`, `SidebarSection`, `SidebarItem`).\r\n *\r\n * @example\r\n * ```tsx\r\n * <SidebarProvider>\r\n *   <Sidebar>\r\n *     <SidebarContent>\r\n *       <SidebarSection title=\"Menu\">\r\n *         <SidebarItem label=\"Dashboard\" active />\r\n *       </SidebarSection>\r\n *     </SidebarContent>\r\n *   </Sidebar>\r\n * </SidebarProvider>\r\n * ```\r\n */",
         "export interface SidebarTriggerProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {\r\n  icon?: React.ReactNode;\r\n  /** @default 'sm' */\r\n  size?: 'sm' | 'md' | 'lg';\r\n}",
         "export interface SidebarContentProps extends React.HTMLAttributes<HTMLDivElement> {\r\n  children: React.ReactNode;\r\n}",
         "export interface SidebarSectionProps {\r\n  title?: string;\r\n  badge?: React.ReactNode;\r\n  children: React.ReactNode;\r\n  className?: string;\r\n  /** @default false */\r\n  collapsible?: boolean;\r\n  /** @default true */\r\n  defaultOpen?: boolean;\r\n}",
         "export interface SidebarSubItemProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {\r\n  children: React.ReactNode;\r\n  active?: boolean;\r\n  href?: string;\r\n  target?: string;\r\n  badgeSlot?: React.ReactNode;\r\n  className?: string;\r\n}",
-        "export interface SidebarItemProps extends Omit<HTMLMotionProps<'button'>, 'children' | 'onDrag' | 'onDragStart' | 'onDragEnd'> {\r\n  icon?: React.ReactNode;\r\n  active?: boolean;\r\n  children: React.ReactNode;\r\n  badgeSlot?: React.ReactNode;\r\n  href?: string;\r\n  target?: string;\r\n  /** @default false */\r\n  collapsible?: boolean;\r\n  /** @default false */\r\n  defaultOpen?: boolean;\r\n  open?: boolean;\r\n  onOpenChange?: (open: boolean) => void;\r\n  subItems?: SidebarSubItemConfig[];\r\n}",
+        "export interface SidebarItemProps extends Omit<HTMLMotionProps<'button'>, 'children' | 'onDrag' | 'onDragStart' | 'onDragEnd'> {\r\n  icon?: React.ReactNode;\r\n  active?: boolean;\r\n  children: React.ReactNode;\r\n  badgeSlot?: React.ReactNode;\r\n  href?: string;\r\n  target?: string;\r\n  /** Render the child element (e.g. a router Link) instead of a native button/anchor. @default false */\r\n  asChild?: boolean;\r\n  /** @default false */\r\n  collapsible?: boolean;\r\n  /** @default false */\r\n  defaultOpen?: boolean;\r\n  open?: boolean;\r\n  onOpenChange?: (open: boolean) => void;\r\n  subItems?: SidebarSubItemConfig[];\r\n}",
         "export interface UseSidebarProps {\r\n  defaultOpen?: boolean;\r\n  open?: boolean;\r\n  onOpenChange?: (open: boolean) => void;\r\n  defaultOpenMobile?: boolean;\r\n  openMobile?: boolean;\r\n  onOpenMobileChange?: (open: boolean) => void;\r\n  mobileBreakpoint?: number;\r\n}"
       ]
     },

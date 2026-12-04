@@ -7,7 +7,7 @@ import {
   FiInbox, FiChevronRight, FiGrid, FiLayout, FiLoader, FiSliders, FiMoreHorizontal, FiCalendar, FiTable, FiUser, FiActivity,
   FiMonitor, FiMessageCircle, FiAlignLeft, FiEdit3, FiTrendingUp, FiSettings, FiTerminal,
   FiPlusSquare, FiDroplet, FiClock, FiPlusCircle, FiCompass, FiChevronsRight, FiChevronsDown, FiChevronDown, FiTarget, FiCheck, FiCheckCircle, FiHelpCircle,
-  FiCopy, FiCpu, FiArrowLeft, FiArrowRight
+  FiCopy, FiCpu, FiArrowLeft, FiArrowRight, FiAlertCircle
 } from 'react-icons/fi';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -31,6 +31,7 @@ const navItems: SidebarSection[] = [
     title: 'Components',
     links: [
       { to: '/docs/accordion', label: 'Accordion', icon: <FiPlusSquare size={16} /> },
+      { to: '/docs/alert', label: 'Alert', icon: <FiAlertCircle size={16} /> },
       { to: '/docs/animate-number', label: 'Animate Number', icon: <FiTrendingUp size={16} /> },
       { to: '/docs/avatar', label: 'Avatar', icon: <FiUser size={16} /> },
       { to: '/docs/backdrop', label: 'Backdrop', icon: <FiLayers size={16} /> },

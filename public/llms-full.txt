@@ -3790,6 +3790,66 @@ export function Example() {
 | `disabled` | `boolean` | `false` | Disables dropping, selecting, and removing files. |
 
 
+## Alert
+
+- Category: Feedback & Overlays
+- Slug: `alert`
+- Installation: `bunx carllosnc/dashkit add alert`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `class-variance-authority`, `react-icons`
+
+An inline contextual feedback banner for persistent status messages, warnings, configuration notices, and errors directly inside pages and forms.
+
+### Import
+
+```tsx
+import { Alert, AlertTitle, AlertDescription } from '@/dashkit/Alert'
+```
+
+### Installation
+
+```bash
+bunx carllosnc/dashkit add alert
+```
+
+### Semantic Colors
+
+Use `color` (`neutral`, `info`, `success`, `warning`, `danger`) to communicate severity. `warning` and `danger` automatically expose `role="alert"`, while `neutral`, `info`, and `success` use `role="status"`.
+
+```tsx
+<Alert color="info" title="New SDK version available" description="Upgrade to v2.4 for improved TypeScript inference." />
+<Alert color="success" title="Webhook verified" description="Events are now being delivered to your endpoint." />
+<Alert color="warning" title="Approaching monthly quota" description="You have used 85% of your included volume." />
+<Alert color="danger" title="Payment failed" description="Update your billing method to prevent interruption." />
+```
+
+### Outlined Variant & Actions
+
+Switch to `variant="outlined"` for a crisp card surface, and pass `action` or `dismissible` for interactive alerts.
+
+```tsx
+<Alert
+  color="warning"
+  variant="outlined"
+  title="Sandbox environment"
+  description="Live webhooks are disabled while sandbox mode is active."
+  action={<Button size="sm" variant="outlined">Switch to Live</Button>}
+/>
+```
+
+### Props
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `color` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Semantic color tone and default icon. |
+| `variant` | `'soft' \| 'outlined'` | `'soft'` | Surface style of the alert container. |
+| `title` | `ReactNode` | - | Optional heading rendered above the description. |
+| `description` | `ReactNode` | - | Optional supporting message. |
+| `icon` | `ReactNode \| false` | `Semantic icon` | Custom icon element, or false to hide the icon. |
+| `action` | `ReactNode` | - | Trailing action slot aligned to the right. |
+| `dismissible` | `boolean` | `false` | Renders a dismiss button that hides the alert. |
+| `onDismiss` | `() => void` | - | Callback fired when the alert is dismissed. |
+
+
 ## Modal
 
 - Category: Feedback & Overlays

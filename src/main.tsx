@@ -12,6 +12,7 @@ import { HelmetProvider } from 'react-helmet-async'
 import { MotionConfig } from 'framer-motion'
 import {
   AccordionDocs,
+  AlertDocs,
   AllComponentsExample,
   AnalyticsDashboardExample,
   DevOpsDashboardExample,
@@ -112,6 +113,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="ai" element={<MdxWrapper Component={AiDocs} />} />
                     <Route path="customization" element={<MdxWrapper Component={CustomizationDocs} />} />
                     <Route path="accordion" element={<MdxWrapper Component={AccordionDocs} />} />
+                    <Route path="alert" element={<MdxWrapper Component={AlertDocs} />} />
                     <Route path="animate-number" element={<MdxWrapper Component={AnimateNumberDocs} />} />
                     <Route path="circular-progress" element={<MdxWrapper Component={CircularProgressDocs} />} />
                     <Route path="badge" element={<MdxWrapper Component={BadgeDocs} />} />

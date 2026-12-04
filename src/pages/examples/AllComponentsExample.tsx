@@ -30,6 +30,7 @@ import { Spinner } from '../../dashkit/Spinner/Spinner';
 import { ColorPicker } from '../../dashkit/ColorPicker/ColorPicker';
 import { Skeleton } from '../../dashkit/Skeleton/Skeleton';
 import { Surface } from '../../dashkit/Surface/Surface';
+import { Alert } from '../../dashkit/Alert/Alert';
 import { Backdrop } from '../../dashkit/Backdrop/Backdrop';
 import { Modal, ModalHeader, ModalContent, ModalFooter } from '../../dashkit/Modal';
 import { Drawer, DrawerHeader, DrawerContent, DrawerFooter } from '../../dashkit/Drawer/Drawer';
@@ -1718,6 +1719,18 @@ export const AllComponentsExample = () => {
                 <Badge content="Active" color="success" variant="soft" />
               </BentoGridItem>
             </BentoGrid>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Alert</CardTitle>
+            <CardDescription>Inline persistent feedback banners for info, success, warning, and danger states.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <Alert color="info" title="New SDK available" description="Upgrade to v2.4 for improved streaming support." />
+            <Alert color="warning" variant="outlined" title="Approaching quota" description="You have used 85% of your monthly event budget." dismissible />
+            <Alert color="danger" title="Webhook failing" description="3 consecutive delivery attempts returned HTTP 500." />
           </CardContent>
         </Card>
       </main>
