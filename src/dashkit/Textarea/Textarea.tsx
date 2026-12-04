@@ -82,7 +82,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             className={cn(
               'text-xs ml-1 tracking-tight',
               error
-                ? 'text-ds-danger-600 dark:text-ds-danger-400'
+                ? 'text-ds-danger-600 dark:text-ds-danger-300'
                 : 'text-muted-foreground'
             )}
           >

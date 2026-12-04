@@ -46,7 +46,7 @@ export const DropdownItem = React.forwardRef<HTMLButtonElement, DropdownItemProp
         onClick={handleClick}
         className={cn(
           'flex w-full items-center gap-2 px-2.5 py-1.5 text-sm font-medium ds-rounded transition-colors text-left text-popover-fg hover:bg-popover-item focus-visible:outline-none focus-visible:bg-popover-item focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring duration-150 disabled:opacity-50 disabled:cursor-not-allowed',
-          destructive && 'text-danger hover:text-ds-danger-600 dark:hover:bg-danger/10',
+          destructive && 'text-ds-danger-600 dark:text-ds-danger-300 hover:text-ds-danger-700 dark:hover:text-ds-danger-200 hover:bg-ds-danger-500/10 dark:hover:bg-ds-danger-400/12',
           selected && 'bg-popover-item-selected text-popover-item-selected-fg font-semibold',
           className
         )}

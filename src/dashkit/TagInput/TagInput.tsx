@@ -355,7 +355,7 @@ export const TagInput = forwardRef<HTMLDivElement, TagInputProps>(
         )}
 
         {error ? (
-          <p id={messageId} role="alert" data-slot="tag-input-error" className="text-xs text-ds-danger-600 dark:text-ds-danger-400">
+          <p id={messageId} role="alert" data-slot="tag-input-error" className="text-xs text-ds-danger-600 dark:text-ds-danger-300">
             {error}
           </p>
         ) : description ? (

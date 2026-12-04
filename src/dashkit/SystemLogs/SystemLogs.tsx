@@ -37,7 +37,7 @@ const LEVEL_COLORS: Record<LogLevel, string> = {
   ok: 'text-ds-success-500',
   info: 'text-ds-info-500',
   warn: 'text-ds-warning-500',
-  error: 'text-ds-danger-500',
+  error: 'text-ds-danger-600 dark:text-ds-danger-300',
   stable: 'text-ds-primary-500',
 };
 

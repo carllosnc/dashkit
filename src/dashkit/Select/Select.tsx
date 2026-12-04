@@ -20,7 +20,7 @@ const selectTriggerVariants = cva(
         lg: 'h-11 text-base px-4',
       },
       error: {
-        true: 'border-ds-danger-500/50 focus-visible:border-ds-danger-500 focus-visible:ring-danger/20 dark:border-ds-danger-500/30 dark:focus-visible:border-ds-danger-500/50',
+        true: 'border-ds-danger-500/50 focus-visible:border-ds-danger-600 focus-visible:ring-danger/20 dark:border-ds-danger-400/45 dark:focus-visible:border-ds-danger-300/70',
         false: '',
       },
       isOpen: {
@@ -246,7 +246,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(
             role={error ? 'alert' : undefined}
             className={cn(
               'text-xs ml-1 tracking-tight',
-              error ? 'text-ds-danger-500 font-medium dark:text-ds-danger-400' : 'text-muted-foreground'
+              error ? 'text-ds-danger-600 dark:text-ds-danger-300 font-medium' : 'text-muted-foreground'
             )}
           >
             {error || description}

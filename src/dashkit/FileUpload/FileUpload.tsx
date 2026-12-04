@@ -296,7 +296,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
                       {status === 'completed' ? (
                         <FiCheckCircle className="size-4 text-primary" aria-hidden="true" />
                       ) : status === 'error' ? (
-                        <FiAlertCircle className="size-4 text-ds-danger-600 dark:text-ds-danger-400" aria-hidden="true" />
+                        <FiAlertCircle className="size-4 text-ds-danger-600 dark:text-ds-danger-300" aria-hidden="true" />
                       ) : (
                         <FiFile className="size-4" aria-hidden="true" />
                       )}
@@ -344,7 +344,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
         )}
 
         {error ? (
-          <p id={messageId} role="alert" data-slot="file-upload-error" className="text-xs text-ds-danger-600 dark:text-ds-danger-400">
+          <p id={messageId} role="alert" data-slot="file-upload-error" className="text-xs text-ds-danger-600 dark:text-ds-danger-300">
             {error}
           </p>
         ) : description ? (

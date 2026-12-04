@@ -111,7 +111,7 @@ export function DateField({
       {label && (
         <span id={labelId} data-slot="label" className="text-[13px] font-semibold text-foreground ml-1 tracking-tight">
           {label}
-          {isRequired && <span className="text-ds-danger-500 ml-0.5">*</span>}
+          {isRequired && <span className="text-ds-danger-600 dark:text-ds-danger-300 ml-0.5">*</span>}
         </span>
       )}
 
@@ -169,7 +169,7 @@ export function DateField({
           data-slot="helper"
           className={cn(
             'text-[12px] ml-1 tracking-tight',
-            error ? 'text-ds-danger-600 dark:text-ds-danger-400 font-medium' : 'text-muted-foreground'
+            error ? 'text-ds-danger-600 dark:text-ds-danger-300 font-medium' : 'text-muted-foreground'
           )}
         >
           {error || description}
