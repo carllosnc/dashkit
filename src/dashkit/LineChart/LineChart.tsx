@@ -83,6 +83,7 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
   },
   ref
 ) {
+  const chartId = React.useId().replace(/:/g, '');
   const validSeries = React.useMemo(() => series.map((s, i) => ({
     ...s,
     color: s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length],
@@ -162,6 +163,20 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
             onTouchMove={handleTouchMove}
             onTouchEnd={() => setHoveredIndex(null)}
           >
+            {animate && (
+              <defs>
+                <clipPath id={`reveal-${chartId}`}>
+                  <motion.rect
+                    x={-10}
+                    y={-10}
+                    height={svgHeight + 20}
+                    initial={{ width: 0 }}
+                    animate={{ width: width + 20 }}
+                    transition={{ duration: 1.1, ease: 'easeOut' }}
+                  />
+                </clipPath>
+              </defs>
+            )}
             {showGrid && [0.25, 0.5, 0.75, 1].map((line, i) => (
               <line
                 key={i}
@@ -201,22 +216,11 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
                   strokeDasharray={s.strokeDasharray}
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  clipPath={animate ? `url(#reveal-${chartId})` : undefined}
                   vectorEffect="non-scaling-stroke"
-                  initial={
-                    animate
-                      ? s.strokeDasharray
-                        ? { opacity: 0 }
-                        : { pathLength: 0, opacity: 0 }
-                      : false
-                  }
-                  animate={
-                    animate
-                      ? s.strokeDasharray
-                        ? { opacity: 1 }
-                        : { pathLength: 1, opacity: 1 }
-                      : undefined
-                  }
-                  transition={{ duration: 1.5, ease: "easeInOut" }}
+                  initial={animate ? { opacity: 0 } : false}
+                  animate={animate ? { opacity: 1 } : undefined}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
                 />
               );
             })}
