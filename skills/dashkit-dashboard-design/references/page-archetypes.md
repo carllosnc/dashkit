@@ -52,14 +52,15 @@ Minimal, production-ready composition skeletons for the four core dashboard scre
   {/* Layer 3: At most 2 side-by-side Top-5 BarList cards with drill-down */}
   <BentoGrid cols={{ base: 1, lg: 2 }} gap="md">
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <div>
-          <CardTitle>Top Pages</CardTitle>
-          <CardDescription>Most visited routes this period</CardDescription>
-        </div>
-        <Button variant="ghost" size="sm" onClick={() => navigate('pages')}>
-          View all →
-        </Button>
+      <CardHeader
+        action={
+          <Button variant="ghost" size="sm" onClick={() => navigate('pages')}>
+            View all →
+          </Button>
+        }
+      >
+        <CardTitle>Top Pages</CardTitle>
+        <CardDescription>Most visited routes this period</CardDescription>
       </CardHeader>
       <CardContent>
         <BarList data={topPages.slice(0, 5)} />
@@ -67,14 +68,15 @@ Minimal, production-ready composition skeletons for the four core dashboard scre
     </Card>
 
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <div>
-          <CardTitle>Top Referrers</CardTitle>
-          <CardDescription>Primary acquisition channels</CardDescription>
-        </div>
-        <Button variant="ghost" size="sm" onClick={() => navigate('pages')}>
-          View all →
-        </Button>
+      <CardHeader
+        action={
+          <Button variant="ghost" size="sm" onClick={() => navigate('pages')}>
+            View all →
+          </Button>
+        }
+      >
+        <CardTitle>Top Referrers</CardTitle>
+        <CardDescription>Primary acquisition channels</CardDescription>
       </CardHeader>
       <CardContent>
         <BarList data={topReferrers.slice(0, 5)} />
@@ -161,7 +163,7 @@ Minimal, production-ready composition skeletons for the four core dashboard scre
   <PageHeader
     title="Realtime"
     description="Live incoming requests and active sessions."
-    actions={<Badge color="success">Live · 142 active</Badge>}
+    actions={<Badge color="success" variant="soft" content="Live · 142 active" />}
   />
 
   <BentoGrid cols={{ base: 1, sm: 3 }} gap="md">
