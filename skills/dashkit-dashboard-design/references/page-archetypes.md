@@ -98,25 +98,33 @@ Minimal, production-ready composition skeletons for the four core dashboard scre
   />
 
   <Tabs value={tab} onValueChange={setTab}>
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <TabsList>
-        <TabsTrigger value="pages">Pages</TabsTrigger>
-        <TabsTrigger value="referrers">Referrers</TabsTrigger>
-        <TabsTrigger value="countries">Countries</TabsTrigger>
-      </TabsList>
-      <Input
-        placeholder="Filter rows..."
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        className="w-full sm:w-64"
-      />
-    </div>
+    {/* View navigation stays on its own clean, unbroken full-width row */}
+    <TabsList>
+      <TabsTrigger value="pages">Pages</TabsTrigger>
+      <TabsTrigger value="referrers">Referrers</TabsTrigger>
+      <TabsTrigger value="countries">Countries</TabsTrigger>
+    </TabsList>
 
-    <TabsContent value="pages" className="mt-4">
+    <TabsContent value="pages" className="mt-6">
       <Card>
-        <CardContent className="p-0">
+        {/* Data-level filter is visually owned by the Card it filters */}
+        <CardHeader
+          action={
+            <Input
+              placeholder="Filter routes..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="w-full sm:w-64"
+            />
+          }
+        >
+          <CardTitle>Pages</CardTitle>
+          <CardDescription>{filteredRows.length} routes tracked</CardDescription>
+        </CardHeader>
+        <CardContent>
           {filteredRows.length === 0 ? (
             <EmptyState
+              variant="compact"
               title="No matching pages"
               description="Try adjusting or clearing your search query."
               action={
