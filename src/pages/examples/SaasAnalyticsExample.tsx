@@ -635,26 +635,39 @@ export function SaasAnalyticsExample() {
                       }
                     />
 
-                    <Tabs value={trafficTab} onValueChange={(v) => setTrafficTab(v as TrafficTab)}>
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <TabsList>
-                          <TabsTrigger value="pages">Pages</TabsTrigger>
-                          <TabsTrigger value="referrers">Referrers</TabsTrigger>
-                          <TabsTrigger value="countries">Countries</TabsTrigger>
-                        </TabsList>
-                        <div className="w-full sm:w-64">
-                          <Input
-                            placeholder="Filter dimension..."
-                            leftIcon={<FiSearch className="size-4" />}
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                          />
-                        </div>
-                      </div>
+                    <Tabs
+                      value={trafficTab}
+                      onValueChange={(v) => {
+                        setTrafficTab(v as TrafficTab);
+                        setSearchQuery('');
+                      }}
+                    >
+                      <TabsList>
+                        <TabsTrigger value="pages">Pages</TabsTrigger>
+                        <TabsTrigger value="referrers">Referrers</TabsTrigger>
+                        <TabsTrigger value="countries">Countries</TabsTrigger>
+                      </TabsList>
 
-                      <TabsContent value="pages" className="mt-4">
+                      <TabsContent value="pages" className="mt-6">
                         <Card>
-                          <CardContent className="p-0">
+                          <CardHeader
+                            action={
+                              <div className="w-full sm:w-64">
+                                <Input
+                                  placeholder="Filter routes..."
+                                  leftIcon={<FiSearch className="size-4" />}
+                                  value={searchQuery}
+                                  onChange={(e) => setSearchQuery(e.target.value)}
+                                />
+                              </div>
+                            }
+                          >
+                            <CardTitle>Pages</CardTitle>
+                            <CardDescription>
+                              {filteredPages.length} of {TOP_PAGES_DATA.length} routes shown
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent>
                             {filteredPages.length === 0 ? (
                               <EmptyState
                                 variant="compact"
@@ -712,9 +725,26 @@ export function SaasAnalyticsExample() {
                         </Card>
                       </TabsContent>
 
-                      <TabsContent value="referrers" className="mt-4">
+                      <TabsContent value="referrers" className="mt-6">
                         <Card>
-                          <CardContent className="p-0">
+                          <CardHeader
+                            action={
+                              <div className="w-full sm:w-64">
+                                <Input
+                                  placeholder="Filter referrers..."
+                                  leftIcon={<FiSearch className="size-4" />}
+                                  value={searchQuery}
+                                  onChange={(e) => setSearchQuery(e.target.value)}
+                                />
+                              </div>
+                            }
+                          >
+                            <CardTitle>Referrers</CardTitle>
+                            <CardDescription>
+                              {filteredReferrers.length} of {TOP_REFERRERS_DATA.length} sources shown
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent>
                             {filteredReferrers.length === 0 ? (
                               <EmptyState
                                 variant="compact"
@@ -766,9 +796,20 @@ export function SaasAnalyticsExample() {
                         </Card>
                       </TabsContent>
 
-                      <TabsContent value="countries" className="mt-4">
+                      <TabsContent value="countries" className="mt-6">
                         <Card>
-                          <CardHeader>
+                          <CardHeader
+                            action={
+                              <div className="w-full sm:w-64">
+                                <Input
+                                  placeholder="Filter countries..."
+                                  leftIcon={<FiSearch className="size-4" />}
+                                  value={searchQuery}
+                                  onChange={(e) => setSearchQuery(e.target.value)}
+                                />
+                              </div>
+                            }
+                          >
                             <CardTitle>Audience by Country</CardTitle>
                             <CardDescription>Proportional visitor distribution across regions</CardDescription>
                           </CardHeader>

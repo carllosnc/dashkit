@@ -57,7 +57,7 @@ When users drill down from the Overview, match the screen archetype to the data 
 | Data Shape | Recommended Archetype | Dashkit Components |
 | --- | --- | --- |
 | Long single-dimension list (Pages, Users, Orders, Events) | Searchable filter bar + full-width table | `PageHeader`, `Input`, `Select`, `TableContainer`/`Table`, `Badge`, `Pagination` |
-| Sibling dimensions (Countries / Browsers / OS / Devices; Referrers / UTMs) | One cohesive route with horizontal tabs | `PageHeader`, `Tabs` (`TabsList`, `TabsTrigger`, `TabsContent`), `BarList` or `Table` |
+| Sibling dimensions (Countries / Browsers / OS / Devices; Referrers / UTMs) | Full-width `TabsList` for view switching + search/filters owned inside the data `Card` (`CardHeader action={...}`) | `PageHeader`, `Tabs` (`TabsList`, `TabsTrigger`, `TabsContent`), `Card`, `Input`, `BarList` or `Table` |
 | Live / streaming operations (Realtime traffic, deploys, alerts) | Status header + live feed | `PageHeader`, `Badge` / `FloatBadge`, `StatsCard` (2–3 live counters), `SystemLogs` or compact `Table` |
 | Settings, SDK setup & workspace admin | Structured vertical cards ending in isolated Danger Zone | `PageHeader`, `Card`, `CodeBlock`, `CopyField`, `Switch`, `Input`, `Alert`, `AlertDialog`, `useToast` |
 
@@ -120,6 +120,7 @@ When asked to **review or improve** an existing Dashkit dashboard, execute this 
 - Never use a grid of navigation cards as primary navigation when a `Sidebar` is present.
 - Never dump 6–8 breakdown cards vertically onto the Overview page.
 - Never scatter duplicate global filters (date range, workspace) inside individual cards.
+- Never place search `Input`s or filter controls inline next to an underline `TabsList`—keep `TabsList` on its own unbroken row for view switching, and place table/list filters inside the active `Card` (`CardHeader action={...}`) so data filters are visually owned by the surface they filter.
 - Never mix destructive settings forms into read-only analytics views.
 - Never place multiple `variant="filled"` primary buttons side by side in the same header or toolbar.
 - Never pass text as `children` to `Badge`—always pass `content="..."` (`Badge` is prop-driven; passing `children` renders an empty box).
