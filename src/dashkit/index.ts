@@ -16,6 +16,7 @@ export * from './Card';
 export * from './Checkbox';
 export * from './Chip';
 export * from './CircularProgress';
+export * from './Code';
 export * from './CodeBlock';
 export * from './ColorPicker';
 export * from './CommandPalette';
