@@ -57,7 +57,7 @@ const buttonVariants = cva(
       {
         variant: 'outlined',
         color: 'danger',
-        className: 'bg-transparent text-ds-danger-600 border-ds-danger-400 hover:bg-ds-danger-50 dark:border-ds-danger-500 dark:text-ds-danger-400 dark:hover:bg-ds-danger-500/10 dark:hover:brightness-110',
+        className: 'bg-transparent text-ds-danger-600 border-ds-danger-400 hover:bg-ds-danger-50 dark:border-ds-danger-400/45 dark:text-ds-danger-300 dark:hover:bg-ds-danger-500/10 dark:hover:border-ds-danger-400/70',
       },
       // soft
       {
@@ -68,7 +68,7 @@ const buttonVariants = cva(
       {
         variant: 'soft',
         color: 'danger',
-        className: 'bg-ds-danger-600/10 text-ds-danger-600 hover:bg-ds-danger-600/20 dark:bg-ds-danger-500/20 dark:text-ds-danger-400 dark:hover:brightness-125',
+        className: 'bg-ds-danger-600/10 text-ds-danger-600 hover:bg-ds-danger-600/20 dark:bg-ds-danger-500/15 dark:text-ds-danger-300 dark:hover:bg-ds-danger-500/25',
       },
       // ghost
       {
@@ -79,7 +79,7 @@ const buttonVariants = cva(
       {
         variant: 'ghost',
         color: 'danger',
-        className: 'text-ds-danger-600 hover:bg-ds-danger-600/10 dark:text-ds-danger-400 dark:hover:bg-ds-danger-500/20',
+        className: 'text-ds-danger-600 hover:bg-ds-danger-600/10 dark:text-ds-danger-300 dark:hover:bg-ds-danger-500/15',
       },
     ],
     defaultVariants: {
