@@ -44,7 +44,7 @@ const fillBarColorClasses: Record<BarListColor, string> = {
   success: 'bg-success/15 dark:bg-success/20',
   warning: 'bg-warning/18 dark:bg-warning/20',
   danger: 'bg-danger/15 dark:bg-danger/20',
-  neutral: 'bg-muted',
+  neutral: 'bg-secondary/80 dark:bg-muted',
 };
 
 const underlineBarColorClasses: Record<BarListColor, string> = {
@@ -117,13 +117,13 @@ export const BarList = forwardRef<HTMLDivElement, BarListProps>(
           {Array.from({ length: loadingRows }).map((_, index) => (
             <div
               key={index}
-              className="h-9 w-full rounded-md bg-muted/50 animate-pulse flex items-center justify-between px-3"
+              className="h-9 w-full rounded-md bg-secondary/60 dark:bg-muted/50 animate-pulse flex items-center justify-between px-3"
             >
               <div
-                className="h-3 rounded bg-muted"
+                className="h-3 rounded bg-secondary dark:bg-muted"
                 style={{ width: `${Math.max(25, 70 - index * 10)}%` }}
               />
-              <div className="h-3 w-10 rounded bg-muted" />
+              <div className="h-3 w-10 rounded bg-secondary dark:bg-muted" />
             </div>
           ))}
         </div>
@@ -169,7 +169,7 @@ export const BarList = forwardRef<HTMLDivElement, BarListProps>(
           const rowClasses = cn(
             'group relative w-full text-left rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             variant === 'fill' ? 'min-h-9 px-3 py-1.5 overflow-hidden' : 'px-2 py-2',
-            (onSelect || item.href) && 'cursor-pointer hover:bg-muted/40',
+            (onSelect || item.href) && 'cursor-pointer hover:bg-secondary/50 dark:hover:bg-muted/40',
             isActive && 'ring-1 ring-primary bg-primary/5'
           );
 
@@ -220,7 +220,7 @@ export const BarList = forwardRef<HTMLDivElement, BarListProps>(
               {variant === 'underline' && (
                 <div
                   aria-hidden="true"
-                  className="relative mt-1.5 h-1.5 w-full rounded-full bg-muted/70 overflow-hidden"
+                  className="relative mt-1.5 h-1.5 w-full rounded-full bg-secondary/80 dark:bg-muted/70 overflow-hidden"
                 >
                   <div
                     data-slot="bar-list-bar"

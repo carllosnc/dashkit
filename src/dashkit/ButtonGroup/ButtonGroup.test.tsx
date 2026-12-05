@@ -46,7 +46,7 @@ describe('ButtonGroup', () => {
       </ButtonGroup>
     );
     const button = screen.getByText('Selected');
-    expect(button).toHaveClass('bg-background');
+    expect(button).toHaveClass('bg-card');
     expect(button).toHaveAttribute('aria-pressed', 'true');
   });
 });

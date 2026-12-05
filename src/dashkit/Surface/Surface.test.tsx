@@ -11,11 +11,11 @@ describe('Surface', () => {
   it('applies default variant class', () => {
     const { container } = render(<Surface>Default surface</Surface>);
     expect(container.firstChild).toHaveClass('ds-rounded-md');
-    expect(container.firstChild).toHaveClass('bg-muted/50');
+    expect(container.firstChild).toHaveClass('bg-secondary/80');
   });
 
   const variantClassMap: Record<SurfaceVariant, string> = {
-    default: 'bg-muted/50',
+    default: 'bg-secondary/80',
     info: 'bg-info/10',
     success: 'bg-success/10',
     warning: 'bg-warning/12',

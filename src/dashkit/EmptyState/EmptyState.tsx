@@ -9,7 +9,7 @@ const emptyStateVariants = cva(
     variants: {
       variant: {
         default: 'py-12 px-6 bg-card border border-border ds-rounded-lg gap-4',
-        dashed: 'py-12 px-6 bg-muted/20 border border-dashed border-border ds-rounded-lg gap-4',
+        dashed: 'py-12 px-6 bg-card/60 dark:bg-muted/20 border border-dashed border-muted-foreground/25 dark:border-border ds-rounded-lg gap-4',
         compact: 'py-8 px-4 gap-3',
       },
     },
@@ -76,7 +76,7 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
           <div
             data-slot="empty-state-icon"
             className={cn(
-              'flex items-center justify-center rounded-full bg-muted text-muted-foreground shrink-0',
+              'flex items-center justify-center rounded-full bg-secondary/80 dark:bg-muted text-muted-foreground shrink-0',
               isCompact ? 'size-10' : 'size-12'
             )}
           >

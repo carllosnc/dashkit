@@ -31,7 +31,7 @@ const radioCardVariants = cva(
         lg: 'p-4',
       },
       selected: {
-        true: 'border-primary bg-primary/8 dark:bg-primary/15 ring-1 ring-primary/20',
+        true: 'border-primary/65 dark:border-primary/55 bg-primary/[0.04] dark:bg-primary/[0.06]',
         false: 'border-border bg-card hover:border-ds-300 dark:hover:border-ds-600 hover:bg-ds-50/50 dark:hover:bg-ds-800/40',
       },
       disabled: {

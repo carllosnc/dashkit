@@ -30,7 +30,7 @@ const tabsListVariants = cva('flex items-center', {
   variants: {
     variant: {
       line: 'w-full justify-start border-b border-border gap-6',
-      pills: 'inline-flex w-fit bg-muted p-0.5 ds-rounded-lg gap-0.5 border border-border/40',
+      pills: 'inline-flex w-fit bg-secondary/80 dark:bg-muted p-0.5 ds-rounded-lg gap-0.5 border border-border/70 dark:border-border/40',
     },
   },
   defaultVariants: {
