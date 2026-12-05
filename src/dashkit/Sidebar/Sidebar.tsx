@@ -147,7 +147,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
           damping: 30,
           mass: 0.8
         }}
-        className={cn('h-[100dvh] flex flex-col border-r border-border bg-card relative z-[40]', className)}
+        className={cn('h-[100dvh] flex flex-col bg-card relative z-[40]', className)}
         {...props}
       >
         {children}
@@ -180,7 +180,7 @@ export const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(
                   damping: 28,
                   stiffness: 300,
                 }}
-                className={cn('fixed inset-y-0 left-0 z-[1110] h-[100dvh] w-[280px] max-w-[85vw] shadow-2xl border-r border-border bg-card flex flex-col', className)}
+                className={cn('fixed inset-y-0 left-0 z-[1110] h-[100dvh] w-[280px] max-w-[85vw] shadow-2xl bg-card flex flex-col', className)}
                 role="dialog"
                 aria-modal="true"
                 aria-label="Navigation sidebar"
@@ -406,7 +406,7 @@ export function SidebarSection({
               type="button"
               aria-expanded={isSectionOpen}
               onClick={() => setIsSectionOpen(!isSectionOpen)}
-              className="w-[calc(100%-1rem)] mx-2 flex items-center justify-between py-1 px-2.5 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring hover:bg-muted/50 cursor-pointer rounded-lg"
+              className="w-[calc(100%-1rem)] mx-2 flex items-center justify-between py-1 px-2.5 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring hover:bg-secondary/60 dark:hover:bg-muted/50 cursor-pointer rounded-lg"
             >
               <span className="text-[11px] font-semibold text-muted-foreground/80 uppercase tracking-wider truncate px-3 py-1">
                 {title}
@@ -500,8 +500,8 @@ export function SidebarSubItem({
   const sharedClasses = cn(
     'relative flex items-center justify-between w-full text-left py-1 px-2 text-[13px] rounded-lg transition-colors duration-150 outline-none cursor-pointer focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
     active
-      ? 'text-foreground font-medium bg-muted/60 dark:bg-muted/60'
-      : 'text-muted-foreground hover:text-foreground hover:bg-muted/40',
+      ? 'text-foreground font-medium bg-secondary/80 dark:bg-muted/60'
+      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50 dark:hover:bg-muted/40',
     className
   );
 
@@ -620,8 +620,8 @@ export function SidebarItem({
   const sharedClasses = cn(
     'relative flex items-center py-1.5 text-[13px] font-medium outline-none isolate transition-colors duration-150 rounded-lg cursor-pointer focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
     active
-      ? 'text-foreground bg-muted dark:bg-muted/70 font-medium'
-      : 'text-muted-foreground hover:text-foreground hover:bg-muted/50',
+      ? 'text-foreground bg-secondary/80 dark:bg-muted/70 font-medium'
+      : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50 dark:hover:bg-muted/50',
     effectiveOpen
       ? 'mx-2 w-[calc(100%-1rem)] px-2.5 gap-2.5 text-left'
       : 'mx-auto size-9 shrink-0 p-0 rounded-full gap-0 justify-center text-center',
@@ -657,7 +657,7 @@ export function SidebarItem({
       {icon && (
         <span
           data-slot="sidebar-item-icon"
-          className="shrink-0 relative flex items-center justify-center text-current"
+          className="shrink-0 relative flex items-center justify-center text-current [&>svg]:size-[18px]"
         >
           {icon}
         </span>

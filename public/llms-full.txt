@@ -7117,7 +7117,7 @@ By default, the component automatically scrolls to the bottom when new logs are 
 - Category: Data Display & Metrics
 - Slug: `table`
 - Installation: `bunx carllosnc/dashkit add table`
-- NPM Dependencies: `clsx`, `tailwind-merge`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `react-icons`
 
 A simple, responsive table component for displaying structured data.
 
