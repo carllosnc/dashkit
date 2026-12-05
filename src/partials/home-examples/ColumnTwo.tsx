@@ -16,7 +16,6 @@ import { Avatar } from '../../dashkit/Avatar';
 import { Drawer, DrawerHeader } from '../../dashkit/Drawer/Drawer';
 import { Combobox } from '../../dashkit/Combobox/Combobox';
 import { ListTile } from '../../dashkit/ListTile/ListTile';
-import { Surface } from '../../dashkit/Surface/Surface';
 import { IconButton } from '../../dashkit/IconButton/IconButton';
 import { Select } from '../../dashkit/Select/Select';
 import { Checkbox } from '../../dashkit/Checkbox/Checkbox';
@@ -94,10 +93,11 @@ export function ColumnTwo() {
                     showLabels={true}
                   />
                </div>
-               <Surface className="p-3 flex items-center justify-between">
+               <Divider />
+               <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-muted-foreground">Total Generated</span>
                   <span className="text-sm font-bold">$28,400.00</span>
-               </Surface>
+               </div>
            </TabsContent>
         </Tabs>
       </Card>
@@ -117,7 +117,8 @@ export function ColumnTwo() {
             </CardDescription>
          </CardHeader>
          <CardContent>
-            <Surface className="p-3 flex items-center justify-between mt-2">
+            <Divider className="mb-3" />
+            <div className="flex items-center justify-between">
                <div className="flex flex-col">
                   <span className="text-xs text-muted-foreground font-bold uppercase tracking-wider">Avg. Ticket</span>
                   <span className="text-base font-bold">$242.10</span>
@@ -126,7 +127,7 @@ export function ColumnTwo() {
                   <FiArrowUpRight size={14} />
                   <span>+2.4%</span>
                </div>
-            </Surface>
+            </div>
          </CardContent>
       </Card>
 
@@ -155,25 +156,27 @@ export function ColumnTwo() {
             <CardTitle>Security Panel</CardTitle>
             <CardDescription>Advanced monitoring controls.</CardDescription>
          </CardHeader>
-         <CardContent className="pt-2">
-            <div className="grid grid-cols-2 gap-3 mb-6">
-               <Surface className="p-4 flex flex-col gap-3">
-                  <FiShield className="text-muted-foreground" size={20} />
+         <CardContent className="pt-2 space-y-5">
+            <div className="grid grid-cols-2 divide-x divide-border">
+               <div className="pr-4 flex flex-col gap-2">
+                  <FiShield className="text-muted-foreground" size={18} />
                   <div>
                      <div className="text-lg font-bold leading-none mb-1">Active</div>
                      <div className="text-xs uppercase font-bold text-muted-foreground tracking-wider">Firewall</div>
                   </div>
-               </Surface>
-               <Surface className="p-4 flex flex-col gap-3">
-                  <FiActivity className="text-muted-foreground" size={20} />
+               </div>
+               <div className="pl-4 flex flex-col gap-2">
+                  <FiActivity className="text-muted-foreground" size={18} />
                   <div>
                      <div className="text-lg font-bold leading-none mb-1">99.9%</div>
                      <div className="text-xs uppercase font-bold text-muted-foreground tracking-wider">Uptime</div>
                   </div>
-               </Surface>
+               </div>
             </div>
 
-            <Surface className="p-3 flex items-center justify-between">
+            <Divider />
+
+            <div className="flex items-center justify-between">
                <div className="flex items-center gap-3">
                   <div className="size-8 ds-rounded bg-info/10 flex items-center justify-center">
                      <FiGlobe className="text-info" size={16} />
@@ -184,7 +187,7 @@ export function ColumnTwo() {
                   </div>
                </div>
                <Badge color="info" variant="soft" content="Optimized" />
-            </Surface>
+            </div>
          </CardContent>
       </Card>
 
@@ -210,8 +213,8 @@ export function ColumnTwo() {
          >
             <CardTitle>Upcoming</CardTitle>
          </CardHeader>
-         <CardContent className="space-y-3">
-            <Surface className="p-3 flex items-start gap-4">
+         <CardContent className="divide-y divide-border/60">
+            <div className="py-3 first:pt-0 flex items-start gap-4">
                <div className="flex flex-col items-center pt-1 border-r border-border pr-4">
                   <span className="text-xs font-black leading-none">10:30</span>
                   <span className="text-xs text-muted-foreground font-bold">AM</span>
@@ -227,9 +230,9 @@ export function ColumnTwo() {
                      <Avatar size="xs" src={AVATAR_URLS.user3} />
                   </div>
                </div>
-            </Surface>
+            </div>
 
-            <Surface className="p-3 flex items-start gap-4">
+            <div className="py-3 last:pb-0 flex items-start gap-4">
                <div className="flex flex-col items-center pt-1 border-r border-border pr-4">
                   <span className="text-xs font-black leading-none">02:15</span>
                   <span className="text-xs text-muted-foreground font-bold">PM</span>
@@ -241,7 +244,7 @@ export function ColumnTwo() {
                   </div>
                   <p className="text-xs text-muted-foreground">Refactoring the core API hooks.</p>
                </div>
-            </Surface>
+            </div>
          </CardContent>
       </Card>
 
@@ -488,13 +491,13 @@ export function ColumnTwo() {
                   />
                </div>
 
-               <Surface className="p-3 flex items-center justify-between">
+               <div className="pt-3 border-t border-border/60 flex items-center justify-between">
                   <div className="flex flex-col">
                      <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Uptime SLA</span>
                      <span className="text-sm font-medium">Enhanced Availability</span>
                   </div>
                   <Badge content="99.9%" color="success" variant="soft" />
-               </Surface>
+               </div>
             </div>
 
             <Button variant="outlined" className="w-full mt-2">Provision Changes</Button>
@@ -543,19 +546,19 @@ export function ColumnTwo() {
           <h2 className="text-xl font-bold tracking-tight">Activity Stream</h2>
           <p className="text-sm text-muted-foreground">Recent actions on your account.</p>
         </DrawerHeader>
-        <div className="flex flex-col gap-4 p-6">
-          <Surface className="p-4">
+        <div className="divide-y divide-border/60 px-6">
+          <div className="py-4">
              <span className="text-sm font-bold block mb-1">New API Key</span>
              <span className="text-xs text-muted-foreground">Created 2 hours ago by Carlos.</span>
-          </Surface>
-          <Surface className="p-4">
+          </div>
+          <div className="py-4">
              <span className="text-sm font-bold block mb-1">Billing Updated</span>
              <span className="text-xs text-muted-foreground">Payment method changed.</span>
-          </Surface>
-          <Surface className="p-4">
+          </div>
+          <div className="py-4">
              <span className="text-sm font-bold block mb-1">System Reboot</span>
              <span className="text-xs text-muted-foreground">Automated maintenance window.</span>
-          </Surface>
+          </div>
         </div>
       </Drawer>
     </div>

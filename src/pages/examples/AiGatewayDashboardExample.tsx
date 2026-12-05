@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import clsx from 'clsx';
 import {
   FiCpu,
   FiZap,
@@ -51,6 +50,7 @@ import {
   DropdownSeparator,
 } from '../../dashkit/Dropdown';
 import { IconButton } from '../../dashkit/IconButton/IconButton';
+import { Tooltip } from '../../dashkit/Tooltip';
 import { Divider } from '../../dashkit/Divider/Divider';
 import {
   Table,
@@ -361,7 +361,7 @@ export const AiGatewayDashboardExample = () => {
       {/* RIGHT MAIN VIEWPORT */}
       <div className="flex-1 flex flex-col h-[100dvh] min-w-0 overflow-hidden">
         {/* TOP NAVBAR */}
-        <header className="h-16 shrink-0 border-b border-border bg-card px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        <header className="h-16 shrink-0 border-b border-border bg-background px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <SidebarTrigger size="sm" />
           </div>
@@ -414,7 +414,7 @@ export const AiGatewayDashboardExample = () => {
             />
 
             {/* 4 STATS CARDS */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <StatsCard
                 title="Token Throughput"
                 value={currentStats.throughput.value}
@@ -581,10 +581,10 @@ export const AiGatewayDashboardExample = () => {
                       <TableRow>
                         <TableHead>Prompt Snippet</TableHead>
                         <TableHead>Model</TableHead>
-                        <TableHead>Tokens</TableHead>
-                        <TableHead>Latency</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead className="text-right">Actions</TableHead>
+                        <TableHead align="right">Tokens</TableHead>
+                        <TableHead align="right">Latency</TableHead>
+                        <TableHead align="right">Status</TableHead>
+                        <TableHead align="right">Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -592,9 +592,11 @@ export const AiGatewayDashboardExample = () => {
                         <TableRow key={log.id}>
                           <TableCell>
                             <div className="flex flex-col min-w-0 gap-1 max-w-xl">
-                              <span className="font-medium text-sm text-foreground truncate">
-                                {log.promptSnippet}
-                              </span>
+                              <Tooltip content={log.promptSnippet}>
+                                <span className="font-medium text-sm text-foreground truncate">
+                                  {log.promptSnippet}
+                                </span>
+                              </Tooltip>
                               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                                 <span className="font-medium text-muted-foreground/90">
                                   {log.id}
@@ -622,36 +624,34 @@ export const AiGatewayDashboardExample = () => {
                             </div>
                           </TableCell>
 
-                          <TableCell>
-                            <div className="flex items-center gap-1.5 text-xs whitespace-nowrap">
+                          <TableCell align="right" className="tabular-nums">
+                            <div className="inline-flex items-center justify-end gap-1.5 text-xs whitespace-nowrap">
                               <span className="text-foreground font-medium">{log.tokensIn.toLocaleString()} in</span>
                               <span className="text-muted-foreground/40">•</span>
                               <span className="text-muted-foreground">{log.tokensOut.toLocaleString()} out</span>
                             </div>
                           </TableCell>
 
-                          <TableCell>
+                          <TableCell align="right" className="tabular-nums">
                             <span className="text-xs font-medium text-foreground whitespace-nowrap">
                               {log.latencyMs}ms
                             </span>
                           </TableCell>
 
-                          <TableCell>
-                            <div className="flex items-center gap-2 whitespace-nowrap">
-                              <span
-                                className={clsx(
-                                  'size-2 rounded-full shrink-0',
-                                  log.status === 'Completed'
-                                    ? 'bg-emerald-500'
-                                    : log.status === 'Cached'
-                                    ? 'bg-sky-500'
+                          <TableCell align="right">
+                            <Badge
+                              variant="soft"
+                              color={
+                                log.status === 'Completed'
+                                  ? 'success'
+                                  : log.status === 'Cached'
+                                    ? 'info'
                                     : log.status === 'Streaming'
-                                    ? 'bg-primary animate-pulse'
-                                    : 'bg-amber-500'
-                                )}
-                              />
-                              <span className="text-xs font-medium text-foreground">{log.status}</span>
-                            </div>
+                                      ? 'base'
+                                      : 'warning'
+                              }
+                              content={log.status}
+                            />
                           </TableCell>
 
                           <TableCell className="text-right">

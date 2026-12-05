@@ -321,40 +321,17 @@ export function SaasAnalyticsExample() {
       <div className="min-h-screen flex bg-background text-foreground font-sans">
         {/* Persistent Collapsible Sidebar (Pillar 1: Application Shell) */}
         <Sidebar className="sticky top-0">
-          <SidebarHeader>
+          <SidebarHeader className="h-16 py-0">
             <SidebarHeaderOpen>
-              <Dropdown>
-                <DropdownTrigger asChild>
-                  <button
-                    type="button"
-                    className="w-full flex items-center justify-between gap-2 px-2 py-1.5 ds-rounded-md hover:bg-muted/70 transition-colors text-left"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="size-8 ds-rounded-md bg-primary text-primary-foreground flex items-center justify-center shrink-0">
-                        <FiBarChart2 className="size-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-foreground truncate">{workspace.name}</p>
-                        <p className="text-xs text-muted-foreground truncate">{workspace.domain}</p>
-                      </div>
-                    </div>
-                    <FiChevronDown className="size-4 text-muted-foreground shrink-0" />
-                  </button>
-                </DropdownTrigger>
-                <DropdownContent align="start" className="w-56">
-                  <DropdownLabel>Workspaces</DropdownLabel>
-                  <DropdownItem onClick={() => setWorkspaceId('pulse-web')}>
-                    Pulse Web (Active data)
-                  </DropdownItem>
-                  <DropdownItem onClick={() => setWorkspaceId('staging-app')}>
-                    Staging App (Empty state)
-                  </DropdownItem>
-                  <DropdownSeparator />
-                  <DropdownItem onClick={() => setActiveView('settings')}>
-                    Workspace settings
-                  </DropdownItem>
-                </DropdownContent>
-              </Dropdown>
+              <div className="flex items-center gap-2.5 px-2 min-w-0">
+                <div className="size-8 ds-rounded-md bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                  <FiBarChart2 className="size-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-foreground truncate">PulseMetrics</p>
+                  <p className="text-xs text-muted-foreground truncate">Analytics</p>
+                </div>
+              </div>
             </SidebarHeaderOpen>
             <SidebarHeaderClose>
               <div className="size-8 ds-rounded-md bg-primary text-primary-foreground flex items-center justify-center mx-auto">
@@ -428,11 +405,30 @@ export function SaasAnalyticsExample() {
         {/* Main Column */}
         <div className="flex-1 flex flex-col min-w-0">
           {/* Compact Top Bar */}
-          <header className="sticky top-0 z-20 h-14 border-b border-border bg-background/85 backdrop-blur-md px-4 md:px-6 flex items-center justify-between gap-3">
+          <header className="sticky top-0 z-20 h-16 shrink-0 border-b border-border bg-background/85 backdrop-blur-md px-4 md:px-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <SidebarTrigger />
               <div className="flex items-center gap-2 text-sm min-w-0">
-                <span className="font-medium text-foreground truncate">{workspace.name}</span>
+                <Dropdown>
+                  <DropdownTrigger asChild>
+                    <Button variant="ghost" size="sm" rightIcon={<FiChevronDown className="size-3.5 text-muted-foreground" />} className="px-2 font-medium text-foreground">
+                      {workspace.name}
+                    </Button>
+                  </DropdownTrigger>
+                  <DropdownContent align="start" className="w-56">
+                    <DropdownLabel>Workspaces</DropdownLabel>
+                    <DropdownItem onClick={() => setWorkspaceId('pulse-web')}>
+                      Pulse Web (Active data)
+                    </DropdownItem>
+                    <DropdownItem onClick={() => setWorkspaceId('staging-app')}>
+                      Staging App (Empty state)
+                    </DropdownItem>
+                    <DropdownSeparator />
+                    <DropdownItem onClick={() => setActiveView('settings')}>
+                      Workspace settings
+                    </DropdownItem>
+                  </DropdownContent>
+                </Dropdown>
                 <span className="text-muted-foreground/50">/</span>
                 <span className="text-muted-foreground capitalize truncate">
                   {activeView === 'traffic' ? 'Traffic & Pages' : activeView}
@@ -455,7 +451,7 @@ export function SaasAnalyticsExample() {
           </header>
 
           {/* Main Content Area */}
-          <main className="flex-1 p-4 md:p-6 max-w-6xl w-full mx-auto">
+          <main className="flex-1 p-4 md:p-6 w-full max-w-7xl mx-auto">
             {!workspace.hasData && activeView !== 'settings' ? (
               <div className="space-y-6">
                 <PageHeader
@@ -519,7 +515,7 @@ export function SaasAnalyticsExample() {
                     />
 
                     {/* Layer 1: Max 4 KPI StatsCards in one responsive row */}
-                    <BentoGrid cols={{ base: 1, sm: 2, lg: 4 }} gap="md">
+                    <BentoGrid cols={{ base: 1, sm: 2, lg: 4 }} gap="lg">
                       {kpis.map((kpi) => (
                         <StatsCard
                           key={kpi.title}
@@ -569,7 +565,7 @@ export function SaasAnalyticsExample() {
                     </Card>
 
                     {/* Layer 3: At most 2 side-by-side Top-5 BarList preview cards */}
-                    <BentoGrid cols={{ base: 1, lg: 2 }} gap="md">
+                    <BentoGrid cols={{ base: 1, lg: 2 }} gap="lg">
                       <Card>
                         <CardHeader
                           action={
@@ -856,7 +852,7 @@ export function SaasAnalyticsExample() {
                       }
                     />
 
-                    <BentoGrid cols={{ base: 1, sm: 3 }} gap="md">
+                    <BentoGrid cols={{ base: 1, sm: 3 }} gap="lg">
                       <StatsCard
                         title="Active Users"
                         value={activeUsers}
@@ -898,7 +894,7 @@ export function SaasAnalyticsExample() {
 
                 {/* VIEW 4: SETTINGS & SETUP (Safe -> Destructive ordering) */}
                 {activeView === 'settings' && (
-                  <div className="space-y-6 max-w-3xl">
+                  <div className="space-y-6">
                     <PageHeader
                       title="Settings & Setup"
                       description="Ordered from safe integration steps to workspace preferences and an isolated Danger Zone."

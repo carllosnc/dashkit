@@ -31,7 +31,7 @@ Minimal, production-ready composition skeletons for the four core dashboard scre
   />
 
   {/* Layer 1: Max 3-4 StatsCards in one responsive row */}
-  <BentoGrid cols={{ base: 1, sm: 2, lg: 4 }} gap="md">
+  <BentoGrid cols={{ base: 1, sm: 2, lg: 4 }} gap="lg">
     <StatsCard title="Unique Visitors" value={48290} trend={14.2} status="success" />
     <StatsCard title="Page Views" value={182410} trend={9.8} status="success" />
     <StatsCard title="Bounce Rate" value={34.6} suffix="%" precision={1} trend={-2.1} status="success" />
@@ -50,7 +50,7 @@ Minimal, production-ready composition skeletons for the four core dashboard scre
   </Card>
 
   {/* Layer 3: At most 2 side-by-side Top-5 BarList cards with drill-down */}
-  <BentoGrid cols={{ base: 1, lg: 2 }} gap="md">
+  <BentoGrid cols={{ base: 1, lg: 2 }} gap="lg">
     <Card>
       <CardHeader
         action={
@@ -174,7 +174,7 @@ Minimal, production-ready composition skeletons for the four core dashboard scre
     actions={<Badge color="success" variant="soft" content="Live · 142 active" />}
   />
 
-  <BentoGrid cols={{ base: 1, sm: 3 }} gap="md">
+  <BentoGrid cols={{ base: 1, sm: 3 }} gap="lg">
     <StatsCard title="Active Users" value={142} status="success" trend={4.2} />
     <StatsCard title="Events / min" value={1284} status="info" trend={6.4} />
     <StatsCard title="Error Rate" value={0.08} suffix="%" precision={2} status="success" trend={-0.2} />

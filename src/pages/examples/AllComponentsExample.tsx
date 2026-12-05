@@ -1731,12 +1731,25 @@ export const AllComponentsExample = () => {
         <Card>
           <CardHeader>
             <CardTitle>Alert</CardTitle>
-            <CardDescription>Inline persistent feedback banners for info, success, warning, and danger states.</CardDescription>
+            <CardDescription>Inline persistent feedback banners across neutral, info, success, warning, and danger states in soft and outlined variants.</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3">
-            <Alert color="info" title="New SDK available" description="Upgrade to v2.4 for improved streaming support." />
-            <Alert color="warning" variant="outlined" title="Approaching quota" description="You have used 85% of your monthly event budget." dismissible />
-            <Alert color="danger" title="Webhook failing" description="3 consecutive delivery attempts returned HTTP 500." />
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-3">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Soft</p>
+              <Alert color="neutral" variant="soft" title="Maintenance window" description="Scheduled database migration starts at 02:00 UTC." />
+              <Alert color="info" variant="soft" title="New SDK available" description="Upgrade to v2.4 for improved streaming support." />
+              <Alert color="success" variant="soft" title="Deployment complete" description="Production build v2.4.1 is now live across all regions." />
+              <Alert color="warning" variant="soft" title="Approaching quota" description="You have used 85% of your monthly event budget." dismissible />
+              <Alert color="danger" variant="soft" title="Webhook failing" description="3 consecutive delivery attempts returned HTTP 500." />
+            </div>
+            <div className="space-y-3">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Outlined</p>
+              <Alert color="neutral" variant="outlined" title="Maintenance window" description="Scheduled database migration starts at 02:00 UTC." />
+              <Alert color="info" variant="outlined" title="New SDK available" description="Upgrade to v2.4 for improved streaming support." />
+              <Alert color="success" variant="outlined" title="Deployment complete" description="Production build v2.4.1 is now live across all regions." />
+              <Alert color="warning" variant="outlined" title="Approaching quota" description="You have used 85% of your monthly event budget." dismissible />
+              <Alert color="danger" variant="outlined" title="Webhook failing" description="3 consecutive delivery attempts returned HTTP 500." />
+            </div>
           </CardContent>
         </Card>
 
