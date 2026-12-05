@@ -39,17 +39,51 @@ Every `StatsCard` must answer three questions at a glance:
 
 ---
 
-## 4. High-Density SaaS Table Checklist
+## 4. High-Density SaaS Table Design & UX
 
-1. **Toolbar ownership**: Place the search `Input` and primary filter inside `<CardHeader action={...}>` of the table's `Card`—never inline beside an underline `TabsList`.
-2. **Active facet chips**: When filters are applied, render removable `<Chip>` tags (`Status: Failed ×`) plus a `"Clear all"` ghost button directly above `<TableContainer>`.
-3. **Column alignment**:
+### Layout, Alignment & Density
+1. **Column alignment**:
    - Text / identifiers: left-aligned (`text-left`)
-   - Numbers / currency / percentages / latency: right-aligned (`text-right tabular-nums`)
-   - Status `Badge`s (`content="..."`) and row actions (`Dropdown`): right-aligned
-4. **Uniform row height**: Truncate long strings (`truncate max-w-[240px]`) and wrap with `<Tooltip content={fullText}>` so rows stay scannable.
-5. **Minimal row chrome**: Avoid zebra striping and avoid 3+ inline buttons per row. Use subtle `border-border` row dividers, soft hover highlight, and a single trailing `<Dropdown>` (`...`) for secondary row actions.
-6. **Complete states**:
-   - Loading: `<Skeleton>` rows matching column widths
-   - Filtered empty: `<EmptyState variant="compact">` with `"Clear filters"` button
-   - First-run empty: `<EmptyState variant="dashed">` with primary creation CTA
+   - Numbers / currency / percentages / latency: right-aligned (`text-right tabular-nums`) so decimal points and digits stack cleanly
+   - Dates / timestamps: consistent fixed-width format (e.g. `YYYY-MM-DD` or relative with full timestamp `<Tooltip>`) in `tabular-nums`
+   - Status `Badge`s (`content="..."`): pair color with text or icon (never color alone)
+   - Row actions (`Dropdown`): right-aligned on the trailing edge
+2. **Density & uniform row height**:
+   - Use **Compact (40–44px)** rows for dense operational grids and **Comfortable (48–56px)** rows when rows include avatars, multi-line metadata, or touch targets.
+   - Truncate long strings (`truncate max-w-[240px]`) and wrap with `<Tooltip content={fullText}>` so rows stay uniform and scannable.
+3. **Sticky headers & frozen anchor**:
+   - Keep `<TableHeader>` sticky (`sticky top-0 z-10 bg-card`) inside scrollable containers so column context stays visible.
+   - On wide tables (8+ columns), freeze the primary identifier column (`sticky left-0 bg-card`) during horizontal scroll inside `<TableContainer>`.
+4. **Minimal row chrome**: Avoid heavy zebra striping and avoid 3+ inline buttons per row. Use subtle `border-border` row dividers and soft hover highlight.
+
+### Search, Filtering, Sorting & Pagination
+5. **Search vs. Filters & Toolbar ownership**:
+   - Use `<Input>` (Search) for free-form text/IDs and `<Select>` / `<Popover>` (Filters) for known categories.
+   - Place the search `Input` and primary filter inside `<CardHeader action={...}>` of the table's `Card`—never inline beside an underline `TabsList`.
+   - Use `Tabs` or persisted URL params for **Saved Views** (common filter/sort presets).
+6. **Active facet chips**: Never hide active filters inside closed menus. Render removable `<Chip>` tags (`Status: Failed ×`) plus a `"Clear all"` ghost button directly above `<TableContainer>`.
+7. **Sorting UX**:
+   - Show an explicit directional indicator (`↑` / `↓`) only on actively sorted columns (muted/hover indicator on sortable headers).
+   - Follow a predictable cycle (`unsorted → asc → desc → unsorted`) and show subtle `<Skeleton>` or header loading state during server-side sorts.
+8. **Pagination over infinite scroll**:
+   - Use `<Pagination>` with a page-size `<Select>` (10 / 25 / 50) and an explicit range count (`"Showing 1–25 of 400"` in `tabular-nums`) for administrative or auditable tables.
+   - Sync `page`, `sort`, and active filters to URL query parameters when routing is present so Back/Refresh preserves state.
+
+### Row & Bulk Actions
+9. **Contextual single-row inspection**:
+   - Prefer opening a right-side `<Drawer position="right">` on row click (preserving scroll position and active filters) over navigating away to a separate page.
+   - Keep secondary row actions inside a single trailing `<Dropdown>` (`...`).
+10. **Bulk selection & safety**:
+    - Reveal `<FloatActionMenu>` when rows are selected, stating explicit selection scope (e.g. `"5 selected on this page"` vs. `"All 1,240 matching rows"`).
+    - Always gate destructive bulk actions behind `<AlertDialog intent="danger">` + `useToast()` feedback.
+
+### Responsive Strategy, States & Accessibility
+11. **Mobile adaptation (< 768px)**: Pick one explicit strategy—horizontal scroll with a frozen first column, hiding low-priority columns (`hidden md:table-cell`) with row `<Drawer>` drill-down, or stacked summary cards.
+12. **Complete production states**:
+    - Loading: `<Skeleton>` rows matching exact column widths (no layout shift)
+    - Filtered empty: `<EmptyState variant="compact">` explaining why + `"Clear filters"` button
+    - First-run empty: `<EmptyState variant="dashed">` with primary creation CTA
+    - Error: inline `<Alert color="danger">` with a retry action
+13. **Accessibility (a11y)**:
+    - Use semantic `<Table>` primitives (`<TableHead scope="col">`), visible keyboard focus rings, and explicit `aria-label` on icon-only `<IconButton>`s (e.g. `aria-label="Actions for row"`).
+    - Announce dynamic sort/filter/page updates with `aria-live="polite"` where appropriate.

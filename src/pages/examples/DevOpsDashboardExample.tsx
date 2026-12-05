@@ -59,6 +59,7 @@ import {
   DropdownSeparator,
 } from '../../dashkit/Dropdown';
 import { IconButton } from '../../dashkit/IconButton/IconButton';
+import { Tooltip } from '../../dashkit/Tooltip';
 import { Divider } from '../../dashkit/Divider/Divider';
 import {
   Table,
@@ -391,7 +392,7 @@ export const DevOpsDashboardExample = () => {
       {/* RIGHT MAIN CONTENT VIEWPORT */}
       <div className="flex-1 flex flex-col h-[100dvh] min-w-0 overflow-hidden">
         {/* TOP NAVBAR */}
-        <header className="h-16 shrink-0 border-b border-border bg-card px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
+        <header className="h-16 shrink-0 border-b border-border bg-background px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <SidebarTrigger size="sm" />
           </div>
@@ -452,7 +453,7 @@ export const DevOpsDashboardExample = () => {
           />
 
           {/* 4 STATS CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <StatsCard
               title="Active Deployments"
               value={currentStats.deployments.value}
@@ -531,9 +532,11 @@ export const DevOpsDashboardExample = () => {
                               <div className="flex items-center gap-3">
                                 <Avatar fallback={dep.authorAvatar} size="sm" className="shrink-0" />
                                 <div className="flex flex-col min-w-0 gap-0.5">
-                                  <span className="font-medium text-sm text-foreground truncate">
-                                    {dep.commitMessage}
-                                  </span>
+                                  <Tooltip content={dep.commitMessage}>
+                                    <span className="font-medium text-sm text-foreground truncate">
+                                      {dep.commitMessage}
+                                    </span>
+                                  </Tooltip>
                                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                                     <span className="text-muted-foreground/80 font-medium">{dep.commitHash}</span>
                                     <span className="text-muted-foreground/30 text-[10px]">•</span>
@@ -546,10 +549,16 @@ export const DevOpsDashboardExample = () => {
                             </TableCell>
 
                             <TableCell>
-                              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-muted/50 border border-border/40 text-xs font-medium text-foreground">
-                                <FiGitBranch size={13} className="text-muted-foreground shrink-0" />
-                                <span>{dep.branch}</span>
-                              </div>
+                              <Badge
+                                variant="soft"
+                                color="base"
+                                content={
+                                  <span className="inline-flex items-center gap-1.5 font-medium">
+                                    <FiGitBranch size={12} className="shrink-0" />
+                                    <span>{dep.branch}</span>
+                                  </span>
+                                }
+                              />
                             </TableCell>
 
                             <TableCell>
@@ -564,17 +573,17 @@ export const DevOpsDashboardExample = () => {
                             </TableCell>
 
                             <TableCell>
-                              <div className="inline-flex items-center gap-2 text-xs font-medium text-foreground">
-                                <span
-                                  className={cn(
-                                    'size-2 rounded-full shrink-0',
-                                    dep.status === 'Ready' && 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.35)]',
-                                    dep.status === 'Building' && 'bg-amber-500 animate-pulse',
-                                    dep.status === 'Failed' && 'bg-rose-500'
-                                  )}
-                                />
-                                <span>{dep.status}</span>
-                              </div>
+                              <Badge
+                                variant="soft"
+                                color={
+                                  dep.status === 'Ready'
+                                    ? 'success'
+                                    : dep.status === 'Building'
+                                      ? 'warning'
+                                      : 'danger'
+                                }
+                                content={dep.status}
+                              />
                             </TableCell>
 
                             <TableCell className="text-right">

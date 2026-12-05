@@ -12,7 +12,6 @@ import { ProgressBar } from '../../dashkit/ProgressBar/ProgressBar';
 import { OtpInput } from '../../dashkit/OtpInput/OtpInput';
 import { Chip } from '../../dashkit/Chip/Chip';
 import { SystemLogs, type LogEntry } from '../../dashkit/SystemLogs/SystemLogs';
-import { Surface } from '../../dashkit/Surface/Surface';
 import { Switch } from '../../dashkit/Switch/Switch';
 import { Select } from '../../dashkit/Select/Select';
 import { toast } from '../../dashkit/Toast/useToast';
@@ -195,8 +194,8 @@ export function ColumnThree() {
             <CardTitle>Active Sessions</CardTitle>
             <CardDescription>Devices logged into your account.</CardDescription>
          </CardHeader>
-         <CardContent className="space-y-4">
-            <Surface variant="info" className="flex items-center justify-between p-3">
+         <CardContent className="divide-y divide-border/60">
+            <div className="flex items-center justify-between py-2.5 first:pt-0">
                <div className="flex items-center gap-3">
                   <FiMonitor className="text-info" size={18} />
                   <div className="flex flex-col">
@@ -205,8 +204,8 @@ export function ColumnThree() {
                   </div>
                </div>
                <Badge content="Active" color="info" variant="soft" pulse />
-            </Surface>
-            <Surface className="flex items-center justify-between p-3">
+            </div>
+            <div className="flex items-center justify-between py-2.5">
                <div className="flex items-center gap-3">
                   <FiSmartphone className="text-muted-foreground" size={18} />
                   <div className="flex flex-col">
@@ -215,8 +214,8 @@ export function ColumnThree() {
                   </div>
                </div>
                <Button variant="soft" size="sm">Revoke</Button>
-            </Surface>
-            <Surface className="flex items-center justify-between p-3">
+            </div>
+            <div className="flex items-center justify-between py-2.5 last:pb-0">
                <div className="flex items-center gap-3">
                   <FiMonitor className="text-muted-foreground" size={18} />
                   <div className="flex flex-col">
@@ -225,7 +224,7 @@ export function ColumnThree() {
                   </div>
                </div>
                <Button variant="soft" size="sm">Revoke</Button>
-            </Surface>
+            </div>
          </CardContent>
       </Card>
 
@@ -236,13 +235,11 @@ export function ColumnThree() {
             <CardDescription>System toast dispatcher testing.</CardDescription>
          </CardHeader>
          <CardContent className="space-y-4">
-            <Surface className="flex flex-col gap-2 p-3">
-               <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold">Push Notifications</span>
-                  <Switch defaultChecked />
-               </div>
-               <span className="text-xs text-muted-foreground">Allow systemic alerts to pop up.</span>
-            </Surface>
+            <Switch
+               label="Push Notifications"
+               description="Allow systemic alerts to pop up."
+               defaultChecked
+            />
             <div className="grid grid-cols-2 gap-2">
                <Button variant="soft" size="sm" leftIcon={<FiCheckCircle size={14} />} onClick={() => toast({ title: 'Saved!', description: 'Settings updated successfully.', type: 'success', invert: true })}>Success</Button>
                <Button variant="soft" size="sm" leftIcon={<FiXCircle size={14} />} onClick={() => toast({ title: 'Error', description: 'Failed to apply change.', type: 'error', invert: true })}>Error</Button>
@@ -283,11 +280,11 @@ export function ColumnThree() {
             <CardDescription>Download your workspace activity logs.</CardDescription>
          </CardHeader>
          <CardContent className="space-y-4">
-             <Surface className="p-4 space-y-3">
+             <div className="space-y-3">
                <Checkbox label="User Profiles" defaultChecked />
                <Checkbox label="Transaction History" defaultChecked />
                <Checkbox label="System Logs" />
-             </Surface>
+             </div>
 
             <Select
                label="Format"
@@ -343,13 +340,13 @@ export function ColumnThree() {
                 </div>
                 <Slider defaultValue={75} showValue={false} />
              </div>
-             <Surface className="flex items-center justify-between p-3">
+             <div className="flex items-center justify-between pt-3 border-t border-border/60">
                 <div className="flex items-center gap-2">
                    <div className="size-2 rounded-full bg-success" />
                    <span className="text-sm font-medium">Automatic Brightness</span>
                 </div>
                 <Switch defaultChecked />
-             </Surface>
+             </div>
           </CardContent>
        </Card>
 

@@ -130,15 +130,15 @@ export function ColumnFour() {
                <FiTrendingUp className="text-success mb-1" />
             </div>
             <ProgressBar value={42.8} size="sm" color="primary" />
-            <div className="grid grid-cols-2 gap-2">
-               <Surface className="p-2 flex flex-col">
+            <div className="grid grid-cols-2 gap-4 pt-3 border-t border-border/60">
+               <div className="flex flex-col">
                   <span className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Images</span>
                   <span className="text-sm font-bold">12.4 GB</span>
-               </Surface>
-               <Surface className="p-2 flex flex-col">
+               </div>
+               <div className="flex flex-col">
                   <span className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Backups</span>
                   <span className="text-sm font-bold">30.4 GB</span>
-               </Surface>
+               </div>
             </div>
          </CardContent>
       </Card>
@@ -223,15 +223,15 @@ export function ColumnFour() {
                <ProgressBar value={68} color="primary" />
             </div>
             
-            <div className="grid grid-cols-2 gap-3 tabular-nums">
-               <Surface className="p-2 flex flex-col">
+            <div className="grid grid-cols-2 gap-4 pt-3 border-t border-border/60 tabular-nums">
+               <div className="flex flex-col">
                   <span className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Loss</span>
                   <span className="text-sm font-bold">0.0421</span>
-               </Surface>
-               <Surface className="p-2 flex flex-col">
+               </div>
+               <div className="flex flex-col">
                   <span className="text-xs font-bold uppercase text-muted-foreground tracking-wider">ETA</span>
                   <span className="text-sm font-bold">04:12:08</span>
-               </Surface>
+               </div>
             </div>
 
             <div className="flex gap-2">
@@ -312,17 +312,15 @@ export function ColumnFour() {
                value="prod"
                onChange={() => {}}
             />
-            <div className="flex flex-col gap-1.5 pt-2">
+            <div className="flex items-center justify-between pt-3 border-t border-border/60">
                <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Status</span>
-               <Surface className="p-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                     <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success/75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
-                     </span>
-                     <span className="text-sm font-bold">All systems operational</span>
-                  </div>
-              </Surface>
+               <div className="flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success/75"></span>
+                     <span className="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
+                  </span>
+                  <span className="text-sm font-bold">All systems operational</span>
+               </div>
             </div>
          </CardContent>
       </Card>
@@ -337,13 +335,13 @@ export function ColumnFour() {
             <CardDescription>Generated automatically.</CardDescription>
          </CardHeader>
          <CardContent className="space-y-4">
-            <Surface className="p-3 flex items-center justify-between">
+            <div className="flex items-center justify-between py-1">
                <div className="flex flex-col">
                   <span className="text-sm font-bold">INV-0492-MAR</span>
                   <span className="text-xs text-muted-foreground">Issued Mar 1st, 2026</span>
                </div>
                <span className="text-lg font-bold">$1,249.00</span>
-            </Surface>
+            </div>
             <Button variant="soft" className="w-full" leftIcon={<FiDownload size={14} />}>
                Download PDF
             </Button>

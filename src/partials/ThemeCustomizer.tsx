@@ -5,10 +5,12 @@ import {
   THEME_PRESETS,
   type BaseColor,
   type PrimaryColor,
+  type ThemePreset,
 } from './themeConfig';
 import { Popover, PopoverTrigger, PopoverContent } from '../dashkit/Popover';
 import { IconButton } from '../dashkit/IconButton/IconButton';
 import { Button } from '../dashkit/Button/Button';
+import { RadioCardGroup, RadioCard } from '../dashkit/RadioCard';
 import { LuPalette } from 'react-icons/lu';
 import { FiCheck, FiRotateCcw } from 'react-icons/fi';
 import clsx from 'clsx';
@@ -55,49 +57,28 @@ export function ThemeCustomizer({ className, size = 'sm' }: ThemeCustomizerProps
           </div>
 
           {/* Preset Section */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Style Preset
-              </span>
-              <span className="text-xs font-semibold text-foreground">
-                {THEME_PRESETS.find(p => p.id === preset)?.label}
-              </span>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              {THEME_PRESETS.map(p => {
-                const isSelected = preset === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setPreset(p.id)}
-                    className={clsx(
-                      'px-3 py-2 text-left ds-rounded border transition-all cursor-pointer flex items-center justify-between gap-3',
-                      isSelected
-                        ? 'border-primary bg-primary/10 text-foreground ring-1 ring-primary'
-                        : 'border-border bg-card hover:bg-muted/60 text-muted-foreground hover:text-foreground'
-                    )}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className="size-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: p.accentHex }}
-                      />
-                      <div className="flex flex-col min-w-0">
-                        <span className="text-xs font-semibold text-foreground leading-tight">
-                          {p.label}
-                        </span>
-                        <span className="text-[11px] text-muted-foreground truncate leading-tight">
-                          {p.tagline}
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <RadioCardGroup
+            label="Style Preset"
+            valueLabel={THEME_PRESETS.find((p) => p.id === preset)?.label}
+            value={preset}
+            onValueChange={(value) => setPreset(value as ThemePreset)}
+            size="sm"
+          >
+            {THEME_PRESETS.map((p) => (
+              <RadioCard
+                key={p.id}
+                value={p.id}
+                title={p.label}
+                description={p.tagline}
+                leading={
+                  <span
+                    className="size-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: p.accentHex }}
+                  />
+                }
+              />
+            ))}
+          </RadioCardGroup>
 
           {/* Primary Color Section */}
           <div className="space-y-2.5">

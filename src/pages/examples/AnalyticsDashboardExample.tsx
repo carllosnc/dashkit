@@ -33,6 +33,7 @@ import { ProgressBar } from '../../dashkit/ProgressBar/ProgressBar';
 import { Divider } from '../../dashkit/Divider/Divider';
 import {
   Table,
+  TableContainer,
   TableHeader,
   TableBody,
   TableRow,
@@ -669,7 +670,7 @@ export const AnalyticsDashboardExample = () => {
             <CardDescription>Latest customer billing events and plan upgrades</CardDescription>
           </CardHeader>
           <CardContent className="p-0">
-            <div className="overflow-x-auto">
+            <TableContainer>
               <Table>
               <TableHeader>
                 <TableRow>
@@ -712,7 +713,7 @@ export const AnalyticsDashboardExample = () => {
                 })}
               </TableBody>
             </Table>
-            </div>
+            </TableContainer>
           </CardContent>
         </Card>
       </main>

@@ -77,7 +77,7 @@ export function ColumnOne() {
            <CardDescription>Configure your node performance and scaling settings.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <Surface className="space-y-4 p-4">
+          <div className="space-y-3">
               <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Current Load</span>
                   <FiZap size={14} className="text-muted-foreground" />
@@ -88,7 +88,7 @@ export function ColumnOne() {
                 size="sm"
                 color="primary"
               />
-          </Surface>
+          </div>
 
           <div className="flex flex-col gap-3">
               <Button variant="outlined" className="w-full">Run System Diagnostics</Button>
@@ -106,8 +106,8 @@ export function ColumnOne() {
             <CardTitle>Active Team</CardTitle>
             <CardDescription>Members currently online.</CardDescription>
          </CardHeader>
-         <CardContent className="space-y-6">
-            <Surface className="flex items-center justify-between p-3">
+         <CardContent className="space-y-5">
+            <div className="flex items-center justify-between">
                <div className="flex items-center gap-3">
                   <AvatarGroup max={3} spacing="md" size="sm">
                      <Avatar src={AVATAR_URLS.user1} alt="User 1" />
@@ -134,7 +134,9 @@ export function ColumnOne() {
                      <DropdownItem leftIcon={<FiLogOut size={14} />} destructive>Leave Project</DropdownItem>
                   </DropdownContent>
                </Dropdown>
-            </Surface>
+            </div>
+
+            <Divider />
 
             <div className="space-y-4">
                <div className="flex items-center justify-between group cursor-pointer">
@@ -186,28 +188,30 @@ export function ColumnOne() {
             <CardDescription>Recent threat intelligence log.</CardDescription>
          </CardHeader>
          <CardContent className="space-y-4">
-            <Surface className="flex items-center justify-between p-3">
-               <div className="flex items-center gap-3">
-                  <FiShieldOff className="text-muted-foreground" size={16} />
-                  <div className="flex flex-col">
-                     <span className="text-sm font-bold leading-tight">Unauthorized Entry</span>
-                     <span className="text-xs text-muted-foreground tracking-wider font-bold uppercase">Node 0x42-E</span>
+            <div className="divide-y divide-border/60">
+               <div className="flex items-center justify-between py-2.5 first:pt-0">
+                  <div className="flex items-center gap-3">
+                     <FiShieldOff className="text-muted-foreground" size={16} />
+                     <div className="flex flex-col">
+                        <span className="text-sm font-bold leading-tight">Unauthorized Entry</span>
+                        <span className="text-xs text-muted-foreground tracking-wider font-bold uppercase">Node 0x42-E</span>
+                     </div>
                   </div>
+                  <Badge content="Critical" color="danger" variant="soft" />
                </div>
-               <Badge content="Critical" color="danger" variant="soft" />
-            </Surface>
-            <Surface className="flex items-center justify-between p-3">
-               <div className="flex items-center gap-3">
-                  <FiActivity className="text-muted-foreground" size={16} />
-                  <div className="flex flex-col">
-                     <span className="text-sm font-bold leading-tight">API Rate Limit</span>
-                     <span className="text-xs text-muted-foreground tracking-wider font-bold uppercase">Public Access</span>
-                    </div>
-                 </div>
-                 <Badge content="Warning" color="primary" variant="soft" />
-              </Surface>
-              <Button variant="outlined" size="sm" className="w-full">View Security Logs</Button>
-           </CardContent>
+               <div className="flex items-center justify-between py-2.5 last:pb-0">
+                  <div className="flex items-center gap-3">
+                     <FiActivity className="text-muted-foreground" size={16} />
+                     <div className="flex flex-col">
+                        <span className="text-sm font-bold leading-tight">API Rate Limit</span>
+                        <span className="text-xs text-muted-foreground tracking-wider font-bold uppercase">Public Access</span>
+                     </div>
+                  </div>
+                  <Badge content="Warning" color="primary" variant="soft" />
+               </div>
+            </div>
+            <Button variant="outlined" size="sm" className="w-full">View Security Logs</Button>
+         </CardContent>
         </Card>
 
         {/* Cluster Nodes (Table) */}
@@ -264,13 +268,13 @@ export function ColumnOne() {
                    <AnimateNumber value={42850.25} prefix="$" precision={2} />
                  </div>
               </div>
-              <Surface variant="success" className="p-3 flex items-center justify-between">
+              <div className="flex items-center justify-between pt-3 border-t border-border/60">
                  <div className="flex items-center gap-2 text-success">
                     <FiTrendingUp size={14} />
                     <span className="text-xs font-bold">+12.4% this month</span>
                  </div>
                  <span className="text-xs font-bold">+$4,210.00</span>
-              </Surface>
+              </div>
               <div className="grid grid-cols-2 gap-2">
                  <Button variant="filled" size="sm" className="w-full">Trade</Button>
                  <Button variant="soft" size="sm" className="w-full">History</Button>
