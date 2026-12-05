@@ -15,8 +15,12 @@ import {
   type ThHTMLAttributes
 } from 'react';
 import { cn } from '../utils/cn';
+import { FiArrowDown, FiArrowUp } from 'react-icons/fi';
+
+export type TableDensity = 'compact' | 'comfortable';
 
 const TableScrollContext = createContext<RefObject<HTMLDivElement | null> | null>(null);
+const TableDensityContext = createContext<TableDensity>('comfortable');
 
 export interface TableContainerProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -53,7 +57,10 @@ export const TableContainer = forwardRef<HTMLDivElement, TableContainerProps>(
 );
 TableContainer.displayName = 'TableContainer';
 
-export type TableProps = HTMLAttributes<HTMLTableElement>;
+export interface TableProps extends HTMLAttributes<HTMLTableElement> {
+  /** Row vertical density. @default 'comfortable' */
+  density?: TableDensity;
+}
 
 /**
  * Compound semantic data table (`children` with `TableContainer`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`).
@@ -73,13 +80,16 @@ export type TableProps = HTMLAttributes<HTMLTableElement>;
  * ```
  */
 export const Table = forwardRef<HTMLTableElement, TableProps>(
-  ({ className, ...props }, ref) => (
-    <table
-      ref={ref}
-      data-slot="table"
-      className={cn('w-full caption-top text-sm font-sans', className)}
-      {...props}
-    />
+  ({ className, density = 'comfortable', ...props }, ref) => (
+    <TableDensityContext.Provider value={density}>
+      <table
+        ref={ref}
+        data-slot="table"
+        data-density={density}
+        className={cn('w-full caption-top text-sm font-sans', className)}
+        {...props}
+      />
+    </TableDensityContext.Provider>
   )
 );
 Table.displayName = 'Table';
@@ -110,7 +120,7 @@ export const TableBody = forwardRef<HTMLTableSectionElement, HTMLAttributes<HTML
     <tbody
       ref={ref}
       data-slot="table-body"
-      className={cn('[&_tr:last-child]:border-0', className)}
+      className={cn('[&_tr:last-child]:border-0 [&>tr]:hover:bg-muted/40', className)}
       {...props}
     />
   )
@@ -146,25 +156,79 @@ export interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
   nowrap?: boolean;
   /** @default 'left' */
   align?: 'left' | 'center' | 'right';
+  /** Enables interactive sort header button and `aria-sort` semantics. @default false */
+  sortable?: boolean;
+  /** Active sort direction for sortable headers. */
+  sortDirection?: 'asc' | 'desc' | null;
+  /** Callback invoked when a sortable header is clicked. */
+  onSort?: () => void;
 }
 
 export const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(
-  ({ className, nowrap = true, align = 'left', scope = 'col', ...props }, ref) => (
-    <th
-      ref={ref}
-      scope={scope}
-      data-slot="table-head"
-      className={cn(
-        'h-11 px-4 align-middle font-bold text-muted-foreground text-xs uppercase tracking-wider [&:has([role=checkbox])]:pr-0',
-        align === 'left' && 'text-left',
-        align === 'center' && 'text-center',
-        align === 'right' && 'text-right',
-        nowrap && 'whitespace-nowrap',
-        className
-      )}
-      {...props}
-    />
-  )
+  (
+    {
+      className,
+      nowrap = true,
+      align = 'left',
+      scope = 'col',
+      sortable = false,
+      sortDirection = null,
+      onSort,
+      children,
+      ...props
+    },
+    ref
+  ) => {
+    const density = useContext(TableDensityContext);
+    const ariaSort = sortable
+      ? sortDirection === 'asc'
+        ? 'ascending'
+        : sortDirection === 'desc'
+          ? 'descending'
+          : 'none'
+      : undefined;
+
+    return (
+      <th
+        ref={ref}
+        scope={scope}
+        aria-sort={ariaSort}
+        data-slot="table-head"
+        className={cn(
+          'align-middle font-bold text-muted-foreground text-xs uppercase tracking-wider [&:has([role=checkbox])]:pr-0',
+          density === 'compact' ? 'h-9 px-3' : 'h-11 px-4',
+          align === 'left' && 'text-left',
+          align === 'center' && 'text-center',
+          align === 'right' && 'text-right',
+          nowrap && 'whitespace-nowrap',
+          className
+        )}
+        {...props}
+      >
+        {sortable ? (
+          <button
+            type="button"
+            onClick={onSort}
+            className={cn(
+              'inline-flex items-center gap-1.5 font-bold uppercase tracking-wider cursor-pointer hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xs',
+              align === 'right' && 'flex-row-reverse'
+            )}
+          >
+            <span>{children}</span>
+            {sortDirection === 'asc' ? (
+              <FiArrowUp className="size-3.5 text-foreground shrink-0" aria-hidden="true" />
+            ) : sortDirection === 'desc' ? (
+              <FiArrowDown className="size-3.5 text-foreground shrink-0" aria-hidden="true" />
+            ) : (
+              <FiArrowUp className="size-3.5 opacity-35 shrink-0" aria-hidden="true" />
+            )}
+          </button>
+        ) : (
+          children
+        )}
+      </th>
+    );
+  }
 );
 TableHead.displayName = 'TableHead';
 
@@ -175,21 +239,25 @@ export interface TableCellProps extends TdHTMLAttributes<HTMLTableCellElement> {
 }
 
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(
-  ({ className, nowrap = false, align, ...props }, ref) => (
-    <td
-      ref={ref}
-      data-slot="table-cell"
-      className={cn(
-        'py-3 px-4 text-sm align-middle text-foreground/80 [&:has([role=checkbox])]:pr-0',
-        align === 'left' && 'text-left',
-        align === 'center' && 'text-center',
-        align === 'right' && 'text-right',
-        nowrap && 'whitespace-nowrap',
-        className
-      )}
-      {...props}
-    />
-  )
+  ({ className, nowrap = false, align, ...props }, ref) => {
+    const density = useContext(TableDensityContext);
+    return (
+      <td
+        ref={ref}
+        data-slot="table-cell"
+        className={cn(
+          'text-sm align-middle text-foreground/80 [&:has([role=checkbox])]:pr-0',
+          density === 'compact' ? 'py-2 px-3' : 'py-3 px-4',
+          align === 'left' && 'text-left',
+          align === 'center' && 'text-center',
+          align === 'right' && 'text-right',
+          nowrap && 'whitespace-nowrap',
+          className
+        )}
+        {...props}
+      />
+    );
+  }
 );
 TableCell.displayName = 'TableCell';
 

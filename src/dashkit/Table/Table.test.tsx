@@ -222,4 +222,34 @@ describe('Table', () => {
       expect(screen.getByText('No rows available')).toBeInTheDocument();
     });
   });
+
+  it('applies compact density padding and sortable header semantics', () => {
+    let sortClicks = 0;
+    render(
+      <Table density="compact">
+        <TableHeader>
+          <TableRow>
+            <TableHead sortable sortDirection="asc" onSort={() => { sortClicks += 1; }}>
+              Latency
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>42ms</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    );
+
+    const th = screen.getByRole('columnheader');
+    expect(th).toHaveAttribute('aria-sort', 'ascending');
+    expect(th).toHaveClass('h-9', 'px-3');
+
+    const cell = screen.getByText('42ms');
+    expect(cell).toHaveClass('py-2', 'px-3');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Latency' }));
+    expect(sortClicks).toBe(1);
+  });
 });

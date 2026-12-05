@@ -53,7 +53,7 @@ describe('Sidebar', () => {
       </Sidebar>
     );
     const button = screen.getByRole('button', { name: /active item/i });
-    expect(button).toHaveClass('bg-muted');
+    expect(button).toHaveClass('bg-secondary/80');
     expect(button).toHaveAttribute('aria-current', 'page');
     expect(screen.getByText('Active Item')).toHaveAttribute('title', 'Active Item');
   });

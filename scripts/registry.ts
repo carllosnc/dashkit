@@ -522,7 +522,7 @@ export const registry: Record<string, ComponentConfig> = {
       'src/dashkit/Table/Table.test.tsx',
       'src/dashkit/Table/index.ts'
     ],
-    dependencies: ['clsx', 'tailwind-merge'],
+    dependencies: ['clsx', 'tailwind-merge', 'react-icons'],
   },
   animatenumber: {
     name: 'AnimateNumber',
