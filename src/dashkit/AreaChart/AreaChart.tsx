@@ -150,13 +150,26 @@ export const AreaChart = React.forwardRef<HTMLDivElement, AreaChartProps>(functi
       <div className="relative flex-1 flex min-h-0 w-full overflow-visible">
         {showYAxis && (
           <div className="flex flex-col shrink-0">
-            <div className="flex-1 flex flex-col justify-between pr-3 py-0.5 select-none text-right">
+            <div className="relative flex-1 pr-3 select-none text-right">
+              <div className="invisible flex flex-col" aria-hidden="true">
+                {yTicks.map((ratio) => {
+                  const tickVal = formatTickValue(minVal + valueRange * ratio, valueRange);
+                  return (
+                    <span
+                      key={ratio}
+                      data-tick={valueFormatter(tickVal)}
+                      className="text-[10px] font-medium tabular-nums leading-none whitespace-nowrap before:content-[attr(data-tick)]"
+                    />
+                  );
+                })}
+              </div>
               {yTicks.map((ratio) => {
                 const tickVal = formatTickValue(minVal + valueRange * ratio, valueRange);
                 return (
                   <span
                     key={ratio}
-                    className="text-[10px] font-medium tabular-nums text-muted-foreground leading-none whitespace-nowrap"
+                    style={{ top: `${(1 - ratio) * 100}%` }}
+                    className="absolute right-3 -translate-y-1/2 text-[10px] font-medium tabular-nums text-muted-foreground leading-none whitespace-nowrap"
                   >
                     {valueFormatter(tickVal)}
                   </span>
