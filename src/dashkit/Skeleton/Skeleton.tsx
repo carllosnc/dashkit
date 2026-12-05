@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 import { cn } from '../utils/cn';
 import type { StrictVariantProps } from '../utils/types';
 
-const skeletonVariants = cva('relative overflow-hidden bg-muted', {
+const skeletonVariants = cva('relative overflow-hidden bg-secondary dark:bg-muted', {
   variants: {
     variant: {
       text: 'h-4 w-full ds-rounded',

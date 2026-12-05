@@ -329,7 +329,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
                       aria-valuemax={100}
                       aria-valuenow={progress}
                       data-slot="file-upload-progress"
-                      className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+                      className="h-1.5 w-full overflow-hidden rounded-full bg-secondary dark:bg-muted"
                     >
                       <div
                         className="h-full bg-primary transition-all duration-200"

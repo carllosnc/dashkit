@@ -111,8 +111,8 @@ export function Sidebar({
                     className={clsx(
                       "relative px-3 py-1.5 rounded-lg text-[13px] transition-colors duration-150 flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       active
-                        ? "bg-muted text-foreground font-semibold dark:bg-muted/70"
-                        : "text-muted-foreground font-medium hover:text-foreground hover:bg-muted/50",
+                        ? "bg-secondary/80 text-foreground font-semibold dark:bg-muted/70"
+                        : "text-muted-foreground font-medium hover:text-foreground hover:bg-secondary/50 dark:hover:bg-muted/50",
                       link.disabled && "opacity-50 cursor-not-allowed hover:bg-transparent"
                     )}
                   >

@@ -178,7 +178,7 @@
 
   --ds-muted: var(--color-ds-100);
   --ds-muted-fg: var(--color-ds-600);
-  --ds-accent: var(--color-ds-100);
+  --ds-accent: var(--color-ds-200);
   --ds-accent-fg: var(--color-ds-950);
 
   --ds-danger: var(--color-ds-danger-600);

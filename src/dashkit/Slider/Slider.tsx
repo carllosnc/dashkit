@@ -61,7 +61,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
           </div>
         )}
         <div className="group relative flex items-center h-5 w-full">
-          <div className="absolute inset-x-0 h-1.5 rounded-full ds-pill bg-muted pointer-events-none" />
+          <div className="absolute inset-x-0 h-1.5 rounded-full ds-pill bg-secondary dark:bg-muted pointer-events-none" />
           <div
             className="absolute left-0 h-1.5 rounded-full ds-pill bg-primary pointer-events-none"
             style={{ width: `${percentage}%` }}

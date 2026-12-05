@@ -35,9 +35,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             />
             <div
               className={cn(
-                'w-6 h-6 border-2 transition-all duration-200 flex items-center justify-center shrink-0 bg-background rounded-[calc(var(--radius)*0.3333)] shadow-[var(--ds-input-shadow)]',
-                'border-border group-hover:border-ds-400 dark:group-hover:border-ds-500',
-                'peer-checked:border-primary peer-checked:bg-background',
+                'w-6 h-6 border-2 transition-all duration-200 flex items-center justify-center shrink-0 bg-input-bg rounded-[calc(var(--radius)*0.3333)] shadow-[var(--ds-input-shadow)]',
+                'border-input-border group-hover:border-ds-400 dark:group-hover:border-ds-500',
+                'peer-checked:border-primary peer-checked:bg-input-bg',
                 'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-transparent',
                 'peer-disabled:opacity-50 peer-disabled:cursor-not-allowed'
               )}
