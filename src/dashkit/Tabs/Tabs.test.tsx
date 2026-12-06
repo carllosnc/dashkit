@@ -106,6 +106,7 @@ describe('Tabs', () => {
 
     const list = screen.getByRole('tablist');
     expect(list).toHaveAttribute('data-variant', 'pills');
+    expect(list).toHaveClass('border-border');
 
     const overviewTab = screen.getByRole('tab', { name: /overview/i });
     expect(overviewTab).toHaveClass('ds-rounded-md');
