@@ -58,6 +58,7 @@ export const CATEGORIES: ComponentCategory[] = [
       { name: 'Slider', slug: 'slider', mdxFile: 'slider.mdx' },
       { name: 'DateField', slug: 'datefield', mdxFile: 'date-field.mdx' },
       { name: 'DatePicker', slug: 'datepicker', mdxFile: 'datepicker.mdx' },
+      { name: 'DateRangePicker', slug: 'date-range-picker', mdxFile: 'date-range-picker.mdx' },
       { name: 'OtpInput', slug: 'otpinput', mdxFile: 'otp-input.mdx' },
       { name: 'ColorPicker', slug: 'colorpicker', mdxFile: 'color-picker.mdx' },
       { name: 'CopyField', slug: 'copyfield', mdxFile: 'copy-field.mdx' },

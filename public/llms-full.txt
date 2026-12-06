@@ -3580,6 +3580,74 @@ You can provide custom labels, descriptions, and placeholders.
 | `className` | `string` | - | Additional CSS for the outer container. |
 
 
+## DateRangePicker
+
+- Category: Forms & Inputs
+- Slug: `date-range-picker`
+- Installation: `bunx carllosnc/dashkit add date-range-picker`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `react-icons`
+- Dashkit Dependencies: `datepicker`
+
+A calendar popover for selecting a start and end date range with optional dashboard presets, min/max bounds, and single or dual month views.
+
+### Import
+
+```tsx
+import { DateRangePicker, createDefaultDateRangePresets } from '@/dashkit/DateRangePicker'
+```
+
+### Installation
+
+```bash
+bunx carllosnc/dashkit add date-range-picker
+```
+
+### Basic Usage
+
+Provide `presets` for quick dashboard windows or allow free-form range selection across two months.
+
+
+
+```tsx
+<DateRangePicker
+  label="Reporting Period"
+  value={range}
+  onChange={setRange}
+  presets={createDefaultDateRangePresets()}
+/>
+```
+
+### Single Month & Bounds
+
+Set `numberOfMonths={1}` for compact forms and restrict selectable dates with `minDate` and `maxDate`.
+
+
+
+```tsx
+<DateRangePicker
+  label="Billing Cycle"
+  numberOfMonths={1}
+  minDate={minDate}
+  maxDate={maxDate}
+/>
+```
+
+### Props
+
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `{ from: Date \| null; to: Date \| null }` | - | Controlled selected date range. |
+| `defaultValue` | `{ from: Date \| null; to: Date \| null }` | `{ from: null, to: null }` | Initial range for uncontrolled usage. |
+| `onChange` | `(range: DateRange) => void` | - | Callback invoked when the start or end date changes. |
+| `presets` | `DateRangePreset[]` | - | Optional list of quick preset ranges displayed alongside the calendar. |
+| `numberOfMonths` | `1 \| 2` | `2` | Number of calendar months displayed side-by-side. |
+| `minDate` | `Date` | - | Earliest selectable date. |
+| `maxDate` | `Date` | - | Latest selectable date. |
+| `locale` | `string` | `'en-US'` | BCP 47 locale tag used to format the trigger range. |
+| `disabled` | `boolean` | `false` | Disables the trigger button and prevents opening the popover. |
+
+
 ## OtpInput
 
 - Category: Forms & Inputs

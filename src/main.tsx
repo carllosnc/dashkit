@@ -45,6 +45,7 @@ import {
   CustomizationDocs,
   CircularProgressDocs,
   DatePickerDocs,
+  DateRangePickerDocs,
   DateFieldDocs,
   DividerDocs,
   DockDocs,
@@ -140,6 +141,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path="copy-field" element={<MdxWrapper Component={CopyFieldDocs} />} />
                     <Route path="divider" element={<MdxWrapper Component={DividerDocs} />} />
                     <Route path="datepicker" element={<MdxWrapper Component={DatePickerDocs} />} />
+                    <Route path="date-range-picker" element={<MdxWrapper Component={DateRangePickerDocs} />} />
                     <Route path="drawer" element={<MdxWrapper Component={DrawerDocs} />} />
                     <Route path="avatar" element={<MdxWrapper Component={AvatarDocs} />} />
                     <Route path="dropdown-menu" element={<MdxWrapper Component={DropdownMenuDocs} />} />

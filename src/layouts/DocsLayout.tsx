@@ -53,6 +53,7 @@ const navItems: SidebarSection[] = [
       { to: '/docs/copy-field', label: 'Copy Field', icon: <FiCopy size={16} /> },
       { to: '/docs/date-field', label: 'Date Field', icon: <FiClock size={16} /> },
       { to: '/docs/datepicker', label: 'Date Picker', icon: <FiCalendar size={16} /> },
+      { to: '/docs/date-range-picker', label: 'Date Range Picker', icon: <FiCalendar size={16} /> },
       { to: '/docs/divider', label: 'Divider', icon: <FiMinus size={16} /> },
       { to: '/docs/dock', label: 'Dock', icon: <FiMonitor size={16} /> },
       { to: '/docs/drawer', label: 'Drawer', icon: <FiSidebar size={16} /> },

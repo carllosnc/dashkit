@@ -1,6 +1,6 @@
 {
   "name": "Dashkit UI Registry",
-  "totalComponents": 67,
+  "totalComponents": 68,
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -634,6 +634,36 @@
       ],
       "propsDefinitions": [
         "export interface CopyFieldProps {\r\n  label?: string;\r\n  description?: string;\r\n  value: string;\r\n  className?: string;\r\n  /** @default true */\r\n  showToast?: boolean;\r\n  onCopy?: (value: string) => void;\r\n}\r\n\r\n/**\r\n * Prop-driven (`value`) read-only input with one-click clipboard copy feedback.\r\n *\r\n * @example\r\n * ```tsx\r\n * <CopyField label=\"API Key\" value=\"dk_live_123456\" />\r\n * ```\r\n */"
+      ]
+    },
+    "date-range-picker": {
+      "slug": "date-range-picker",
+      "name": "DateRangePicker",
+      "category": "Forms & Inputs",
+      "description": "A calendar popover for selecting a start and end date range with optional dashboard presets, min/max bounds, and single or dual month views.",
+      "installCommand": "bunx carllosnc/dashkit add date-range-picker",
+      "files": [
+        "src/dashkit/DateRangePicker/DateRangePicker.tsx",
+        "src/dashkit/DateRangePicker/useDateRangePicker.ts",
+        "src/dashkit/DateRangePicker/index.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "react-icons"
+      ],
+      "registryDependencies": [
+        "datepicker"
+      ],
+      "exports": [
+        "DateRangePicker",
+        "createDefaultDateRangePresets",
+        "isSameDay",
+        "useDateRangePicker"
+      ],
+      "propsDefinitions": [
+        "export interface DateRangePickerProps {\r\n  label?: string;\r\n  description?: string;\r\n  /** @default 'Select date range' */\r\n  placeholder?: string;\r\n  value?: DateRange;\r\n  defaultValue?: DateRange;\r\n  onChange?: (range: DateRange) => void;\r\n  presets?: DateRangePreset[];\r\n  minDate?: Date;\r\n  maxDate?: Date;\r\n  /** Number of calendar months displayed side-by-side. @default 2 */\r\n  numberOfMonths?: 1 | 2;\r\n  /** BCP 47 locale tag used to format dates. @default 'en-US' */\r\n  locale?: string;\r\n  className?: string;\r\n  disabled?: boolean;\r\n}\r\n\r\n/**\r\n * Prop-driven (`value`, `onChange`, `presets`) calendar popover for selecting a start and end date range.\r\n *\r\n * @example\r\n * ```tsx\r\n * <DateRangePicker\r\n *   label=\"Reporting Period\"\r\n *   value={range}\r\n *   onChange={setRange}\r\n *   presets={createDefaultDateRangePresets()}\r\n * />\r\n * ```\r\n */",
+        "export interface UseDateRangePickerProps {\r\n  value?: DateRange;\r\n  defaultValue?: DateRange;\r\n  onChange?: (range: DateRange) => void;\r\n  minDate?: Date;\r\n  maxDate?: Date;\r\n  locale?: string;\r\n  disabled?: boolean;\r\n}"
       ]
     },
     "datefield": {

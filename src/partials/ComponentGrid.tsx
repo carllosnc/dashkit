@@ -37,6 +37,7 @@ const components = [
   { to: '/docs/copy-field', label: 'Copy Field', icon: <FiCopy size={24} />, description: 'Read-only field with copy action.' },
   { to: '/docs/date-field', label: 'Date Field', icon: <FiClock size={24} />, description: 'Structured date input.' },
   { to: '/docs/datepicker', label: 'Date Picker', icon: <FiCalendar size={24} />, description: 'Calendar-based date selection.' },
+  { to: '/docs/date-range-picker', label: 'Date Range Picker', icon: <FiCalendar size={24} />, description: 'Start and end date selection with presets.' },
   { to: '/docs/divider', label: 'Divider', icon: <FiMinus size={24} />, description: 'Visual separator for content.' },
   { to: '/docs/dock', label: 'Dock', icon: <FiMonitor size={24} />, description: 'Mac-style application dock.' },
   { to: '/docs/drawer', label: 'Drawer', icon: <FiSidebar size={24} />, description: 'Sliding side panels.' },

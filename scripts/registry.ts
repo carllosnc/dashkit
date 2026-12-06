@@ -525,6 +525,17 @@ export const registry: Record<string, ComponentConfig> = {
     ],
     dependencies: ['clsx', 'tailwind-merge', 'react-icons'],
   },
+  'date-range-picker': {
+    name: 'DateRangePicker',
+    files: [
+      'src/dashkit/DateRangePicker/DateRangePicker.tsx',
+      'src/dashkit/DateRangePicker/useDateRangePicker.ts',
+      'src/dashkit/DateRangePicker/DateRangePicker.test.tsx',
+      'src/dashkit/DateRangePicker/index.ts'
+    ],
+    dependencies: ['clsx', 'tailwind-merge', 'react-icons'],
+    registryDependencies: ['datepicker'],
+  },
   table: {
     name: 'Table',
     files: [

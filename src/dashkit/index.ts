@@ -24,6 +24,7 @@ export * from './Combobox';
 export * from './CopyField';
 export * from './DateField';
 export * from './DatePicker';
+export * from './DateRangePicker';
 export * from './Divider';
 export * from './Dock';
 export * from './Drawer';
