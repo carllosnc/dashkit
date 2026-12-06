@@ -3606,6 +3606,8 @@ bunx carllosnc/dashkit add date-range-picker
 
 Provide `presets` for quick dashboard windows or allow free-form range selection across two months.
 
+
+
 ```tsx
 <DateRangePicker
   label="Reporting Period"
@@ -3619,6 +3621,8 @@ Provide `presets` for quick dashboard windows or allow free-form range selection
 
 Set `numberOfMonths={1}` for compact forms and restrict selectable dates with `minDate` and `maxDate`.
 
+
+
 ```tsx
 <DateRangePicker
   label="Billing Cycle"
@@ -3629,6 +3633,7 @@ Set `numberOfMonths={1}` for compact forms and restrict selectable dates with `m
 ```
 
 ### Props
+
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
