@@ -26,6 +26,7 @@ import { ButtonGroup, ButtonGroupItem } from '../../dashkit/ButtonGroup/ButtonGr
 import { Select } from '../../dashkit/Select/Select';
 import { Combobox } from '../../dashkit/Combobox/Combobox';
 import { DatePicker } from '../../dashkit/DatePicker/DatePicker';
+import { DateRangePicker, createDefaultDateRangePresets } from '../../dashkit/DateRangePicker';
 import { DateField } from '../../dashkit/DateField/DateField';
 import { Slider } from '../../dashkit/Slider/Slider';
 import { Spinner } from '../../dashkit/Spinner/Spinner';
@@ -567,6 +568,11 @@ export const AllComponentsExample = () => {
               disabled 
               placeholder="Not selectable"
               description="This date field is currently archived."
+            />
+            <DateRangePicker
+              label="Reporting Period"
+              presets={createDefaultDateRangePresets()}
+              description="Select a date range or quick preset."
             />
           </CardContent>
         </Card>

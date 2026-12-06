@@ -1,0 +1,125 @@
+import { DateRangePicker } from '../dashkit/DateRangePicker/DateRangePicker';
+import { createDefaultDateRangePresets } from '../dashkit/DateRangePicker/useDateRangePicker';
+
+# Date Range Picker
+
+A calendar popover for selecting a start and end date range with optional dashboard presets, min/max bounds, and single or dual month views.
+
+## Import
+
+```tsx
+import { DateRangePicker, createDefaultDateRangePresets } from '@/dashkit/DateRangePicker'
+```
+
+## Installation
+
+```bash
+bunx carllosnc/dashkit add date-range-picker
+```
+
+## Basic Usage
+
+Provide `presets` for quick dashboard windows or allow free-form range selection across two months.
+
+<Preview>
+  <div className="max-w-sm w-full">
+    <DateRangePicker
+      label="Reporting Period"
+      presets={createDefaultDateRangePresets()}
+      description="Filter analytics and billing metrics by date range."
+    />
+  </div>
+</Preview>
+
+```tsx
+<DateRangePicker
+  label="Reporting Period"
+  value={range}
+  onChange={setRange}
+  presets={createDefaultDateRangePresets()}
+/>
+```
+
+## Single Month & Bounds
+
+Set `numberOfMonths={1}` for compact forms and restrict selectable dates with `minDate` and `maxDate`.
+
+<Preview>
+  <div className="max-w-sm w-full">
+    <DateRangePicker
+      label="Billing Cycle"
+      numberOfMonths={1}
+      placeholder="Choose billing dates"
+    />
+  </div>
+</Preview>
+
+```tsx
+<DateRangePicker
+  label="Billing Cycle"
+  numberOfMonths={1}
+  minDate={minDate}
+  maxDate={maxDate}
+/>
+```
+
+## Props
+
+<PropertyDoc
+  properties={[
+    {
+      prop: 'value',
+      type: '{ from: Date | null; to: Date | null }',
+      defaultValue: '—',
+      description: 'Controlled selected date range.'
+    },
+    {
+      prop: 'defaultValue',
+      type: '{ from: Date | null; to: Date | null }',
+      defaultValue: '{ from: null, to: null }',
+      description: 'Initial range for uncontrolled usage.'
+    },
+    {
+      prop: 'onChange',
+      type: '(range: DateRange) => void',
+      defaultValue: '—',
+      description: 'Callback invoked when the start or end date changes.'
+    },
+    {
+      prop: 'presets',
+      type: 'DateRangePreset[]',
+      defaultValue: '—',
+      description: 'Optional list of quick preset ranges displayed alongside the calendar.'
+    },
+    {
+      prop: 'numberOfMonths',
+      type: '1 | 2',
+      defaultValue: '2',
+      description: 'Number of calendar months displayed side-by-side.'
+    },
+    {
+      prop: 'minDate',
+      type: 'Date',
+      defaultValue: '—',
+      description: 'Earliest selectable date.'
+    },
+    {
+      prop: 'maxDate',
+      type: 'Date',
+      defaultValue: '—',
+      description: 'Latest selectable date.'
+    },
+    {
+      prop: 'locale',
+      type: 'string',
+      defaultValue: "'en-US'",
+      description: 'BCP 47 locale tag used to format the trigger range.'
+    },
+    {
+      prop: 'disabled',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Disables the trigger button and prevents opening the popover.'
+    }
+  ]}
+/>

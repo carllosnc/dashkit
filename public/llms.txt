@@ -97,7 +97,7 @@ Apply on `<html>`, `<body>`, or any scoped container `<div>`:
 
 ## Component Catalog
 
-Complete list of 66 production-ready components. For full API signatures, props tables, and code snippets, see [llms-full.txt](llms-full.txt).
+Complete list of 67 production-ready components. For full API signatures, props tables, and code snippets, see [llms-full.txt](llms-full.txt).
 
 ### Layout & Containers
 
@@ -136,6 +136,7 @@ Complete list of 66 production-ready components. For full API signatures, props 
 - [Slider](llms-full.txt#slider): A premium, interactive slider component for selecting a value from a range, featuring smooth animations and real-time feedback.
 - [DateField](llms-full.txt#datefield): A premium, HeroUI-inspired input component for entering and editing date values with individual segments for Day, Month, and Year.
 - [DatePicker](llms-full.txt#datepicker): A minimal, animated date selection component built with native React and Framer Motion. Ideal for dashboards and forms that require single date selection with a premium look.
+- [DateRangePicker](llms-full.txt#daterangepicker): A calendar popover for selecting a start and end date range with optional dashboard presets, min/max bounds, and single or dual month views.
 - [OtpInput](llms-full.txt#otpinput): A premium input component optimized for One-Time Passwords, featuring automatic focus shifting, digit masking, and full paste support.
 - [ColorPicker](llms-full.txt#colorpicker): A premium color picker component that allows users to select from a curated list of presets or provide a custom hex value.
 - [CopyField](llms-full.txt#copyfield): A specialized input component designed for displaying read-only text that needs to be copied to the clipboard, such as invite links, API keys, or referral codes.
