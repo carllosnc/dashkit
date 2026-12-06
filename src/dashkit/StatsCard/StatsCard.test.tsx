@@ -34,7 +34,9 @@ describe('StatsCard', () => {
       />
     );
     expect(screen.getByText('Average this quarter')).toBeInTheDocument();
-    expect(screen.getByTestId('stats-icon')).toBeInTheDocument();
+    const iconEl = screen.getByTestId('stats-icon');
+    expect(iconEl).toBeInTheDocument();
+    expect(iconEl.parentElement).toHaveClass('flex', 'items-center');
   });
 
   it('renders chart sparkline with smooth cubic bezier path and non-scaling stroke', () => {

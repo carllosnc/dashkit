@@ -192,7 +192,7 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
             </>
           )}
         </div>
-        {icon && <div className="text-muted-foreground shrink-0">{icon}</div>}
+        {icon && <div className="text-muted-foreground shrink-0 flex items-center">{icon}</div>}
       </div>
 
       {description && (
