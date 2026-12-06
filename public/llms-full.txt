@@ -6438,6 +6438,8 @@ bunx carllosnc/dashkit add code
 
 Provide `code` and a `language` (`ts`, `tsx`, `html`, `json`, `bash`, `css`) for automatic syntax highlighting.
 
+
+
 ```tsx
 <Code
   title="analytics.ts"
@@ -6449,6 +6451,8 @@ Provide `code` and a `language` (`ts`, `tsx`, `html`, `json`, `bash`, `css`) for
 ### Line Numbers, Highlighting & Wrap
 
 Enable `showLineNumbers`, emphasize specific lines with `highlightLines`, and wrap long lines with `wrap`.
+
+
 
 ```tsx
 <Code
@@ -6462,6 +6466,7 @@ Enable `showLineNumbers`, emphasize specific lines with `highlightLines`, and wr
 ```
 
 ### Props
+
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
