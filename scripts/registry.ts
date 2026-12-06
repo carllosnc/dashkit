@@ -123,6 +123,16 @@ export const registry: Record<string, ComponentConfig> = {
     ],
     dependencies: ['clsx', 'tailwind-merge', 'class-variance-authority'],
   },
+  code: {
+    name: 'Code',
+    files: [
+      'src/dashkit/Code/Code.tsx',
+      'src/dashkit/Code/highlight.ts',
+      'src/dashkit/Code/Code.test.tsx',
+      'src/dashkit/Code/index.ts'
+    ],
+    dependencies: ['clsx', 'tailwind-merge', 'react-icons'],
+  },
   'code-block': {
     name: 'CodeBlock',
     files: [

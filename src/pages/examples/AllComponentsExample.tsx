@@ -14,6 +14,7 @@ import { CircularProgress } from '../../dashkit/CircularProgress/CircularProgres
 import { Avatar, AvatarGroup } from '../../dashkit/Avatar';
 import { Input } from '../../dashkit/Input/Input';
 import { CopyField } from '../../dashkit/CopyField/CopyField';
+import { Code } from '../../dashkit/Code/Code';
 import { CodeBlock } from '../../dashkit/CodeBlock/CodeBlock';
 import { BarList } from '../../dashkit/BarList/BarList';
 import { ListTile } from '../../dashkit/ListTile/ListTile';
@@ -1810,6 +1811,21 @@ export const AllComponentsExample = () => {
               description="This permanently removes all events and API keys."
               confirmLabel="Delete project"
               onConfirm={() => setIsAlertDialogOpen(false)}
+            />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Code</CardTitle>
+            <CardDescription>Syntax-highlighted code snippets with light/dark tokens, line numbers, and copy action.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Code
+              title="greet.ts"
+              language="ts"
+              showLineNumbers
+              code={'const greeting = "Hello Dashkit";\nconsole.log(greeting);'}
             />
           </CardContent>
         </Card>
