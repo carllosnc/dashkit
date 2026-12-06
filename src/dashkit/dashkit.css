@@ -236,7 +236,7 @@
   --ds-accent: var(--color-ds-800);
   --ds-accent-fg: var(--color-ds-50);
 
-  --ds-danger: var(--color-ds-danger-500);
+  --ds-danger: color-mix(in oklch, var(--color-ds-danger-500) 82%, var(--color-ds-900));
   --ds-danger-fg: var(--color-white);
   --ds-success: var(--color-ds-success-500);
   --ds-success-fg: var(--color-white);
