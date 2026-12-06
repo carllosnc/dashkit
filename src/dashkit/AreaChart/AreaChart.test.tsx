@@ -134,4 +134,23 @@ describe('AreaChart', () => {
     expect(linePath).not.toHaveAttribute('pathLength');
     expect(linePath).not.toHaveAttribute('stroke-dasharray');
   });
+
+  it('positions Y-axis tick labels at exact gridline percentages', () => {
+    render(
+      <AreaChart
+        data={[{ label: 'A', value: 0 }, { label: 'B', value: 100 }]}
+        series={testSeries}
+        showYAxis
+        valueFormatter={(v) => `${v}`}
+        animate={false}
+      />
+    );
+    const maxTick = screen.getByText('110');
+    const midTick = screen.getByText('55');
+    const zeroTick = screen.getByText('0');
+    expect(maxTick).toHaveStyle({ top: '0%' });
+    expect(midTick).toHaveStyle({ top: '50%' });
+    expect(zeroTick).toHaveStyle({ top: '100%' });
+    expect(maxTick).toHaveClass('-translate-y-1/2');
+  });
 });
