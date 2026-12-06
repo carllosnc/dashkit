@@ -59,6 +59,53 @@ const STATUS_COLORS: Record<'success' | 'danger' | 'warning' | 'info' | 'neutral
   neutral: 'text-muted-foreground',
 };
 
+const SPARKLINE_WIDTH = 100;
+const SPARKLINE_HEIGHT = 40;
+const SPARKLINE_PADDING_Y = 4;
+
+function buildSparklinePath(data: number[]): string {
+  if (data.length === 0) return '';
+
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const range = max - min || 1;
+  const innerHeight = SPARKLINE_HEIGHT - SPARKLINE_PADDING_Y * 2;
+
+  const points = data.map((val, i) => ({
+    x: data.length > 1 ? (i / (data.length - 1)) * SPARKLINE_WIDTH : SPARKLINE_WIDTH / 2,
+    y: SPARKLINE_PADDING_Y + innerHeight - ((val - min) / range) * innerHeight,
+  }));
+
+  const first = points[0];
+  if (!first) return '';
+  if (points.length === 1) {
+    return `M 0 ${first.y} L ${SPARKLINE_WIDTH} ${first.y}`;
+  }
+  if (points.length === 2) {
+    const second = points[1]!;
+    return `M ${first.x} ${first.y} L ${second.x} ${second.y}`;
+  }
+
+  const clampY = (y: number) =>
+    Math.max(SPARKLINE_PADDING_Y, Math.min(SPARKLINE_HEIGHT - SPARKLINE_PADDING_Y, y));
+
+  let path = `M ${first.x} ${first.y}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[Math.max(0, i - 1)]!;
+    const p1 = points[i]!;
+    const p2 = points[i + 1]!;
+    const p3 = points[Math.min(points.length - 1, i + 2)]!;
+
+    const cp1x = p1.x + (p2.x - p0.x) / 6;
+    const cp1y = clampY(p1.y + (p2.y - p0.y) / 6);
+    const cp2x = p2.x - (p3.x - p1.x) / 6;
+    const cp2y = clampY(p2.y - (p3.y - p1.y) / 6);
+
+    path += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+  }
+  return path;
+}
+
 /**
  * Prop-driven (`title`, `value`, `trend`, `status`, `chart`) KPI metric card.
  *
@@ -94,20 +141,10 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
   const statusColor = STATUS_COLORS[status];
   const hasChartData = Boolean(chart && chart.data.length > 0);
 
-  const sparklinePoints = React.useMemo(() => {
-    if (!chart || !chart.data.length) return "";
-    const min = Math.min(...chart.data);
-    const max = Math.max(...chart.data);
-    const range = max - min || 1;
-    const width = 100;
-    const height = 40;
-
-    return chart.data.map((val, i) => {
-      const x = chart.data.length > 1 ? (i / (chart.data.length - 1)) * width : width / 2;
-      const y = height - ((val - min) / range) * height;
-      return `${i === 0 ? 'M' : 'L'} ${x} ${y}`;
-    }).join(' ');
-  }, [chart]);
+  const sparklinePath = React.useMemo(
+    () => (chart?.data.length ? buildSparklinePath(chart.data) : ''),
+    [chart]
+  );
 
   return (
     <Card
@@ -186,17 +223,18 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
               </linearGradient>
             </defs>
             <motion.path
-              d={`${sparklinePoints} L 100 40 L 0 40 Z`}
+              d={`${sparklinePath} L ${SPARKLINE_WIDTH} ${SPARKLINE_HEIGHT} L 0 ${SPARKLINE_HEIGHT} Z`}
               fill={`url(#${sparkGradId})`}
               initial={animate ? { opacity: 0 } : false}
               animate={{ opacity: 1 }}
               transition={{ duration: 1 }}
             />
             <motion.path
-              d={sparklinePoints}
+              d={sparklinePath}
               fill="none"
               stroke="currentColor"
-              strokeWidth="0.8"
+              strokeWidth="1.75"
+              vectorEffect="non-scaling-stroke"
               strokeLinecap="round"
               strokeLinejoin="round"
               initial={animate ? { pathLength: 0 } : false}

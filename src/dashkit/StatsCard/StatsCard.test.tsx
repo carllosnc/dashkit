@@ -37,7 +37,7 @@ describe('StatsCard', () => {
     expect(screen.getByTestId('stats-icon')).toBeInTheDocument();
   });
 
-  it('renders chart sparkline when data is provided', () => {
+  it('renders chart sparkline with smooth cubic bezier path and non-scaling stroke', () => {
     const { container } = render(
       <StatsCard
         title="Visits"
@@ -45,7 +45,14 @@ describe('StatsCard', () => {
         chart={{ data: [10, 20, 15, 30, 25, 40] }}
       />
     );
-    expect(container.querySelector('svg')).toBeInTheDocument();
+    const svg = container.querySelector('svg');
+    expect(svg).toBeInTheDocument();
+    const paths = svg?.querySelectorAll('path');
+    expect(paths?.length).toBe(2);
+    const strokePath = paths?.[1];
+    expect(strokePath).toHaveAttribute('vector-effect', 'non-scaling-stroke');
+    expect(strokePath).toHaveAttribute('stroke-width', '1.75');
+    expect(strokePath?.getAttribute('d')).toContain(' C ');
   });
 
   it('does not render invalid SVG path when chart.data is empty', () => {
