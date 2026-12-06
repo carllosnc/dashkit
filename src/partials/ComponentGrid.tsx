@@ -7,7 +7,7 @@ import {
   FiInbox, FiChevronRight, FiGrid, FiLayout, FiLoader, FiSliders, FiMoreHorizontal, FiCalendar, FiTable, FiUser, FiActivity,
   FiMonitor, FiMessageCircle, FiAlignLeft, FiEdit3, FiTrendingUp, FiTerminal, FiBarChart2, FiPieChart,
   FiPlusSquare, FiDroplet, FiClock, FiPlusCircle, FiCompass, FiChevronsRight, FiChevronsDown, FiChevronDown, FiTarget, FiCheck, FiCheckCircle, FiHelpCircle,
-  FiCopy, FiAlertCircle
+  FiCopy, FiAlertCircle, FiCode
 } from 'react-icons/fi';
 
 const components = [
@@ -30,6 +30,7 @@ const components = [
   { to: '/docs/checkbox', label: 'Checkbox', icon: <FiCheckSquare size={24} />, description: 'Multi-select input toggle.' },
   { to: '/docs/chip', label: 'Chip', icon: <FiTag size={24} />, description: 'Compact interactive elements.' },
   { to: '/docs/circular-progress', label: 'Circular Progress', icon: <FiDisc size={24} />, description: 'Round progress indicators.' },
+  { to: '/docs/code', label: 'Code', icon: <FiCode size={24} />, description: 'Syntax-highlighted code snippets with copy action.' },
   { to: '/docs/code-block', label: 'Code Block', icon: <FiTerminal size={24} />, description: 'Multi-line code snippets with copy action.' },
   { to: '/docs/color-picker', label: 'Color Picker', icon: <FiDroplet size={24} />, description: 'Standardized color selection.' },
   { to: '/docs/combobox', label: 'Combobox', icon: <FiSearch size={24} />, description: 'Select with search capability.' },

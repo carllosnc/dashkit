@@ -6481,6 +6481,75 @@ Click any row in the first card to toggle the active cross-filter state.
 | `emptyText` | `ReactNode` | `'No data available'` | Message rendered when data is empty. |
 
 
+## Code
+
+- Category: Data Display & Metrics
+- Slug: `code`
+- Installation: `bunx carllosnc/dashkit add code`
+- NPM Dependencies: `clsx`, `tailwind-merge`, `react-icons`
+
+A syntax-highlighted code viewer with light/dark semantic tokens, optional filename header, language badge, line numbers, word-wrap toggle, and copy-to-clipboard feedback.
+
+### Import
+
+```tsx
+import { Code } from '@/dashkit/Code'
+```
+
+### Installation
+
+```bash
+bunx carllosnc/dashkit add code
+```
+
+### Basic Usage
+
+Provide `code` and a `language` (`ts`, `tsx`, `html`, `json`, `bash`, `css`) for automatic syntax highlighting.
+
+
+
+```tsx
+<Code
+  title="analytics.ts"
+  language="ts"
+  code={`import { initAnalytics } from '@acme/sdk';\n\nconst analytics = initAnalytics({ retries: 3 });`}
+/>
+```
+
+### Line Numbers, Highlighting & Wrap
+
+Enable `showLineNumbers`, emphasize specific lines with `highlightLines`, and wrap long lines with `wrap`.
+
+
+
+```tsx
+<Code
+  title="webhook.json"
+  language="json"
+  showLineNumbers
+  highlightLines={[3, 4]}
+  wrap
+  code={payload}
+/>
+```
+
+### Props
+
+
+| Property | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `code` | `string` | - | Source code text to display and highlight. |
+| `children` | `string` | - | Alternative string children when code prop is omitted. |
+| `title` | `string` | - | Optional filename or label shown in the top header. |
+| `language` | `string` | - | Language used for syntax highlighting and badge display (ts, tsx, html, json, bash, css). |
+| `copyable` | `boolean` | `true` | Displays an integrated copy button with Copied! feedback. |
+| `showLineNumbers` | `boolean` | `false` | Renders non-selectable tabular line numbers in the left gutter. |
+| `wrap` | `boolean` | `false` | Wraps long lines instead of scrolling horizontally. |
+| `highlightLines` | `number[]` | - | 1-based line numbers to emphasize with a subtle background tint. |
+| `maxHeight` | `number \| string` | - | Optional maximum height before enabling vertical scrolling. |
+| `onCopy` | `(code: string) => void` | - | Callback invoked after copying the snippet. |
+
+
 ## CodeBlock
 
 - Category: Data Display & Metrics

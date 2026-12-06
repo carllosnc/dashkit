@@ -7,7 +7,7 @@ import {
   FiInbox, FiChevronRight, FiGrid, FiLayout, FiLoader, FiSliders, FiMoreHorizontal, FiCalendar, FiTable, FiUser, FiActivity,
   FiMonitor, FiMessageCircle, FiAlignLeft, FiEdit3, FiTrendingUp, FiSettings, FiTerminal,
   FiPlusSquare, FiDroplet, FiClock, FiPlusCircle, FiCompass, FiChevronsRight, FiChevronsDown, FiChevronDown, FiTarget, FiCheck, FiCheckCircle, FiHelpCircle,
-  FiCopy, FiCpu, FiArrowLeft, FiArrowRight, FiAlertCircle
+  FiCopy, FiCpu, FiArrowLeft, FiArrowRight, FiAlertCircle, FiCode
 } from 'react-icons/fi';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -46,6 +46,7 @@ const navItems: SidebarSection[] = [
       { to: '/docs/checkbox', label: 'Checkbox', icon: <FiCheckSquare size={16} /> },
       { to: '/docs/chip', label: 'Chip', icon: <FiTag size={16} /> },
       { to: '/docs/circular-progress', label: 'Circular Progress', icon: <FiDisc size={16} /> },
+      { to: '/docs/code', label: 'Code', icon: <FiCode size={16} /> },
       { to: '/docs/code-block', label: 'Code Block', icon: <FiTerminal size={16} /> },
       { to: '/docs/color-picker', label: 'Color Picker', icon: <FiDroplet size={16} /> },
       { to: '/docs/combobox', label: 'Combobox', icon: <FiSearch size={16} /> },

@@ -65,6 +65,7 @@ export const FloatActionMenuDocs = lazy(() => import('./pages/float-action-menu.
 export const SystemLogsDocs = lazy(() => import('./pages/system-logs.mdx'))
 export const DateFieldDocs = lazy(() => import('./pages/date-field.mdx'))
 export const ColorPickerDocs = lazy(() => import('./pages/color-picker.mdx'))
+export const CodeDocs = lazy(() => import('./pages/code.mdx'))
 export const CodeBlockDocs = lazy(() => import('./pages/code-block.mdx'))
 export const CopyFieldDocs = lazy(() => import('./pages/copy-field.mdx'))
 export const NavigationMenuDocs = lazy(() => import('./pages/navigation-menu.mdx'))

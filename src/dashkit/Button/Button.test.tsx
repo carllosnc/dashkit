@@ -76,4 +76,35 @@ describe('Button', () => {
     expect(link).not.toHaveAttribute('href');
     expect(link).toHaveAttribute('tabindex', '-1');
   });
+
+  it('applies softened dark-mode danger classes on outlined, soft, and ghost variants', () => {
+    const { rerender } = render(
+      <Button variant="outlined" color="danger">
+        Delete
+      </Button>
+    );
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass(
+      'dark:border-ds-danger-400/45',
+      'dark:text-ds-danger-300'
+    );
+
+    rerender(
+      <Button variant="soft" color="danger">
+        Delete
+      </Button>
+    );
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass(
+      'dark:bg-ds-danger-500/15',
+      'dark:text-ds-danger-300'
+    );
+
+    rerender(
+      <Button variant="ghost" color="danger">
+        Delete
+      </Button>
+    );
+    expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass(
+      'dark:text-ds-danger-300'
+    );
+  });
 });

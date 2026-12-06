@@ -1,0 +1,130 @@
+import { Code } from '../dashkit/Code/Code';
+
+# Code
+
+A syntax-highlighted code viewer with light/dark semantic tokens, optional filename header, language badge, line numbers, word-wrap toggle, and copy-to-clipboard feedback.
+
+## Import
+
+```tsx
+import { Code } from '@/dashkit/Code'
+```
+
+## Installation
+
+```bash
+bunx carllosnc/dashkit add code
+```
+
+## Basic Usage
+
+Provide `code` and a `language` (`ts`, `tsx`, `html`, `json`, `bash`, `css`) for automatic syntax highlighting.
+
+<Preview>
+  <Code
+    title="analytics.ts"
+    language="ts"
+    code={`import { initAnalytics } from '@acme/sdk';\n\n// Initialize client\nconst analytics = initAnalytics({\n  projectKey: 'pk_live_9f82a1c0',\n  retries: 3,\n});\n\nanalytics.track('checkout_completed', { amount: 4900 });`}
+  />
+</Preview>
+
+```tsx
+<Code
+  title="analytics.ts"
+  language="ts"
+  code={`import { initAnalytics } from '@acme/sdk';\n\nconst analytics = initAnalytics({ retries: 3 });`}
+/>
+```
+
+## Line Numbers, Highlighting & Wrap
+
+Enable `showLineNumbers`, emphasize specific lines with `highlightLines`, and wrap long lines with `wrap`.
+
+<Preview>
+  <Code
+    title="webhook.json"
+    language="json"
+    showLineNumbers
+    highlightLines={[3, 4]}
+    wrap
+    code={`{\n  "id": "evt_01J9X4M2",\n  "type": "invoice.paid",\n  "amount": 4900,\n  "paid": true\n}`}
+  />
+</Preview>
+
+```tsx
+<Code
+  title="webhook.json"
+  language="json"
+  showLineNumbers
+  highlightLines={[3, 4]}
+  wrap
+  code={payload}
+/>
+```
+
+## Props
+
+<PropertyDoc
+  properties={[
+    {
+      prop: 'code',
+      type: 'string',
+      defaultValue: '—',
+      description: 'Source code text to display and highlight.'
+    },
+    {
+      prop: 'children',
+      type: 'string',
+      defaultValue: '—',
+      description: 'Alternative string children when code prop is omitted.'
+    },
+    {
+      prop: 'title',
+      type: 'string',
+      defaultValue: '—',
+      description: 'Optional filename or label shown in the top header.'
+    },
+    {
+      prop: 'language',
+      type: 'string',
+      defaultValue: '—',
+      description: 'Language used for syntax highlighting and badge display (ts, tsx, html, json, bash, css).'
+    },
+    {
+      prop: 'copyable',
+      type: 'boolean',
+      defaultValue: 'true',
+      description: 'Displays an integrated copy button with Copied! feedback.'
+    },
+    {
+      prop: 'showLineNumbers',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Renders non-selectable tabular line numbers in the left gutter.'
+    },
+    {
+      prop: 'wrap',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Wraps long lines instead of scrolling horizontally.'
+    },
+    {
+      prop: 'highlightLines',
+      type: 'number[]',
+      defaultValue: '—',
+      description: '1-based line numbers to emphasize with a subtle background tint.'
+    },
+    {
+      prop: 'maxHeight',
+      type: 'number | string',
+      defaultValue: '—',
+      description: 'Optional maximum height before enabling vertical scrolling.'
+    },
+    {
+      prop: 'onCopy',
+      type: '(code: string) => void',
+      defaultValue: '—',
+      description: 'Callback invoked after copying the snippet.'
+    }
+  ]}
+/>

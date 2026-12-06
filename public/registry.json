@@ -1,6 +1,6 @@
 {
   "name": "Dashkit UI Registry",
-  "totalComponents": 67,
+  "totalComponents": 68,
   "components": {
     "accordion": {
       "slug": "accordion",
@@ -479,6 +479,33 @@
       ],
       "propsDefinitions": [
         "export interface CircularProgressProps extends Omit<React.ComponentPropsWithoutRef<'div'>, 'color'> {\r\n  value: number;\r\n  /** @default 'md' */\r\n  size?: CircularProgressSize;\r\n  strokeWidth?: number;\r\n  /** @default 'primary' */\r\n  color?: CircularProgressColor;\r\n  /** @default 'solid' */\r\n  variant?: CircularProgressVariant;\r\n  /** @default false */\r\n  showValue?: boolean;\r\n  /** @default true */\r\n  showTrack?: boolean;\r\n  /** @default true */\r\n  roundCaps?: boolean;\r\n  trackColor?: string;\r\n}"
+      ]
+    },
+    "code": {
+      "slug": "code",
+      "name": "Code",
+      "category": "Data Display & Metrics",
+      "description": "A syntax-highlighted code viewer with light/dark semantic tokens, optional filename header, language badge, line numbers, word-wrap toggle, and copy-to-clipboard feedback.",
+      "installCommand": "bunx carllosnc/dashkit add code",
+      "files": [
+        "src/dashkit/Code/Code.tsx",
+        "src/dashkit/Code/highlight.ts",
+        "src/dashkit/Code/index.ts"
+      ],
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "react-icons"
+      ],
+      "registryDependencies": [],
+      "exports": [
+        "Hello",
+        "Code",
+        "CODE_TOKEN_CLASSES",
+        "highlightCode"
+      ],
+      "propsDefinitions": [
+        "export interface CodeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCopy' | 'children'> {\r\n  /** Source code string to display and highlight. */\r\n  code?: string;\r\n  /** Alternative string children when `code` prop is omitted. */\r\n  children?: string;\r\n  /** Optional header label or filename (e.g. `app.tsx` or `config.json`). */\r\n  title?: string;\r\n  /** Language used for syntax highlighting and badge display (e.g. `tsx`, `ts`, `html`, `json`, `bash`, `css`). */\r\n  language?: string;\r\n  /** Shows an integrated copy-to-clipboard button. @default true */\r\n  copyable?: boolean;\r\n  /** Displays line numbers along the left gutter. @default false */\r\n  showLineNumbers?: boolean;\r\n  /** Wraps long lines instead of scrolling horizontally. @default false */\r\n  wrap?: boolean;\r\n  /** Optional 1-based line numbers to emphasize with a subtle background tint. */\r\n  highlightLines?: number[];\r\n  /** Optional max height for scrollable code blocks (number in px or CSS length). */\r\n  maxHeight?: number | string;\r\n  /** Callback invoked after the code is copied to the clipboard. */\r\n  onCopy?: (code: string) => void;\r\n}\r\n\r\n/**\r\n * Syntax-highlighted code viewer with light/dark semantic tokens, optional copy action,\r\n * language badge, line numbers, and word-wrap / horizontal scroll support.\r\n *\r\n * @example\r\n * ```tsx\r\n * <Code\r\n *   title=\"Button.tsx\"\r\n *   language=\"tsx\"\r\n *   showLineNumbers\r\n *   code={`export function Hello() {\\n  return <span>Hello</span>;\\n}`}\r\n * />\r\n * ```\r\n */"
       ]
     },
     "code-block": {
