@@ -53,6 +53,28 @@ describe('StatsCard', () => {
     expect(strokePath).toHaveAttribute('vector-effect', 'non-scaling-stroke');
     expect(strokePath).toHaveAttribute('stroke-width', '1.75');
     expect(strokePath?.getAttribute('d')).toContain(' C ');
+    expect(strokePath).not.toHaveAttribute('pathLength');
+    expect(strokePath).not.toHaveAttribute('stroke-dasharray');
+    expect(svg?.querySelector('clipPath')).not.toBeInTheDocument();
+  });
+
+  it('animates sparkline stroke via clipPath instead of pathLength when animate is true', () => {
+    const { container } = render(
+      <StatsCard
+        title="Visits"
+        value={890}
+        animate
+        chart={{ data: [10, 20, 15, 30, 25, 40] }}
+      />
+    );
+    const svg = container.querySelector('svg');
+    const clipPath = svg?.querySelector('clipPath');
+    expect(clipPath).toBeInTheDocument();
+    const strokePath = svg?.querySelector('path[fill="none"]');
+    expect(strokePath).toBeInTheDocument();
+    expect(strokePath).toHaveAttribute('clip-path', `url(#${clipPath?.getAttribute('id')})`);
+    expect(strokePath).not.toHaveAttribute('pathLength');
+    expect(strokePath).not.toHaveAttribute('stroke-dasharray');
   });
 
   it('does not render invalid SVG path when chart.data is empty', () => {

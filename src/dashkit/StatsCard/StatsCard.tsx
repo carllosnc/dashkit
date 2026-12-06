@@ -135,6 +135,7 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
   ref
 ) {
   const sparkGradId = React.useId();
+  const sparkRevealId = `${sparkGradId}-reveal`;
   const TrendIcon = typeof trend === 'number' && trend < 0
     ? TrendingDownIcon
     : TrendingUpIcon;
@@ -217,6 +218,18 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
             preserveAspectRatio="none"
           >
             <defs>
+              {animate && (
+                <clipPath id={sparkRevealId}>
+                  <motion.rect
+                    x={-10}
+                    y={-10}
+                    height={SPARKLINE_HEIGHT + 20}
+                    initial={{ width: 0 }}
+                    animate={{ width: SPARKLINE_WIDTH + 20 }}
+                    transition={{ duration: 1.5, ease: 'easeInOut' }}
+                  />
+                </clipPath>
+              )}
               <linearGradient id={sparkGradId} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="currentColor" stopOpacity={0.2} />
                 <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
@@ -237,9 +250,10 @@ export const StatsCard = React.forwardRef<HTMLDivElement, StatsCardProps>(functi
               vectorEffect="non-scaling-stroke"
               strokeLinecap="round"
               strokeLinejoin="round"
-              initial={animate ? { pathLength: 0 } : false}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
+              clipPath={animate ? `url(#${sparkRevealId})` : undefined}
+              initial={animate ? { opacity: 0 } : false}
+              animate={animate ? { opacity: 1 } : undefined}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
             />
           </svg>
         </div>
