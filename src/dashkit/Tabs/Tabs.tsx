@@ -30,7 +30,7 @@ const tabsListVariants = cva('flex items-center', {
   variants: {
     variant: {
       line: 'w-full justify-start border-b border-border gap-6',
-      pills: 'inline-flex w-fit bg-secondary/80 dark:bg-muted p-0.5 ds-rounded-lg gap-0.5 border border-border/70 dark:border-border/40',
+      pills: 'inline-flex w-fit bg-secondary/80 dark:bg-muted p-0.5 ds-rounded-lg gap-0.5 border border-border dark:border-border/40',
     },
   },
   defaultVariants: {
@@ -235,7 +235,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
       {isActive && variant === 'pills' && (
         <motion.div
           layoutId={`active-tab-pill-${context.tabsId}`}
-          className="absolute inset-0 bg-card text-foreground shadow-xs ds-rounded-md z-0 border border-border/50"
+          className="absolute inset-0 bg-card text-foreground shadow-xs ds-rounded-md z-0 border border-border dark:border-border/50"
           transition={{
             type: 'spring',
             bounce: 0,

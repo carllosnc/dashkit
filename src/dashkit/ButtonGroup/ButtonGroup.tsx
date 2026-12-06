@@ -11,7 +11,7 @@ const buttonGroupVariants = cva(
   {
     variants: {
       variant: {
-        segmented: 'p-1 gap-0.5 bg-secondary/80 dark:bg-ds-900/90 border border-border/80 ds-border-width rounded-[10px]',
+        segmented: 'p-1 gap-0.5 bg-secondary/80 dark:bg-ds-900/90 border border-border ds-border-width rounded-[10px]',
         outline: 'ds-rounded overflow-hidden',
       },
       vertical: {
@@ -112,7 +112,7 @@ export const ButtonGroupItem = forwardRef<HTMLButtonElement, ButtonGroupItemProp
             ? [
                 'h-8 px-3.5 rounded-[6px]',
                 selected
-                  ? 'bg-card dark:bg-ds-800 text-foreground ring-1 ring-inset ring-black/5 dark:ring-white/10 shadow-xs z-10'
+                  ? 'bg-card dark:bg-ds-800 text-foreground ring-1 ring-inset ring-border dark:ring-white/10 shadow-xs z-10'
                   : 'bg-transparent text-muted-foreground hover:text-foreground hover:bg-foreground/[0.05]',
               ]
             : [

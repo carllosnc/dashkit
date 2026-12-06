@@ -23,7 +23,7 @@ describe('ButtonGroup', () => {
     );
 
     const group = container.firstChild as HTMLElement;
-    expect(group).toHaveClass('flex-row');
+    expect(group).toHaveClass('flex-row', 'border-border');
     expect(group).toHaveAttribute('data-variant', 'segmented');
   });
 
@@ -46,7 +46,7 @@ describe('ButtonGroup', () => {
       </ButtonGroup>
     );
     const button = screen.getByText('Selected');
-    expect(button).toHaveClass('bg-card');
+    expect(button).toHaveClass('bg-card', 'ring-border');
     expect(button).toHaveAttribute('aria-pressed', 'true');
   });
 });
