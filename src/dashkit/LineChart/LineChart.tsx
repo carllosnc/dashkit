@@ -1,6 +1,19 @@
 import * as React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../utils/cn';
+import {
+  DEFAULT_CHART_COLORS,
+  defaultChartFormatter,
+  formatTickValue,
+  getVisibleLabelIndices,
+  handleChartKeyDown,
+} from '../utils/chartMath';
+import {
+  ChartEmptyState,
+  ChartLegend,
+  ChartSkeleton,
+  ChartTooltip,
+} from '../utils/ChartPrimitives';
 import { buildLineChartPath, useLineChart } from './useLineChart';
 
 export interface LineChartSeries {
@@ -11,17 +24,7 @@ export interface LineChartSeries {
   strokeWidth?: number;
 }
 
-const DEFAULT_COLORS = [
-  'var(--color-chart-1)',
-  'var(--color-chart-2)',
-  'var(--color-chart-3)',
-  'var(--color-chart-4)',
-  'var(--color-chart-5)',
-];
-
-const defaultFormatter = (value: number) => value.toLocaleString();
-
-export interface LineChartProps extends React.ComponentPropsWithoutRef<'div'> {
+export interface LineChartProps extends Omit<React.ComponentPropsWithoutRef<'div'>, 'onSelect'> {
   data: Record<string, string | number>[];
   series: LineChartSeries[];
   /** Optional explicit height. When omitted, defaults to a 2.5:1 aspect ratio. */
@@ -46,8 +49,16 @@ export interface LineChartProps extends React.ComponentPropsWithoutRef<'div'> {
   labelKey?: string;
   /** Custom formatter for Y-axis ticks and tooltip values. */
   valueFormatter?: (value: number) => string;
+  /** Maximum number of X-axis labels displayed before evenly thinning ticks. @default 8 */
+  maxLabels?: number;
   /** Accessible label for the chart SVG. @default 'Line chart' */
   ariaLabel?: string;
+  /** Displays a loading skeleton instead of the chart. @default false */
+  loading?: boolean;
+  /** Optional content rendered when `data` is empty. */
+  emptyText?: React.ReactNode;
+  /** Fires when a data point is clicked or selected via keyboard. */
+  onSelect?: (item: Record<string, string | number>, index: number) => void;
 }
 
 /**
@@ -77,8 +88,12 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
     showYAxis = false,
     showLegend = false,
     labelKey = 'label',
-    valueFormatter = defaultFormatter,
+    valueFormatter = defaultChartFormatter,
+    maxLabels = 8,
     ariaLabel = 'Line chart',
+    loading = false,
+    emptyText,
+    onSelect,
     ...props
   },
   ref
@@ -86,12 +101,13 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
   const chartId = React.useId().replace(/:/g, '');
   const validSeries = React.useMemo(() => series.map((s, i) => ({
     ...s,
-    color: s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length],
+    color: s.color || DEFAULT_CHART_COLORS[i % DEFAULT_CHART_COLORS.length],
     strokeWidth: s.strokeWidth ?? 2.5,
   })), [series]);
 
   const {
     chartRef,
+    tooltipRef,
     hoveredIndex,
     setHoveredIndex,
     tooltipPos,
@@ -99,12 +115,30 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
     handleMouseMove,
     handleTouchMove,
     isNearTop,
+    minVal,
     maxVal,
     width,
     svgHeight
   } = useLineChart({ data, series: validSeries });
 
-  if (!data || data.length === 0 || !series || series.length === 0) return null;
+  if (loading) {
+    return <ChartSkeleton slot="line-chart" height={height} className={className} style={style} />;
+  }
+
+  if (!data || data.length === 0 || !series || series.length === 0) {
+    if (emptyText !== undefined) {
+      return (
+        <ChartEmptyState
+          slot="line-chart"
+          height={height}
+          emptyText={emptyText}
+          className={className}
+          style={style}
+        />
+      );
+    }
+    return null;
+  }
 
   const hoveredItem = hoveredIndex !== null ? data[hoveredIndex] : undefined;
   const hoverLineX =
@@ -114,6 +148,8 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
         : (hoveredIndex / (data.length - 1)) * width
       : 0;
   const yTicks = [1, 0.75, 0.5, 0.25, 0];
+  const valueRange = maxVal - minVal || 1;
+  const visibleLabelIndices = getVisibleLabelIndices(data.length, maxLabels);
 
   return (
     <div
@@ -139,14 +175,17 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
       >
         {showYAxis && (
           <div className="flex flex-col justify-between pr-3 py-0.5 shrink-0 select-none text-right">
-            {yTicks.map((ratio) => (
-              <span
-                key={ratio}
-                className="text-[10px] font-medium tabular-nums text-muted-foreground leading-none"
-              >
-                {valueFormatter(Math.round(maxVal * ratio))}
-              </span>
-            ))}
+            {yTicks.map((ratio) => {
+              const tickVal = formatTickValue(minVal + valueRange * ratio, valueRange);
+              return (
+                <span
+                  key={ratio}
+                  className="text-[10px] font-medium tabular-nums text-muted-foreground leading-none"
+                >
+                  {valueFormatter(tickVal)}
+                </span>
+              );
+            })}
           </div>
         )}
 
@@ -155,13 +194,31 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
             ref={chartRef}
             role="img"
             aria-label={ariaLabel}
+            tabIndex={0}
             viewBox={`0 0 ${width} ${svgHeight}`}
             preserveAspectRatio="none"
-            className="w-full h-full block overflow-visible"
+            className="w-full h-full block overflow-visible outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-sm"
             onMouseMove={handleMouseMove}
             onMouseLeave={() => setHoveredIndex(null)}
             onTouchMove={handleTouchMove}
             onTouchEnd={() => setHoveredIndex(null)}
+            onKeyDown={(e) =>
+              handleChartKeyDown(
+                e,
+                data.length,
+                hoveredIndex,
+                setHoveredIndex,
+                onSelect ? (idx) => data[idx] && onSelect(data[idx], idx) : undefined
+              )
+            }
+            onClick={
+              onSelect && hoveredIndex !== null
+                ? () => {
+                    const item = data[hoveredIndex];
+                    if (item) onSelect(item, hoveredIndex);
+                  }
+                : undefined
+            }
           >
             {animate && (
               <defs>
@@ -261,80 +318,44 @@ export const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(functi
           )}
 
           {showTooltip && hoveredItem && (
-            <div
-              className={cn(
-                'absolute z-50 pointer-events-none transform -translate-x-1/2 bg-popover text-popover-fg ds-rounded border border-border p-3 shadow-xl backdrop-blur-sm flex flex-col gap-2 min-w-[140px] transition-transform duration-200',
-                isNearTop ? 'translate-y-4' : '-translate-y-full -mt-12'
-              )}
-              style={{
-                left: tooltipPos.x,
-                top: tooltipPos.y
-              }}
-            >
-              <div className="flex border-b border-border pb-1 mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                  {hoveredItem[labelKey] ?? hoveredItem.label}
-                </span>
-              </div>
-              {validSeries.map(s => (
-                <div key={s.key} className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <div className="size-2 rounded-full" style={{ backgroundColor: s.color }} />
-                    <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{s.label}</span>
-                  </div>
-                  <span className="text-xs font-bold tabular-nums text-foreground">
-                    {valueFormatter(Number(hoveredItem[s.key]) || 0)}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <ChartTooltip
+              tooltipRef={tooltipRef}
+              title={hoveredItem[labelKey] ?? hoveredItem.label}
+              items={validSeries.map((s) => ({
+                key: s.key,
+                label: s.label,
+                color: s.color,
+                value: Number(hoveredItem[s.key]) || 0,
+              }))}
+              pos={tooltipPos}
+              isNearTop={isNearTop}
+              valueFormatter={valueFormatter}
+            />
           )}
         </div>
       </div>
 
       {showLabels && (
         <div className={cn('flex justify-between gap-2 mt-4 shrink-0 overflow-hidden', showYAxis && 'pl-10')}>
-          {(() => {
-            const maxVisible = 8;
-            const indices =
-              data.length <= maxVisible
-                ? data.map((_, i) => i)
-                : Array.from(
-                    new Set(
-                      Array.from({ length: maxVisible }, (_, i) =>
-                        Math.round((i * (data.length - 1)) / (maxVisible - 1))
-                      )
-                    )
-                  );
-            return indices.map((idx) => {
-              const d = data[idx];
-              if (!d) return null;
-              return (
-                <span
-                  key={idx}
-                  className={cn(
-                    'text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors whitespace-nowrap',
-                    hoveredIndex === idx && 'text-foreground'
-                  )}
-                >
-                  {d[labelKey] ?? d.label}
-                </span>
-              );
-            });
-          })()}
+          {visibleLabelIndices.map((idx) => {
+            const d = data[idx];
+            if (!d) return null;
+            return (
+              <span
+                key={idx}
+                className={cn(
+                  'text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors whitespace-nowrap',
+                  hoveredIndex === idx && 'text-foreground'
+                )}
+              >
+                {d[labelKey] ?? d.label}
+              </span>
+            );
+          })}
         </div>
       )}
 
-      {showLegend && (
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-3 shrink-0">
-          {validSeries.map((s) => (
-            <div key={s.key} className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
-              <span className="text-xs font-medium text-muted-foreground">{s.label}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      {showLegend && <ChartLegend items={validSeries} shape="circle" />}
     </div>
   );
 });
