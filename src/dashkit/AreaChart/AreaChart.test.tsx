@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
 import { AreaChart } from './AreaChart';
 
 const testData = [
@@ -152,5 +152,24 @@ describe('AreaChart', () => {
     expect(midTick).toHaveStyle({ top: '50%' });
     expect(zeroTick).toHaveStyle({ top: '100%' });
     expect(maxTick).toHaveClass('-translate-y-1/2');
+  });
+
+  it('renders loading and emptyText states and supports keyboard navigation + onSelect', () => {
+    const { container: loadContainer } = render(
+      <AreaChart data={testData} series={testSeries} loading />
+    );
+    expect(loadContainer.querySelector('[data-loading="true"]')).toBeInTheDocument();
+
+    render(<AreaChart data={[]} series={testSeries} emptyText="No metrics" />);
+    expect(screen.getByText('No metrics')).toBeInTheDocument();
+
+    const onSelect = vi.fn();
+    const { container } = render(
+      <AreaChart data={testData} series={testSeries} onSelect={onSelect} animate={false} />
+    );
+    const svg = container.querySelector('svg')!;
+    fireEvent.keyDown(svg, { key: 'ArrowRight' });
+    fireEvent.keyDown(svg, { key: 'Enter' });
+    expect(onSelect).toHaveBeenCalledWith(testData[0], 0);
   });
 });
