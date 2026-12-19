@@ -2,6 +2,15 @@ import * as React from 'react';
 import { useId, Fragment } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../utils/cn';
+import {
+  DEFAULT_CHART_COLORS,
+  defaultChartFormatter,
+  handleChartKeyDown,
+} from '../utils/chartMath';
+import {
+  ChartEmptyState,
+  ChartSkeleton,
+} from '../utils/ChartPrimitives';
 import { usePieChart } from './usePieChart';
 
 export type PieChartTexture = 'none' | 'striped' | 'dots' | 'grid' | 'gradient';
@@ -13,17 +22,7 @@ export interface PieChartDataItem {
   texture?: PieChartTexture;
 }
 
-const DEFAULT_COLORS = [
-  'var(--color-chart-1)',
-  'var(--color-chart-2)',
-  'var(--color-chart-3)',
-  'var(--color-chart-4)',
-  'var(--color-chart-5)',
-];
-
-const defaultFormatter = (value: number) => value.toLocaleString();
-
-export interface PieChartProps extends React.ComponentPropsWithoutRef<'div'> {
+export interface PieChartProps extends Omit<React.ComponentPropsWithoutRef<'div'>, 'onSelect'> {
   data: PieChartDataItem[];
   /** @default 0 */
   innerRadius?: number;
@@ -39,6 +38,12 @@ export interface PieChartProps extends React.ComponentPropsWithoutRef<'div'> {
   valueFormatter?: (value: number) => string;
   /** Accessible label for the chart SVG. @default 'Pie chart' */
   ariaLabel?: string;
+  /** Displays a loading skeleton instead of the chart. @default false */
+  loading?: boolean;
+  /** Optional content rendered when `data` is empty. */
+  emptyText?: React.ReactNode;
+  /** Fires when a slice is clicked or selected via keyboard. */
+  onSelect?: (item: PieChartDataItem, index: number) => void;
 }
 
 /**
@@ -58,8 +63,11 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(function
     showTooltip = true,
     animate = true,
     texture = 'none',
-    valueFormatter = defaultFormatter,
+    valueFormatter = defaultChartFormatter,
     ariaLabel = 'Pie chart',
+    loading = false,
+    emptyText,
+    onSelect,
     ...props
   },
   ref
@@ -67,7 +75,7 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(function
   const chartId = useId().replace(/[^a-zA-Z0-9-_]/g, '');
   const validData = React.useMemo(() => data.map((d, i) => ({
     ...d,
-    color: d.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length],
+    color: d.color || DEFAULT_CHART_COLORS[i % DEFAULT_CHART_COLORS.length],
     texture: d.texture || texture,
   })), [data, texture]);
 
@@ -76,6 +84,7 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(function
     setHoveredIndex,
     tooltipPos,
     containerRef,
+    tooltipRef,
     slices,
     handleMouseMove,
     handleTouchMove,
@@ -86,7 +95,16 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(function
     center
   } = usePieChart({ data: validData, innerRadius, showTooltip });
 
-  if (!data || data.length === 0) return null;
+  if (loading) {
+    return <ChartSkeleton slot="pie-chart" className={className} />;
+  }
+
+  if (!data || data.length === 0) {
+    if (emptyText !== undefined) {
+      return <ChartEmptyState slot="pie-chart" emptyText={emptyText} className={className} />;
+    }
+    return null;
+  }
 
   const hoveredItem = hoveredIndex !== null ? validData[hoveredIndex] : undefined;
   const hoveredPercent =
@@ -103,10 +121,20 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(function
         <svg
           role="img"
           aria-label={ariaLabel}
+          tabIndex={0}
           viewBox={`0 0 ${size} ${size}`}
-          className="w-full h-full overflow-visible"
+          className="w-full h-full overflow-visible outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-full"
           onMouseLeave={() => setHoveredIndex(null)}
           onTouchEnd={() => setHoveredIndex(null)}
+          onKeyDown={(e) =>
+            handleChartKeyDown(
+              e,
+              validData.length,
+              hoveredIndex,
+              setHoveredIndex,
+              onSelect ? (idx) => data[idx] && onSelect(data[idx], idx) : undefined
+            )
+          }
         >
           <defs>
             <pattern
@@ -205,6 +233,7 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(function
                   }}
                   onMouseMove={(e) => handleMouseMove(e, i)}
                   onTouchMove={(e) => handleTouchMove(e, i)}
+                  onClick={onSelect ? () => data[i] && onSelect(data[i], i) : undefined}
                 />
                 {sliceTexture && sliceTexture !== 'none' && (
                   <motion.path
@@ -234,6 +263,7 @@ export const PieChart = React.forwardRef<HTMLDivElement, PieChartProps>(function
 
         {showTooltip && hoveredItem && (
           <div
+            ref={tooltipRef}
             className={cn(
               'absolute z-50 pointer-events-none transform -translate-x-1/2 bg-popover text-popover-fg ds-rounded shadow-xl border border-border p-3 backdrop-blur-sm flex flex-col gap-1 min-w-[120px] transition-transform duration-200',
               isNearTop ? 'translate-y-3' : '-translate-y-full -mt-3'
