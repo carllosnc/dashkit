@@ -1,6 +1,18 @@
-import { forwardRef, useId, Fragment, type ComponentPropsWithoutRef } from 'react';
+import { forwardRef, useId, Fragment, type ComponentPropsWithoutRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../utils/cn';
+import {
+  defaultChartFormatter,
+  formatTickValue,
+  getVisibleLabelIndices,
+  handleChartKeyDown,
+} from '../utils/chartMath';
+import {
+  ChartEmptyState,
+  ChartLegend,
+  ChartSkeleton,
+  ChartTooltip,
+} from '../utils/ChartPrimitives';
 import { useBarChart } from './useBarChart';
 
 export interface BarChartSeries {
@@ -11,9 +23,7 @@ export interface BarChartSeries {
 
 export type BarChartTexture = 'none' | 'striped' | 'dots' | 'grid' | 'gradient';
 
-const defaultFormatter = (value: number) => value.toLocaleString();
-
-export interface BarChartProps extends ComponentPropsWithoutRef<'div'> {
+export interface BarChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onSelect'> {
   data: Record<string, string | number>[];
   series: BarChartSeries[];
   /** @default '100%' */
@@ -46,8 +56,16 @@ export interface BarChartProps extends ComponentPropsWithoutRef<'div'> {
   labelKey?: string;
   /** Custom formatter for Y-axis ticks and tooltip values. */
   valueFormatter?: (value: number) => string;
+  /** Maximum number of X-axis labels displayed before evenly thinning ticks. @default 12 */
+  maxLabels?: number;
   /** Accessible label for the chart SVG. @default 'Bar chart' */
   ariaLabel?: string;
+  /** Displays a loading skeleton instead of the chart. @default false */
+  loading?: boolean;
+  /** Optional content rendered when `data` is empty. */
+  emptyText?: ReactNode;
+  /** Fires when a bar group is clicked or selected via keyboard. */
+  onSelect?: (item: Record<string, string | number>, index: number) => void;
 }
 
 /**
@@ -81,8 +99,12 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
     showYAxis = false,
     showLegend = false,
     labelKey = 'label',
-    valueFormatter = defaultFormatter,
+    valueFormatter = defaultChartFormatter,
+    maxLabels = 12,
     ariaLabel = 'Bar chart',
+    loading = false,
+    emptyText,
+    onSelect,
     ...props
   },
   ref
@@ -90,13 +112,14 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
   const chartId = useId().replace(/[^a-zA-Z0-9-_]/g, '');
   const {
     chartRef,
+    tooltipRef,
     hoveredIndex,
     tooltipPos,
     setHoveredIndex,
     validSeries,
     minVal,
-    maxVal,
     range,
+    baselineY,
     width,
     svgHeight,
     groupWidth,
@@ -107,10 +130,28 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
     isNearTop
   } = useBarChart({ data, series, barGap, maxBarWidth, stacked });
 
-  if (!data || data.length === 0 || !series || series.length === 0) return null;
+  if (loading) {
+    return <ChartSkeleton slot="bar-chart" height={height} className={className} style={style} />;
+  }
+
+  if (!data || data.length === 0 || !series || series.length === 0) {
+    if (emptyText !== undefined) {
+      return (
+        <ChartEmptyState
+          slot="bar-chart"
+          height={height}
+          emptyText={emptyText}
+          className={className}
+          style={style}
+        />
+      );
+    }
+    return null;
+  }
 
   const hoveredItem = hoveredIndex !== null ? data[hoveredIndex] : undefined;
   const yTicks = [1, 0.75, 0.5, 0.25, 0];
+  const visibleLabelIndices = new Set(getVisibleLabelIndices(data.length, maxLabels));
 
   return (
     <div
@@ -123,14 +164,17 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
       <div className="relative flex-1 flex min-h-0 w-full overflow-visible">
         {showYAxis && (
           <div className="flex flex-col justify-between pr-3 py-0.5 shrink-0 select-none text-right">
-            {yTicks.map((ratio) => (
-              <span
-                key={ratio}
-                className="text-[10px] font-medium tabular-nums text-muted-foreground leading-none"
-              >
-                {valueFormatter(Math.round(maxVal * ratio))}
-              </span>
-            ))}
+            {yTicks.map((ratio) => {
+              const tickVal = formatTickValue(minVal + range * ratio, range);
+              return (
+                <span
+                  key={ratio}
+                  className="text-[10px] font-medium tabular-nums text-muted-foreground leading-none"
+                >
+                  {valueFormatter(tickVal)}
+                </span>
+              );
+            })}
           </div>
         )}
 
@@ -139,13 +183,31 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
             ref={chartRef}
             role="img"
             aria-label={ariaLabel}
+            tabIndex={0}
             viewBox={`0 0 ${width} ${svgHeight}`}
             preserveAspectRatio="none"
-            className="w-full h-full block overflow-visible"
+            className="w-full h-full block overflow-visible outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-sm"
             onMouseMove={handleMouseMove}
             onMouseLeave={() => setHoveredIndex(null)}
             onTouchMove={handleTouchMove}
             onTouchEnd={() => setHoveredIndex(null)}
+            onKeyDown={(e) =>
+              handleChartKeyDown(
+                e,
+                data.length,
+                hoveredIndex,
+                setHoveredIndex,
+                onSelect ? (idx) => data[idx] && onSelect(data[idx], idx) : undefined
+              )
+            }
+            onClick={
+              onSelect && hoveredIndex !== null
+                ? () => {
+                    const item = data[hoveredIndex];
+                    if (item) onSelect(item, hoveredIndex);
+                  }
+                : undefined
+            }
           >
             <defs>
               <pattern
@@ -225,13 +287,17 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
                 <g key={dataIdx}>
                   {validSeries.map((s, seriesIdx) => {
                     const value = Number(d[s.key]) || 0;
-                    const barHeight = Math.max(0, ((value - minVal) / range) * svgHeight);
+                    const barHeight = Math.max(0, (Math.abs(value) / range) * svgHeight);
                     const x = stacked
                       ? dataIdx * groupWidth + groupPadding
                       : dataIdx * groupWidth + groupPadding + seriesIdx * (barWidth + barGap);
                     const y = stacked
-                      ? svgHeight - stackedOffset - barHeight
-                      : svgHeight - barHeight;
+                      ? value >= 0
+                        ? baselineY - stackedOffset - barHeight
+                        : baselineY + stackedOffset
+                      : value >= 0
+                        ? baselineY - barHeight
+                        : baselineY;
                     if (stacked) {
                       stackedOffset += barHeight;
                     }
@@ -252,7 +318,7 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
                         )}
                         <motion.rect
                           x={x}
-                          initial={animate ? { y: svgHeight, height: 0 } : false}
+                          initial={animate ? { y: baselineY, height: 0 } : false}
                           animate={{ y, height: barHeight }}
                           width={barWidth}
                           fill={s.color}
@@ -277,7 +343,7 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
                         {texture && texture !== 'none' && (
                           <motion.rect
                             x={x}
-                            initial={animate ? { y: svgHeight, height: 0 } : false}
+                            initial={animate ? { y: baselineY, height: 0 } : false}
                             animate={{ y, height: barHeight }}
                             width={barWidth}
                             fill={`url(#bar-texture-${texture}-${chartId})`}
@@ -306,78 +372,44 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
           </svg>
 
           {showTooltip && hoveredItem && (
-            <div
-              className={cn(
-                'absolute z-50 pointer-events-none transform -translate-x-1/2 bg-popover text-popover-fg ds-rounded shadow-xl border border-border p-3 backdrop-blur-sm flex flex-col gap-2 min-w-[140px] transition-transform duration-200',
-                isNearTop ? "translate-y-4" : "-translate-y-full -mt-12"
-              )}
-              style={{
-                left: tooltipPos.x,
-                top: tooltipPos.y
-              }}
-            >
-              <div className="flex border-b border-border pb-1 mb-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
-                  {hoveredItem[labelKey] ?? hoveredItem.label}
-                </span>
-              </div>
-              {validSeries.map(s => (
-                <div key={s.key} className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <div className="size-2 rounded-full" style={{ backgroundColor: s.color }} />
-                    <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">{s.label}</span>
-                  </div>
-                  <span className="text-xs font-bold tabular-nums text-foreground">
-                    {valueFormatter(Number(hoveredItem[s.key]) || 0)}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <ChartTooltip
+              tooltipRef={tooltipRef}
+              title={hoveredItem[labelKey] ?? hoveredItem.label}
+              items={validSeries.map((s) => ({
+                key: s.key,
+                label: s.label,
+                color: s.color,
+                value: Number(hoveredItem[s.key]) || 0,
+              }))}
+              pos={tooltipPos}
+              isNearTop={isNearTop}
+              valueFormatter={valueFormatter}
+            />
           )}
         </div>
       </div>
 
       {showLabels && (
         <div className={cn('flex w-full mt-4 shrink-0 overflow-hidden', showYAxis && 'pl-10')}>
-          {(() => {
-            const maxVisible = 12;
-            const visibleSet =
-              data.length <= maxVisible
-                ? null
-                : new Set(
-                    Array.from({ length: maxVisible }, (_, i) =>
-                      Math.round((i * (data.length - 1)) / (maxVisible - 1))
-                    )
-                  );
-            return data.map((d, i) => {
-              if (visibleSet && !visibleSet.has(i)) return null;
-              return (
-                <div key={i} className="flex-1 text-center min-w-0">
-                  <span
-                    className={cn(
-                      'text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors inline-block whitespace-nowrap',
-                      hoveredIndex === i && 'text-foreground'
-                    )}
-                  >
-                    {d[labelKey] ?? d.label}
-                  </span>
-                </div>
-              );
-            });
-          })()}
+          {data.map((d, i) => {
+            if (!visibleLabelIndices.has(i)) return null;
+            return (
+              <div key={i} className="flex-1 text-center min-w-0">
+                <span
+                  className={cn(
+                    'text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors inline-block whitespace-nowrap',
+                    hoveredIndex === i && 'text-foreground'
+                  )}
+                >
+                  {d[labelKey] ?? d.label}
+                </span>
+              </div>
+            );
+          })}
         </div>
       )}
 
-      {showLegend && (
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-3 shrink-0">
-          {validSeries.map((s) => (
-            <div key={s.key} className="flex items-center gap-2">
-              <span className="size-2.5 rounded-sm shrink-0" style={{ backgroundColor: s.color }} />
-              <span className="text-xs font-medium text-muted-foreground">{s.label}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      {showLegend && <ChartLegend items={validSeries} shape="square" />}
     </div>
   );
 });
