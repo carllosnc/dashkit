@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { LineChart } from './LineChart';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 
 describe('LineChart', () => {
   const data = [
@@ -77,5 +77,40 @@ describe('LineChart', () => {
     expect(linePath).toBeInTheDocument();
     expect(linePath).not.toHaveAttribute('pathLength');
     expect(linePath).not.toHaveAttribute('stroke-dasharray');
+  });
+
+  it('supports negative values, maxLabels, loading/emptyText, and keyboard onSelect', () => {
+    const { container: loadContainer } = render(
+      <LineChart data={data} series={series} loading />
+    );
+    expect(loadContainer.querySelector('[data-loading="true"]')).toBeInTheDocument();
+
+    render(<LineChart data={[]} series={series} emptyText="No trend" />);
+    expect(screen.getByText('No trend')).toBeInTheDocument();
+
+    const onSelect = vi.fn();
+    const { container } = render(
+      <LineChart
+        data={[
+          { label: 'P1', value1: -20 },
+          { label: 'P2', value1: 40 },
+          { label: 'P3', value1: 80 },
+        ]}
+        series={series}
+        showYAxis
+        maxLabels={2}
+        onSelect={onSelect}
+        animate={false}
+      />
+    );
+    expect(screen.getByText('-22')).toBeInTheDocument();
+    expect(screen.getByText('P1')).toBeInTheDocument();
+    expect(screen.getByText('P3')).toBeInTheDocument();
+    expect(screen.queryByText('P2')).not.toBeInTheDocument();
+
+    const svg = container.querySelector('svg')!;
+    fireEvent.keyDown(svg, { key: 'ArrowRight' });
+    fireEvent.keyDown(svg, { key: 'Enter' });
+    expect(onSelect).toHaveBeenCalledWith({ label: 'P1', value1: -20 }, 0);
   });
 });
