@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { BarChart } from './BarChart';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 
 describe('BarChart', () => {
   const data = [
@@ -85,5 +85,34 @@ describe('BarChart', () => {
     expect(rects[0]?.getAttribute('x')).toBe(rects[1]?.getAttribute('x'));
     expect(screen.getByText('Series 1')).toBeInTheDocument();
     expect(screen.getByText('$0')).toBeInTheDocument();
+  });
+
+  it('supports negative values, loading/emptyText states, maxLabels, and keyboard onSelect', () => {
+    const { container: loadContainer } = render(
+      <BarChart data={data} series={series} loading />
+    );
+    expect(loadContainer.querySelector('[data-loading="true"]')).toBeInTheDocument();
+
+    render(<BarChart data={[]} series={series} emptyText="Empty bars" />);
+    expect(screen.getByText('Empty bars')).toBeInTheDocument();
+
+    const onSelect = vi.fn();
+    const { container } = render(
+      <BarChart
+        data={[
+          { label: 'Loss', value1: -50 },
+          { label: 'Gain', value1: 100 },
+        ]}
+        series={[{ key: 'value1', label: 'Net' }]}
+        showYAxis
+        onSelect={onSelect}
+        animate={false}
+      />
+    );
+    expect(screen.getByText('-55')).toBeInTheDocument();
+    const svg = container.querySelector('svg')!;
+    fireEvent.keyDown(svg, { key: 'ArrowRight' });
+    fireEvent.keyDown(svg, { key: 'Enter' });
+    expect(onSelect).toHaveBeenCalledWith({ label: 'Loss', value1: -50 }, 0);
   });
 });

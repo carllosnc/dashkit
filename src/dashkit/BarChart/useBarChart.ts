@@ -1,13 +1,6 @@
 import * as React from 'react';
 import type { BarChartSeries } from './BarChart';
-
-const DEFAULT_COLORS = [
-  'var(--color-chart-1)',
-  'var(--color-chart-2)',
-  'var(--color-chart-3)',
-  'var(--color-chart-4)',
-  'var(--color-chart-5)',
-];
+import { clampTooltipX, DEFAULT_CHART_COLORS } from '../utils/chartMath';
 
 interface UseBarChartProps {
   data: Record<string, string | number>[];
@@ -25,36 +18,42 @@ export function useBarChart({
   stacked = false
 }: UseBarChartProps) {
   const chartRef = React.useRef<SVGSVGElement>(null);
+  const tooltipRef = React.useRef<HTMLDivElement>(null);
   const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
   const [tooltipPos, setTooltipPos] = React.useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
   const validSeries = React.useMemo(() =>
     series.map((s, i) => ({
       ...s,
-      color: s.color || DEFAULT_COLORS[i % DEFAULT_COLORS.length]
+      color: s.color || DEFAULT_CHART_COLORS[i % DEFAULT_CHART_COLORS.length]
     })), [series]
   );
 
-  const maxVal = React.useMemo(() => {
-    if (!data || data.length === 0 || validSeries.length === 0) return 1;
-    const rawMax = stacked
-      ? Math.max(
-          ...data.map((d) =>
-            validSeries.reduce((sum, s) => sum + (Number(d[s.key]) || 0), 0)
-          ),
-          0
+  const { minVal, maxVal } = React.useMemo(() => {
+    if (!data || data.length === 0 || validSeries.length === 0) {
+      return { minVal: 0, maxVal: 1 };
+    }
+    const rawValues = stacked
+      ? data.map((d) =>
+          validSeries.reduce((sum, s) => sum + (Number(d[s.key]) || 0), 0)
         )
-      : Math.max(
-          ...data.flatMap((d) => validSeries.map((s) => Number(d[s.key]) || 0)),
-          0
-        );
-    return rawMax === 0 ? 1 : rawMax * 1.1;
+      : data.flatMap((d) => validSeries.map((s) => Number(d[s.key]) || 0));
+
+    const rawMax = Math.max(...rawValues, 0);
+    const rawMin = Math.min(...rawValues, 0);
+    if (rawMax === 0 && rawMin === 0) {
+      return { minVal: 0, maxVal: 1 };
+    }
+    return {
+      minVal: rawMin < 0 ? rawMin * 1.1 : 0,
+      maxVal: rawMax > 0 ? rawMax * 1.1 : 0,
+    };
   }, [data, validSeries, stacked]);
 
-  const minVal = 0;
   const range = maxVal - minVal || 1;
   const width = 1000;
   const svgHeight = 400;
+  const baselineY = svgHeight - ((0 - minVal) / range) * svgHeight;
 
   const groupWidth = data.length > 0 ? width / data.length : 0;
   const maxBarsContainerWidth = groupWidth * 0.8;
@@ -71,6 +70,32 @@ export function useBarChart({
       : 0;
   const groupPadding = (groupWidth - barsContainerWidth) / 2;
 
+  const setTooltipForIndex = React.useCallback((index: number | null) => {
+    setHoveredIndex(index);
+    if (index === null) return;
+    const svg = chartRef.current;
+    if (!svg || data.length === 0 || groupWidth === 0) return;
+
+    const rect = svg.getBoundingClientRect();
+    if (rect.width === 0) return;
+
+    const centerX = index * groupWidth + groupWidth / 2;
+    const rawX = (centerX / width) * rect.width;
+
+    const point = data[index];
+    const groupMaxVal = point
+      ? stacked
+        ? validSeries.reduce((sum, s) => sum + (Number(point[s.key]) || 0), 0)
+        : Math.max(...validSeries.map((s) => Number(point[s.key]) || 0), 0)
+      : 0;
+    const highestY = svgHeight - ((groupMaxVal - minVal) / range) * svgHeight;
+
+    setTooltipPos({
+      x: clampTooltipX(rawX, rect.width, tooltipRef.current),
+      y: (highestY / svgHeight) * rect.height
+    });
+  }, [data, groupWidth, minVal, range, stacked, svgHeight, validSeries]);
+
   const updateHoverFromClientX = React.useCallback((clientX: number) => {
     const svg = chartRef.current;
     if (!svg || data.length === 0 || groupWidth === 0) return;
@@ -84,29 +109,8 @@ export function useBarChart({
     const index = Math.floor(normalizedX / groupWidth);
     const clampedIndex = Math.max(0, Math.min(data.length - 1, index));
 
-    setHoveredIndex(clampedIndex);
-
-    const tooltipWidth = 140;
-    const centerX = clampedIndex * groupWidth + groupWidth / 2;
-    const tooltipX = (centerX / width) * rect.width;
-    const clampedX = Math.max(
-      tooltipWidth / 2 + 8,
-      Math.min(rect.width - tooltipWidth / 2 - 8, tooltipX)
-    );
-
-    const point = data[clampedIndex];
-    const groupMaxVal = point
-      ? stacked
-        ? validSeries.reduce((sum, s) => sum + (Number(point[s.key]) || 0), 0)
-        : Math.max(...validSeries.map((s) => Number(point[s.key]) || 0), 0)
-      : 0;
-    const highestY = svgHeight - ((groupMaxVal - minVal) / range) * svgHeight;
-
-    setTooltipPos({
-      x: clampedX,
-      y: (highestY / svgHeight) * rect.height
-    });
-  }, [data, groupWidth, minVal, range, stacked, svgHeight, validSeries]);
+    setTooltipForIndex(clampedIndex);
+  }, [data.length, groupWidth, setTooltipForIndex]);
 
   const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
     updateHoverFromClientX(e.clientX);
@@ -123,13 +127,15 @@ export function useBarChart({
 
   return {
     chartRef,
+    tooltipRef,
     hoveredIndex,
     tooltipPos,
-    setHoveredIndex,
+    setHoveredIndex: setTooltipForIndex,
     validSeries,
     minVal,
     maxVal,
     range,
+    baselineY,
     width,
     svgHeight,
     groupWidth,

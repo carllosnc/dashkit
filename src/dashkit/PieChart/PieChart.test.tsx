@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { PieChart } from './PieChart';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 
 describe('PieChart', () => {
   const data = [
@@ -76,5 +76,20 @@ describe('PieChart', () => {
     );
     expect(container.querySelector('svg')).toBeInTheDocument();
     expect(container.querySelectorAll('path')).toHaveLength(0);
+  });
+
+  it('supports loading, emptyText, and keyboard onSelect', () => {
+    const { container: loadContainer } = render(<PieChart data={data} loading />);
+    expect(loadContainer.querySelector('[data-loading="true"]')).toBeInTheDocument();
+
+    render(<PieChart data={[]} emptyText="No breakdown" />);
+    expect(screen.getByText('No breakdown')).toBeInTheDocument();
+
+    const onSelect = vi.fn();
+    const { container } = render(<PieChart data={data} onSelect={onSelect} animate={false} />);
+    const svg = container.querySelector('svg')!;
+    fireEvent.keyDown(svg, { key: 'ArrowRight' });
+    fireEvent.keyDown(svg, { key: 'Enter' });
+    expect(onSelect).toHaveBeenCalledWith(data[0], 0);
   });
 });
